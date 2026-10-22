@@ -2225,9 +2225,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "faille-php-php2shell-que-faire",
-    title: "Faille PHP « php2shell » : votre site est-il concerné, et que faire ?",
+    title: "Faille PHP php2shell : votre site est-il concerné ?",
     excerpt:
-      "Deux failles critiques dans PHP permettent de prendre la main sur un serveur sans mot de passe. Si votre site tourne sous WordPress, Drupal, Joomla ou Laravel, voici comment savoir s'il est exposé et quoi faire.",
+      "Deux failles critiques dans PHP permettent de pirater un serveur sans mot de passe. WordPress, Drupal, Laravel : vérifiez votre version et quoi faire.",
     date: "2026-10-22",
     category: "Maintenance",
     tags: ["sécurité", "PHP", "maintenance", "WordPress"],
@@ -2237,7 +2237,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "lead",
-        text: "Le 21 octobre 2026, l'équipe de PHP a publié en urgence des correctifs pour deux failles critiques, surnommées « php2shell ». PHP fait tourner [environ 69 % des sites](https://w3techs.com/technologies/details/pl-php) dont on connaît le langage serveur, dont tous les sites WordPress, Drupal, Joomla, Magento ou Laravel. Si le vôtre en fait partie, voici en clair ce qui se passe et ce qu'il faut faire.",
+        text: "Le 21 octobre 2026, l'équipe de PHP a publié en urgence des correctifs pour une faille PHP en deux volets, surnommée « php2shell ». PHP fait tourner [environ 69 % des sites](https://w3techs.com/technologies/details/pl-php) dont on connaît le langage serveur, dont tous les sites WordPress, Drupal, Joomla, Magento ou Laravel. Si le vôtre en fait partie, voici en clair ce qui se passe et ce qu'il faut faire.",
       },
       {
         type: "h2",

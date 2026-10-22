@@ -21,12 +21,21 @@ export function generateStaticParams() {
 
 type Params = { params: Promise<{ slug: string }> }
 
+// Couverture en URL absolue (partage réseaux + données Google). Couverture emoji : image générique du site.
+function coverUrl(post: { cover: string; coverIsEmoji?: boolean }) {
+  if (post.coverIsEmoji) return `${siteUrl}/opengraph-image`
+  return post.cover.startsWith("http") ? post.cover : `${siteUrl}${post.cover}`
+}
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const post = getPostBySlug(slug)
   if (!post) return {}
 
   const url = `${siteUrl}/blog/${post.slug}`
+  // Ce bloc openGraph remplace celui du site : sans images ici, les articles partagés n'ont pas d'aperçu
+  // ponytail: toutes les couvertures sont en 1600×893, à revoir si un format différent arrive
+  const images = [post.coverIsEmoji ? { url: coverUrl(post), alt: post.title } : { url: coverUrl(post), width: 1600, height: 893, alt: post.title }]
   return {
     title: post.title,
     description: post.excerpt,
@@ -39,11 +48,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
       tags: post.tags,
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
+      images,
     },
     robots: { index: true, follow: true },
   }
@@ -77,7 +88,7 @@ export default async function BlogPostPage({ params }: Params) {
     inLanguage: "fr-FR",
     keywords: post.tags.join(", "),
     articleSection: post.category,
-    image: `${siteUrl}/opengraph-image`,
+    image: coverUrl(post),
     author: { "@id": `${siteUrl}/#person` },
     publisher: { "@id": `${siteUrl}/#person` },
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -201,12 +212,12 @@ export default async function BlogPostPage({ params }: Params) {
           <div className="flex-1 min-w-0">
             <p className="font-semibold text-base mb-1">Xavier Adda</p>
             <p className="text-sm text-muted-foreground mb-4">
-              Freelance création de sites internet & SEO · {yearsOfExperience()}+ ans d'expérience ·
+              Freelance création de sites internet & SEO · {yearsOfExperience()}+ ans d&apos;expérience ·
               Île-de-France & Remote.
             </p>
             <Button asChild size="sm">
               <Link href="/#contact">
-                Discuter d'un projet
+                Discuter d&apos;un projet
                 <ArrowRight className="ml-2 w-3.5 h-3.5" />
               </Link>
             </Button>
