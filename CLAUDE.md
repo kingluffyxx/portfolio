@@ -37,6 +37,8 @@ Site vitrine freelance : création de sites & SEO pour TPE, dev fullstack pour s
 - **CRITICAL** : dépôt GitHub public. **NEVER** y écrire un audit ou un document client : copier `audit-template/` hors du dépôt pour chaque audit (rendu PDF et règles dans `audit-template/README.md`).
 - Un push sur `master` part en preview Vercel, pas en production (pushes du 22/10/2026) : relancer en production (MCP Vercel `create_deployment` avec le `deploymentId` de la preview et `target: "production"`), puis vérifier sur xavieradda.dev.
 - Deux fichiers de verrouillage (`package-lock.json`, `pnpm-lock.yaml`) et `node_modules` installé par npm : `pnpm add` échoue (store pnpm). Ajouter un paquet avec `npm install <paquet>`, puis `pnpm add <paquet> --lockfile-only` pour garder les deux à jour.
+- **CRITICAL** : Vercel installe avec pnpm 10 depuis `pnpm-lock.yaml`, c'est lui qui fait foi en production. Après une mise à jour : `pnpm install --lockfile-only`, puis `pnpm audit --prod` (l'audit npm ne couvre que `package-lock.json`). Supprimer le `pnpm-workspace.yaml` que pnpm 11 crée parfois (jamais commité).
+- **NEVER** `pnpm run`, `pnpm exec` ni `gstack-checks run` ici : pnpm 11 relance un `pnpm install` qui remplace le `node_modules` npm et casse le serveur de dev. Vérifier avec `./node_modules/.bin/tsc --noEmit`, `./node_modules/.bin/eslint <fichiers>`, `./node_modules/.bin/next build`. Réparer : `rm pnpm-workspace.yaml && npm ci`.
 - `npx next start -p 3001` échoue (« unknown option '-p' ») : `./node_modules/.bin/next start --port 3001`.
 - **ALWAYS** `lsof -ti:3000` avant `npm run dev` : un autre projet tourne souvent sur 3000, et un 200 sur localhost:3000 peut venir d'un autre site. Sinon `npm run dev -- -p 3001`.
 - Tiret cadratin : contrôler la page rendue, pas seulement `lib/*-data.ts`. Des composants en ajoutent : auteur de citation (`components/blog/blog-content.tsx`), témoignage (`app/[locale]/projets/[slug]/page.tsx`).
@@ -44,4 +46,4 @@ Site vitrine freelance : création de sites & SEO pour TPE, dev fullstack pour s
 
 ## Tests et types
 
-- `npm run lint` : 69 erreurs déjà présentes, dont 66 `react/no-unescaped-entities` dans `components/mockups/` : pas une régression, linter les fichiers touchés (`./node_modules/.bin/eslint <fichiers>`).
+- `npm run lint` : 73 erreurs déjà présentes (26/11/2026), dont 66 `react/no-unescaped-entities` dans `components/mockups/` et 5 règles `react-hooks` plus strictes depuis eslint-config-next 16.4 (`vortex.tsx`, `mode-toggle.tsx`, `template-card.tsx`) : pas une régression, linter les fichiers touchés (`./node_modules/.bin/eslint <fichiers>`).
