@@ -1,4 +1,4 @@
-import { notFound, permanentRedirect } from "next/navigation"
+import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { templates, getLocalizedTemplate, type Locale } from "@/lib/templates-data"
@@ -104,15 +104,15 @@ export function generateStaticParams() {
   const slugs = templates
     .filter((t) => t.fr.mockup || PREMIUM_MOCKUPS[t.slug])
     .map((t) => t.slug)
-  // FR-only: maquettes are FR demos by design. EN visitors are redirected.
-  return slugs.map((slug) => ({ locale: "fr", slug }))
+  // Maquettes en FR uniquement, servies aussi sous /en avec canonical FR : une redirection
+  // EN vers FR bouclait avec le cookie NEXT_LOCALE=en (FR -> 307 /en -> 308 FR -> ...)
+  return slugs.flatMap((slug) => [{ locale: "fr", slug }, { locale: "en", slug }])
 }
 
 type Params = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { locale, slug } = await params
-  if (locale === "en") return {}
+  const { slug } = await params
   const template = templates.find((t) => t.slug === slug)
   if (!template) return {}
   const tc = template.fr
@@ -134,9 +134,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function TemplatePreviewPage({ params }: Params) {
   const { locale, slug } = await params
-  if (locale === "en") {
-    permanentRedirect(`/realisations/${slug}`)
-  }
   setRequestLocale(locale)
   const template = templates.find((t) => t.slug === slug)
   if (!template) notFound()

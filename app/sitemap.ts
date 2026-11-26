@@ -7,7 +7,8 @@ import { resources } from "@/lib/ressources-data"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://xavieradda.dev"
-  const now = new Date()
+  // Pas de lastModified sans vraie date (Google ignore une date de build répétée partout)
+  const latest = (dates: string[]) => new Date([...dates].sort().at(-1)!)
 
   const dual = (path: string) => ({
     fr: path === "/" ? siteUrl : `${siteUrl}${path}`,
@@ -47,17 +48,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const entries: MetadataRoute.Sitemap = [
     ...withAlternates("/", {
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 1,
     }),
     ...withAlternates("/realisations", {
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     }),
     ...withAlternates("/parcours", {
-      lastModified: now,
       changeFrequency: "yearly",
       priority: 0.5,
     }),
@@ -66,7 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of projectSlugs) {
     entries.push(
       ...withAlternates(`/projets/${slug}`, {
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.8,
       }),
@@ -84,14 +81,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push(
       {
         url: frUrl,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.8,
         alternates: { languages },
       },
       {
         url: enUrl,
-        lastModified: now,
         changeFrequency: "monthly",
         priority: 0.8,
         alternates: { languages },
@@ -104,7 +99,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!template.fr.mockup) continue
     entries.push({
       url: `${siteUrl}/realisations/${template.slug}`,
-      lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
     })
@@ -113,7 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Blog : FR-only (hors routing locale)
   entries.push({
     url: `${siteUrl}/blog`,
-    lastModified: now,
+    lastModified: latest(blogPosts.map((p) => p.updated ?? p.date)),
     changeFrequency: "weekly",
     priority: 0.9,
   })
@@ -129,7 +123,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Ressources : FR-only (hors routing locale)
   entries.push({
     url: `${siteUrl}/ressources`,
-    lastModified: now,
+    lastModified: latest(resources.map((r) => r.date)),
     changeFrequency: "weekly",
     priority: 0.7,
   })

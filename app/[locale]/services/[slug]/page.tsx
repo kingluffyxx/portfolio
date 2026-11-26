@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation"
+import { notFound, permanentRedirect } from "next/navigation"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowLeft, CheckCircle2 } from "lucide-react"
@@ -65,7 +65,12 @@ export default async function ServicePage({ params }: Params) {
   if (!isSupportedLocale(locale)) notFound()
   setRequestLocale(locale)
   const service = getServiceByLocaleSlug(slug, locale)
-  if (!service) notFound()
+  if (!service) {
+    // Slug de l'autre langue (cookie NEXT_LOCALE=en sur un lien FR, ou l'inverse) : bonne adresse plutôt qu'un 404
+    const other = getServiceByLocaleSlug(slug, locale === "fr" ? "en" : "fr")
+    if (other) permanentRedirect(locale === "fr" ? `/services/${other.slug}` : `/en/services/${other.slugEn}`)
+    notFound()
+  }
 
   const content = service[locale]
   const localizedSlug = locale === "fr" ? service.slug : service.slugEn
