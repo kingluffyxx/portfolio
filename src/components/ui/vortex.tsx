@@ -27,7 +27,13 @@ export const Vortex = (props: VortexProps) => {
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false
   );
-  const particleCount = props.particleCount || 700;
+  // Mobile : 3 fois moins de particules, le canvas tournait sur le fil principal (TBT)
+  const [isSmallScreen] = useState(() =>
+    typeof window !== "undefined"
+      ? window.matchMedia("(max-width: 767px)").matches
+      : false
+  );
+  const particleCount = Math.round((props.particleCount || 700) / (isSmallScreen ? 3 : 1));
   const particlePropCount = 9;
   const particlePropsLength = particleCount * particlePropCount;
   const rangeY = props.rangeY || 100;

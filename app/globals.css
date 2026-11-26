@@ -174,14 +174,13 @@
     opacity: 0;
   }
 
+  /* Haut de page : on glisse sans partir de l'invisible, le texte et la photo comptent dès le premier affichage (LCP) */
   .animate-slide-in-left {
-    animation: slideInLeft 0.8s ease-out 0.1s forwards;
-    opacity: 0;
+    animation: slideInLeft 0.6s ease-out both;
   }
 
   .animate-slide-in-right {
-    animation: slideInRight 0.8s ease-out 0.2s forwards;
-    opacity: 0;
+    animation: slideInRight 0.6s ease-out both;
   }
 
   /* Scroll animations */
@@ -273,22 +272,18 @@
 
 @keyframes slideInLeft {
   from {
-    opacity: 0;
-    transform: translateX(-50px);
+    transform: translateX(-24px);
   }
   to {
-    opacity: 1;
     transform: translateX(0);
   }
 }
 
 @keyframes slideInRight {
   from {
-    opacity: 0;
-    transform: translateX(50px);
+    transform: translateX(24px);
   }
   to {
-    opacity: 1;
     transform: translateX(0);
   }
 }

@@ -23,13 +23,15 @@ const satoshi = localFont({
     { path: "../public/fonts/satoshi/Satoshi-400.woff2", weight: "400", style: "normal" },
     { path: "../public/fonts/satoshi/Satoshi-500.woff2", weight: "500", style: "normal" },
     { path: "../public/fonts/satoshi/Satoshi-700.woff2", weight: "700", style: "normal" },
-    { path: "../public/fonts/satoshi/Satoshi-900.woff2", weight: "900", style: "normal" },
+    // ponytail: pas de 900, aucun titre ne l'utilise (titres en 500, 600 et 700)
   ],
 });
 
+// Geist Mono ne sert qu'aux blocs de code et au prompt : chargée quand elle apparaît, pas préchargée
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 // JSON-LD structured data for SEO

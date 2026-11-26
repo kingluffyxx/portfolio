@@ -30,8 +30,8 @@ export function Hero() {
                 {/* Scrim : garde le texte lisible au-dessus des particules (règle contraste) */}
                 <div className="pointer-events-none absolute inset-0 hidden md:block bg-linear-to-r from-background/75 via-background/30 to-transparent" />
                 <div className="pointer-events-none absolute inset-0 md:hidden bg-linear-to-t from-background/85 via-background/40 to-transparent" />
-                <div className="relative z-10 flex items-start md:items-center pt-8 pb-24 md:py-32 h-full min-h-[calc(100vh-4rem)] container">
-                    <div className="flex md:flex-row flex-col-reverse md:justify-between items-center gap-8 md:gap-16 w-full">
+                <div className="relative z-10 flex items-start md:items-center pt-6 pb-24 md:py-32 h-full min-h-[calc(100vh-4rem)] container">
+                    <div className="flex md:flex-row flex-col-reverse md:justify-between items-center gap-6 md:gap-16 w-full">
                         {/* Contenu textuel */}
                         <div className="flex flex-col md:flex-1 gap-4 md:text-left text-center animate-slide-in-left">
                             {/* Badges trust */}
@@ -58,11 +58,12 @@ export function Hero() {
                             <p className="text-muted-foreground text-lg">
                                 {t('subtitle')}
                             </p>
-                            <p className="text-muted-foreground/80 text-sm">
+                            {/* Mobile : localisation et texte animé passent sous les boutons (order-1), le devis reste visible sans scroller */}
+                            <p className="max-md:order-1 text-muted-foreground/80 text-sm">
                                 {t('location')}
                             </p>
                             {/* Texte flip animé */}
-                            <div className="flex flex-wrap justify-center md:justify-start items-center gap-3">
+                            <div className="max-md:order-1 flex flex-wrap justify-center md:justify-start items-center gap-3">
                                 <LayoutTextFlip
                                     text={t('flipPrefix')}
                                     words={flipWords}
@@ -81,7 +82,7 @@ export function Hero() {
                                         {t('ctaContact')}
                                     </Link>
                                 </Button>
-                                <Button variant="ghost" size="lg" asChild className="hover:scale-105 transition-all">
+                                <Button variant="ghost" size="lg" asChild className="max-sm:hidden hover:scale-105 transition-all">
                                     <Link href="#projects">
                                         {t('ctaDownloadCV')}
                                     </Link>
@@ -91,7 +92,7 @@ export function Hero() {
 
                         {/* Photo de profil */}
                         <div className="relative animate-slide-in-right md:shrink-0">
-                            <div className="relative w-64 md:w-80 lg:w-96 h-64 md:h-80 lg:h-96">
+                            <div className="relative w-36 md:w-80 lg:w-96 h-36 md:h-80 lg:h-96">
                                 {/* Cercle décoratif avec gradient */}
                                 <div className="absolute inset-0 bg-linear-to-br from-primary/20 to-accent/20 blur-2xl rounded-full" />
                                 {/* Bordure avec gradient */}
@@ -102,7 +103,7 @@ export function Hero() {
                                             alt={t('name')}
                                             fill
                                             className="rounded-full object-cover"
-                                            sizes="(max-width: 768px) 256px, (max-width: 1024px) 320px, 384px"
+                                            sizes="(max-width: 768px) 144px, (max-width: 1024px) 320px, 384px"
                                             quality={75}
                                             priority
                                             fetchPriority="high"
