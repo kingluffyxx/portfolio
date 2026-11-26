@@ -243,7 +243,7 @@ export default async function ServicePage({ params }: Params) {
               const relContent = rel[locale]
               return (
                 <Button key={r} asChild variant="outline">
-                  <Link href={`/${locale}/services/${relSlug}`}>
+                  <Link href={`${locale === "fr" ? "" : "/en"}/services/${relSlug}`}>
                     {relContent.techName}
                   </Link>
                 </Button>

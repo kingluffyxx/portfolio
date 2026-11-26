@@ -298,25 +298,6 @@
           "live": "https://theredmaster.com"
         },
         "status": "live"
-      },
-      {
-        "title": "CroqueRecettes",
-        "description": "Application de gestion de recettes avec authentification et favoris.",
-        "longDescription": "Application web permettant de créer, organiser et partager ses recettes. Système d'authentification complet, gestion des favoris et recherche avancée. Refonte prévue avec Next.js.",
-        "image": "/images/projects/croquerecettes.jpg",
-        "tags": ["Symfony", "PHP", "Twig", "TailwindCSS"],
-        "highlights": [
-          "Authentification et gestion utilisateurs",
-          "CRUD complet des recettes",
-          "Système de favoris et collections",
-          "Recherche et filtres avancés"
-        ],
-        "role": "Développeur Backend",
-        "duration": "2 mois",
-        "links": {
-          "github": "https://github.com/kingluffyxx/CroqueRecettes"
-        },
-        "status": "coming-soon"
       }
     ]
   },
@@ -427,6 +408,20 @@
   },
   "footer": {
     "copyright": "Réalisé avec",
-    "and": "&"
+    "and": "&",
+    "services": "Services",
+    "technologies": "Technologies",
+    "work": "Réalisations",
+    "about": "À propos & blog",
+    "showcase": "Site vitrine",
+    "store": "Boutique en ligne",
+    "seoAudit": "Audit SEO",
+    "redesign": "Refonte de site",
+    "allWork": "Toutes les réalisations & maquettes",
+    "blog": "Le blog",
+    "approach": "Mon approche",
+    "career": "Parcours professionnel",
+    "contact": "Contact",
+    "tagline": "Freelance création de sites internet & SEO"
   }
 }

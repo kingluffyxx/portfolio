@@ -2144,7 +2144,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Autrement dit : chaque seconde gagnée se traduit en visiteurs retenus et en contacts ou ventes en plus. La vitesse n'est pas un détail technique réservé aux développeurs, c'est un levier commercial direct. Source : [les repères de vitesse mobile de Think with Google](https://business.google.com/think/marketing-strategies/mobile-page-speed-new-industry-benchmarks/).",
+        text: "Autrement dit : chaque seconde gagnée se traduit en visiteurs retenus et en contacts ou ventes en plus. La vitesse n'est pas un détail technique réservé aux développeurs, c'est un levier commercial direct. Source : [les repères de vitesse mobile de Think with Google](https://web.archive.org/web/20241221233956/https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/).",
       },
       {
         type: "h2",
@@ -2210,7 +2210,7 @@ export const blogPosts: BlogPost[] = [
         items: [
           "[PageSpeed Insights (Google)](https://pagespeed.web.dev/) : l'outil officiel pour tester une page et obtenir des recommandations.",
           "[web.dev : Core Web Vitals](https://web.dev/articles/vitals) : les seuils de performance expliqués par l'équipe performance de Google.",
-          "[Think with Google : vitesse mobile](https://business.google.com/think/marketing-strategies/mobile-page-speed-new-industry-benchmarks/) : l'impact business de la vitesse, chiffres à l'appui.",
+          "[Think with Google : vitesse mobile](https://web.archive.org/web/20241221233956/https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/) : l'impact business de la vitesse, chiffres à l'appui.",
         ],
       },
       {

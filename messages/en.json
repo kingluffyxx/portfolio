@@ -298,25 +298,6 @@
           "live": "https://theredmaster.com"
         },
         "status": "live"
-      },
-      {
-        "title": "CroqueRecettes",
-        "description": "Recipe management application with authentication and favorites.",
-        "longDescription": "Web application for creating, organizing and sharing recipes. Complete authentication system, favorites management and advanced search. Redesign planned with Next.js.",
-        "image": "/images/projects/croquerecettes.jpg",
-        "tags": ["Symfony", "PHP", "Twig", "TailwindCSS"],
-        "highlights": [
-          "Authentication and user management",
-          "Full recipe CRUD",
-          "Favorites and collections system",
-          "Advanced search and filters"
-        ],
-        "role": "Backend Developer",
-        "duration": "2 months",
-        "links": {
-          "github": "https://github.com/kingluffyxx/CroqueRecettes"
-        },
-        "status": "coming-soon"
       }
     ]
   },
@@ -427,6 +408,20 @@
   },
   "footer": {
     "copyright": "Built with",
-    "and": "&"
+    "and": "&",
+    "services": "Services",
+    "technologies": "Technologies",
+    "work": "Work",
+    "about": "About & blog",
+    "showcase": "Showcase website",
+    "store": "Online store",
+    "seoAudit": "SEO audit",
+    "redesign": "Website redesign",
+    "allWork": "All work & mockups",
+    "blog": "Blog (in French)",
+    "approach": "My approach",
+    "career": "Career",
+    "contact": "Contact",
+    "tagline": "Freelance web design & SEO"
   }
 }

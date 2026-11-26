@@ -97,7 +97,7 @@ export function Services() {
             return (
               <Link
                 key={slug}
-                href={`/${locale}/services/${localizedSlug}`}
+                href={`${locale === "fr" ? "" : "/en"}/services/${localizedSlug}`}
                 className={`group relative scroll-animate card-offset ${
                   isVisible ? "scroll-animate-visible" : ""
                 } ${

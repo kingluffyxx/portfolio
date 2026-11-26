@@ -25,10 +25,14 @@ export async function generateMetadata({
   const frUrl = `${siteUrl}/realisations`
   const enUrl = `${siteUrl}/en/realisations`
   const url = locale === "fr" ? frUrl : enUrl
+  const en = locale === "en"
   return {
-    title: "Réalisations & maquettes : exemples de sites",
-    description:
-      "Découvrez mes réalisations clients (FlowSolo, SteamHunter) et une galerie de maquettes par secteur : restaurant, artisan, e-commerce, SaaS, cabinet médical, immobilier...",
+    title: en
+      ? "Work & mockups: website examples"
+      : "Réalisations & maquettes : exemples de sites",
+    description: en
+      ? "My client work (FlowSolo, SteamHunter) and a gallery of mockups by industry: restaurant, craftsman, e-commerce, SaaS, medical practice, real estate..."
+      : "Découvrez mes réalisations clients (FlowSolo, SteamHunter) et une galerie de maquettes par secteur : restaurant, artisan, e-commerce, SaaS, cabinet médical, immobilier...",
     alternates: {
       canonical: url,
       languages: {
@@ -38,9 +42,10 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: "Réalisations & maquettes · Xavier Adda",
-      description:
-        "Galerie de sites et maquettes par secteur. Voyez concrètement ce que je peux créer pour votre activité.",
+      title: en ? "Work & mockups · Xavier Adda" : "Réalisations & maquettes · Xavier Adda",
+      description: en
+        ? "A gallery of websites and mockups by industry. See what I can build for your business."
+        : "Galerie de sites et maquettes par secteur. Voyez concrètement ce que je peux créer pour votre activité.",
       url,
     },
   }
