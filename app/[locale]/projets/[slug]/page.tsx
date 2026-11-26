@@ -207,6 +207,7 @@ export default async function ProjectPage({ params }: Params) {
           <Calendar className="w-4 h-4" />
           <time dateTime={project.datePublished}>
             {new Date(project.datePublished).toLocaleDateString(loc === "en" ? "en-US" : "fr-FR", {
+              timeZone: "UTC",
               year: "numeric",
               month: "long",
             })}

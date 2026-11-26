@@ -7,7 +7,9 @@ import { Clock } from "lucide-react"
 import type { BlogPost } from "@/lib/blog-data"
 
 function formatDate(iso: string) {
+  // UTC : les dates sont des AAAA-MM-JJ, sinon un visiteur à l'ouest de Greenwich voit la veille (et React une erreur d'hydratation)
   return new Date(iso).toLocaleDateString("fr-FR", {
+    timeZone: "UTC",
     day: "numeric",
     month: "long",
     year: "numeric",
