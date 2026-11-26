@@ -3,6 +3,7 @@ import { templates } from "@/lib/templates-data"
 import { blogPosts } from "@/lib/blog-data"
 import { services } from "@/lib/services-data"
 import { projectSlugs } from "@/lib/projects-data"
+import { resources } from "@/lib/ressources-data"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://xavieradda.dev"
@@ -122,6 +123,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.updated ? new Date(post.updated) : new Date(post.date),
       changeFrequency: "monthly",
       priority: 0.7,
+    })
+  }
+
+  // Ressources : FR-only (hors routing locale)
+  entries.push({
+    url: `${siteUrl}/ressources`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  })
+  for (const r of resources) {
+    entries.push({
+      url: `${siteUrl}/ressources/${r.slug}`,
+      lastModified: new Date(r.date),
+      changeFrequency: "monthly",
+      priority: 0.6,
     })
   }
 

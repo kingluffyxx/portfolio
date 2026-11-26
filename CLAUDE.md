@@ -1,52 +1,47 @@
-# CLAUDE.md
+# Portfolio Xavier Adda (xavieradda.dev)
+Site vitrine freelance : création de sites & SEO pour TPE, dev fullstack pour startups/ESN. Bilingue FR/EN, blog FR, prise de RDV.
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Tech Stack
+- Next.js 16 App Router + React 19, Tailwind v4 + shadcn/ui (+ daisyui), `motion` pour les animations
+- i18n `next-intl` : locales `fr` (défaut, sans préfixe) / `en`, middleware dans `proxy.ts` (convention Next 16)
+- Resend (formulaire contact), Cal.com API v2 (widget de réservation), Vercel BotID
+- Polices : Satoshi auto-hébergée (`public/fonts/satoshi/`, titres), Inter (texte), Geist Mono
+- Déployé sur Vercel (projet `portfolio`)
 
-## Project Overview
+## Commands
+- `npm run dev` / `npm run build` / `npm run lint`
+- `npx tsx lib/security.test.ts` - check des helpers sécurité (pas de framework de test)
 
-This is a Next.js 16 portfolio application using the App Router architecture, TypeScript, and Tailwind CSS v4. The project was bootstrapped with create-next-app and uses React 19.
+## Important Files
+- `lib/projects-data.ts` - études de cas (`/projets/[slug]`), champs FR + EN dans le même objet
+- `lib/templates-data.ts` - maquettes démo (`/realisations/[slug]`)
+- `lib/services-data.ts`, `lib/blog-data.ts`, `lib/experience.ts` - tout le contenu est en dur, pas de CMS
+- `messages/fr.json` + `messages/en.json` - textes UI
+- `lib/security.ts` - rate limit, validation email, escape HTML, normalisation locale
+- `app/sitemap.ts` - construit depuis les `lib/*-data.ts`, routes statiques listées à la main
+- `app/llms.txt/route.ts`, `app/opengraph-image.tsx`, `app/robots.ts` - SEO/GEO
 
-## Development Commands
+## Rules
+- **CRITICAL** : toute clé ajoutée dans `messages/fr.json` doit l'être aussi dans `messages/en.json` (mêmes clés)
+- Exception : chaînes serveur-only (ex. mails de `app/api/contact/route.ts`) restent inline, sinon elles partent dans le bundle client
+- Le blog et les ressources (`/ressources`, liens envoyés en DM Instagram, contenu dans `lib/ressources-data.ts`, PDF dans `public/ressources/`) sont FR-only : `app/blog/` et `app/ressources/` hors de `[locale]`, exclus du matcher de `proxy.ts`. Toute autre page va sous `app/[locale]/`
+- Nouvelle route statique → l'ajouter dans `app/sitemap.ts` (le contenu des `lib/*-data.ts` y est déjà)
+- Route API publique → TOUJOURS rate limit + validation via `lib/security.ts`, et `checkBotId()` sur les POST
+- `src/` = reliquat de composants shadcn-io (utilisé par `hero.tsx`). Nouveaux composants dans `components/`
+- Env : `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_EMAIL`, `CALCOM_API_KEY`, `NEXT_PUBLIC_CALCOM_EVENT_TYPE_ID`, `NEXT_PUBLIC_SITE_URL` (fallback `https://xavieradda.dev`)
+- Textes du site : jamais de tiret cadratin, ton concret, pas de formulations « IA »
+- Commits : `type(scope): message` en français sans accents (ex. `feat(blog): ...`, `fix(securite): ...`)
 
-### Core Commands
-- `npm run dev` - Start development server at http://localhost:3000 with hot reload
-- `npm run build` - Create production build
-- `npm start` - Run production server (requires build first)
-- `npm run lint` - Run ESLint (only the command, no auto-fix configured)
+## Règles apprises
 
-## Architecture
+- **CRITICAL** : dépôt GitHub public. **NEVER** y écrire un audit ou un document client : copier `audit-template/` hors du dépôt pour chaque audit (rendu PDF et règles dans `audit-template/README.md`).
+- Un push sur `master` part en preview Vercel, pas en production (pushes du 22/10/2026) : relancer en production (MCP Vercel `create_deployment` avec le `deploymentId` de la preview et `target: "production"`), puis vérifier sur xavieradda.dev.
+- Deux fichiers de verrouillage (`package-lock.json`, `pnpm-lock.yaml`) et `node_modules` installé par npm : `pnpm add` échoue (store pnpm). Ajouter un paquet avec `npm install <paquet>`, puis `pnpm add <paquet> --lockfile-only` pour garder les deux à jour.
+- `npx next start -p 3001` échoue (« unknown option '-p' ») : `./node_modules/.bin/next start --port 3001`.
+- **ALWAYS** `lsof -ti:3000` avant `npm run dev` : un autre projet tourne souvent sur 3000, et un 200 sur localhost:3000 peut venir d'un autre site. Sinon `npm run dev -- -p 3001`.
+- Tiret cadratin : contrôler la page rendue, pas seulement `lib/*-data.ts`. Des composants en ajoutent : auteur de citation (`components/blog/blog-content.tsx`), témoignage (`app/[locale]/projets/[slug]/page.tsx`).
+- Article de blog : après le bloc `lead`, une vraie intro de contexte pour un lecteur non technique (pourquoi le sujet, pour qui, ce qu'il y gagne), avant le premier `h2`.
 
-### Next.js App Router Structure
-- Uses Next.js App Router (not Pages Router) with `app/` directory
-- `app/layout.tsx` - Root layout with Geist font configuration (sans and mono variants)
-- `app/page.tsx` - Home page component
-- `app/globals.css` - Global styles with Tailwind CSS v4 and custom CSS variables
+## Tests et types
 
-### Styling Approach
-- **Tailwind CSS v4** via PostCSS plugin (`@tailwindcss/postcss`)
-- Uses Tailwind's new `@theme inline` directive for custom design tokens
-- CSS custom properties for theming (--background, --foreground)
-- Automatic dark mode support via `prefers-color-scheme`
-- Font variables defined: `--font-geist-sans` and `--font-geist-mono`
-
-### TypeScript Configuration
-- Path alias: `@/*` maps to root directory
-- Strict mode enabled
-- JSX transform: `react-jsx` (automatic runtime)
-- Module resolution: `bundler`
-
-### ESLint Configuration
-- Uses new flat config format (eslint.config.mjs)
-- Extends Next.js recommended configs: `core-web-vitals` and `typescript`
-- Ignores: `.next/`, `out/`, `build/`, `next-env.d.ts`
-
-## Key Implementation Details
-
-### Font Loading
-Fonts are loaded via `next/font/google` (Geist and Geist_Mono) and applied through CSS variables in the root layout. When modifying fonts, update both the import and the className in layout.tsx.
-
-### Image Optimization
-Uses Next.js `Image` component for automatic optimization. Static assets are in `public/` and referenced with absolute paths (e.g., `/next.svg`).
-
-### Dark Mode
-Dark mode is CSS-based using media queries, not JavaScript. The `dark:` Tailwind variants work automatically with system preferences.
+- `npm run lint` : 69 erreurs déjà présentes, dont 66 `react/no-unescaped-entities` dans `components/mockups/` : pas une régression, linter les fichiers touchés (`./node_modules/.bin/eslint <fichiers>`).

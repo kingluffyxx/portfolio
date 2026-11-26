@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { getLocale } from "next-intl/server";
 import { ThemeProvider } from "@/components/theme-provider";
 import { BotIdClient } from "botid/client";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -235,6 +236,7 @@ export default async function RootLayout({
           />
           <div className="relative flex flex-col min-h-screen">{children}</div>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
