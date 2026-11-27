@@ -45,7 +45,9 @@ export default async function RessourcePage({ params }: Params) {
 
       <header className="mb-10">
         <p className="text-xs tracking-[0.25em] uppercase font-semibold text-primary mb-4">
-          ● {r.kind === "prompt" ? "Prompt gratuit" : `PDF gratuit · ${r.pages} pages`}
+          ● {r.kind === "pdf"
+            ? `PDF gratuit · ${r.pages} pages`
+            : r.kind === "prompt" ? "Prompt gratuit" : "Commandes gratuites"}
         </p>
         <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-6">
           {r.title}
@@ -66,9 +68,9 @@ export default async function RessourcePage({ params }: Params) {
 
       <section className="mb-12">
         <h2 className="font-bold text-2xl mb-5">
-          {r.kind === "prompt" ? "Comment l'utiliser" : "Ce qu'il y a dedans"}
+          {r.kind === "pdf" ? "Ce qu'il y a dedans" : "Comment l'utiliser"}
         </h2>
-        {r.kind === "prompt" ? (
+        {r.kind !== "pdf" ? (
           <ol className="grid gap-4">
             {r.points.map((p, i) => (
               <li key={p} className="flex gap-4">
@@ -100,6 +102,33 @@ export default async function RessourcePage({ params }: Params) {
           <pre className="p-5 text-sm leading-relaxed whitespace-pre-wrap font-mono select-all max-h-[32rem] overflow-y-auto">
             {r.prompt}
           </pre>
+        </section>
+      )}
+
+      {r.commands && (
+        <section className="mb-12 grid gap-4">
+          {r.commands.map((c, i) => (
+            <div key={c.name} className="rounded-2xl border border-border bg-card p-5">
+              <h2 className="font-bold text-xl font-mono">
+                {i + 1}. {c.name}
+              </h2>
+              <a
+                href={c.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-primary hover:underline"
+              >
+                par {c.by}, sur GitHub
+              </a>
+              <p className="mt-3 mb-4 text-muted-foreground leading-relaxed">{c.what}</p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-lg border border-border bg-muted/50">
+                <pre className="flex-1 min-w-0 text-sm font-mono whitespace-pre-wrap [overflow-wrap:anywhere] select-all">
+                  {c.command}
+                </pre>
+                <CopyButton text={c.command} label="Copier" />
+              </div>
+            </div>
+          ))}
         </section>
       )}
 

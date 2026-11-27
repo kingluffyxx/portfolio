@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Check, Copy } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label = "Copier le prompt" }: { text: string; label?: string }) {
   const [state, setState] = useState<"idle" | "done" | "error">("idle")
 
   async function copy() {
@@ -30,7 +30,7 @@ export function CopyButton({ text }: { text: string }) {
           ? "Copié"
           : state === "error"
             ? "Touche le texte pour le sélectionner"
-            : "Copier le prompt"}
+            : label}
       </span>
     </Button>
   )

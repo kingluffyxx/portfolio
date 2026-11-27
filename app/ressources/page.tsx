@@ -44,7 +44,7 @@ export default function RessourcesIndexPage() {
 
       <div className="grid gap-4">
         {sorted.map((r) => {
-          const Icon = r.kind === "prompt" ? SquareTerminal : FileText
+          const Icon = r.kind === "pdf" ? FileText : SquareTerminal
           return (
             <Link
               key={r.slug}
@@ -56,7 +56,9 @@ export default function RessourcesIndexPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs text-primary font-semibold mb-1">
-                  {r.kind === "prompt" ? "Prompt" : `PDF · ${r.pages} pages`}
+                  {r.kind === "pdf"
+                    ? `PDF · ${r.pages} pages`
+                    : r.kind === "prompt" ? "Prompt" : "Commandes"}
                 </p>
                 <h2 className="font-semibold text-lg leading-snug mb-1 group-hover:text-primary transition-colors">
                   {r.title}

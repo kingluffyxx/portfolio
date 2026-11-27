@@ -6,12 +6,13 @@ export type Resource = {
   title: string
   description: string
   date: string
-  kind: "prompt" | "pdf"
-  // prompt : mode d'emploi ; pdf : sommaire
+  kind: "prompt" | "pdf" | "commandes"
+  // prompt et commandes : mode d'emploi ; pdf : sommaire
   points: string[]
   prompt?: string
   file?: string
   pages?: number
+  commands?: { name: string; what: string; by: string; repo: string; command: string }[]
 }
 
 const optiPrompt = `Tu es un développeur web senior. Audite mon site sur les 24 points ci-dessous (si tu as accès au code, lis-le ; sinon je te donne l'adresse du site).
@@ -57,6 +58,56 @@ Les points 17, 21 et 24 se vérifient à la main : explique-moi comment faire, �
 Termine par les 5 corrections qui auront le plus d'effet sur mon site, dans l'ordre.`
 
 export const resources: Resource[] = [
+  {
+    slug: "skills",
+    title: "5 skills Claude Code pour faire ton site",
+    description:
+      "Les commandes à coller dans Claude Code pour installer frontend-design, claude-seo, superpowers, modern-web-guidance et skill-creator. Tous gratuits.",
+    date: "2026-11-28",
+    kind: "commandes",
+    points: [
+      "Ouvre Claude Code dans le dossier de ton site.",
+      "Copie une commande, colle-la et envoie-la. Elle ouvre la fiche du plugin : valide, c'est installé.",
+      "Fais pareil pour les autres. Si Claude Code ne reconnaît pas l'option marketplace, mets-le à jour avec la commande claude update.",
+    ],
+    commands: [
+      {
+        name: "frontend-design",
+        what: "Ton site n'a plus la tête d'un site fait par IA. Le skill apprend à Claude à éviter l'étiquette en majuscules, le mot unique en couleur, la flèche sur le bouton et les cartes toutes pareilles.",
+        by: "Anthropic",
+        repo: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+        command: "/plugin install frontend-design@claude-plugins-official",
+      },
+      {
+        name: "claude-seo",
+        what: "Un audit SEO de ton site noté sur 100, sur 7 catégories et jusqu'à 500 pages, avec un plan d'action en 4 phases. Lance-le avec /seo audit tonsite.fr.",
+        by: "AgriciDaniel",
+        repo: "https://github.com/AgriciDaniel/claude-seo",
+        command: "/plugin install claude-seo --marketplace AgriciDaniel/claude-seo",
+      },
+      {
+        name: "superpowers",
+        what: "Claude cherche la cause d'un bug avant de corriger : il reproduit le bug, compare avec ce qui marche, teste une hypothèse à la fois, écrit un test, puis corrige.",
+        by: "Jesse Vincent",
+        repo: "https://github.com/obra/superpowers",
+        command: "/plugin install superpowers@claude-plugins-official",
+      },
+      {
+        name: "modern-web-guidance",
+        what: "Avant de coder, Claude consulte les 210 guides de l'équipe Chrome pour suivre les règles du web actuel.",
+        by: "Google Chrome",
+        repo: "https://github.com/GoogleChrome/modern-web-guidance",
+        command: "/plugin install modern-web-guidance --marketplace GoogleChrome/modern-web-guidance",
+      },
+      {
+        name: "skill-creator",
+        what: "Ta méthode devient un skill. Claude te pose 4 questions, puis il l'écrit et le teste avec toi.",
+        by: "Anthropic",
+        repo: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator",
+        command: "/plugin install skill-creator@claude-plugins-official",
+      },
+    ],
+  },
   {
     slug: "opti",
     title: "Le prompt pour vérifier ton site en 24 points",
