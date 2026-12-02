@@ -6,13 +6,14 @@ export type Resource = {
   title: string
   description: string
   date: string
-  kind: "prompt" | "pdf" | "commandes"
-  // prompt et commandes : mode d'emploi ; pdf : sommaire
+  kind: "prompt" | "pdf" | "commandes" | "outils"
+  // prompt, commandes et outils : mode d'emploi ; pdf : sommaire
   points: string[]
   prompt?: string
   file?: string
   pages?: number
   commands?: { name: string; what: string; by: string; repo: string; command: string }[]
+  tools?: { name: string; role: string; what: string; repo: string }[]
 }
 
 const optiPrompt = `Tu es un développeur web senior. Audite mon site sur les 24 points ci-dessous (si tu as accès au code, lis-le ; sinon je te donne l'adresse du site).
@@ -58,6 +59,119 @@ Les points 17, 21 et 24 se vérifient à la main : explique-moi comment faire, �
 Termine par les 5 corrections qui auront le plus d'effet sur mon site, dans l'ordre.`
 
 export const resources: Resource[] = [
+  {
+    slug: "crm",
+    title: "Un CRM automatisé avec Claude : les 8 outils",
+    description:
+      "Les outils open source du Reel pour qu'une IA réponde à tes appels, prenne les rendez-vous dans ton agenda, envoie la confirmation par SMS et garde une fiche par client. Tous gratuits.",
+    date: "2026-12-06",
+    kind: "outils",
+    points: [
+      "Commence par l'agenda et le CRM : ils servent tout seuls, même sans la partie téléphone.",
+      "Ajoute ensuite la voix : jambonz pour le numéro, puis Pipecat avec Whisper et Piper pour la conversation avec Claude.",
+      "Relie le tout avec Activepieces. Si tu bloques sur une installation, demande à Claude Code de te guider pas à pas avec le lien GitHub de l'outil.",
+    ],
+    tools: [
+      {
+        name: "jambonz",
+        role: "Le numéro",
+        what: "Relie ton numéro de téléphone à l'IA : il reçoit les appels et les passe à ton agent.",
+        repo: "https://github.com/jambonz",
+      },
+      {
+        name: "Whisper",
+        role: "Entendre",
+        what: "Transforme la voix de ton client en texte, pour que Claude comprenne ce qu'il demande.",
+        repo: "https://github.com/openai/whisper",
+      },
+      {
+        name: "Piper",
+        role: "Répondre",
+        what: "Transforme la réponse de Claude en voix, pour qu'il parle à ton client.",
+        repo: "https://github.com/OHF-Voice/piper1-gpl",
+      },
+      {
+        name: "Pipecat",
+        role: "La conversation",
+        what: "Fait tourner l'échange entre l'appel, Whisper, Claude et Piper, en temps réel.",
+        repo: "https://github.com/pipecat-ai/pipecat",
+      },
+      {
+        name: "Easy!Appointments",
+        role: "L'agenda",
+        what: "Ton agenda de rendez-vous en ligne : Claude y voit tes vrais créneaux libres et réserve directement dedans.",
+        repo: "https://github.com/alextselegidis/easyappointments",
+      },
+      {
+        name: "textbee",
+        role: "Les SMS",
+        what: "Transforme un vieux téléphone Android en envoi de SMS, pour confirmer le rendez-vous à ton client.",
+        repo: "https://github.com/vernu/textbee",
+      },
+      {
+        name: "Twenty",
+        role: "La fiche client",
+        what: "Le CRM : une fiche par client, avec ses coordonnées et ses rendez-vous.",
+        repo: "https://github.com/twentyhq/twenty",
+      },
+      {
+        name: "Activepieces",
+        role: "Tout relier",
+        what: "Relie l'agenda, les SMS et le CRM à Claude pour qu'il agisse tout seul. Ses briques s'utilisent aussi comme serveur MCP.",
+        repo: "https://github.com/activepieces/activepieces",
+      },
+    ],
+  },
+  {
+    slug: "setup",
+    title: "5 skills Claude pour ton site, du plan à Google",
+    description:
+      "Les commandes pour installer gstack, UI UX Pro Max, Impeccable, l'audit de sécurité de Cloudflare et les skills SEO de Corey Haines. Tous gratuits.",
+    date: "2026-12-05",
+    kind: "commandes",
+    points: [
+      "Ouvre Claude Code dans le dossier de ton site.",
+      "Les commandes qui commencent par /plugin se collent dans Claude Code, une ligne à la fois. Les commandes npx se lancent dans le terminal, dans le dossier de ton site.",
+      "Relance Claude Code quand tout est installé. Si /plugin n'est pas reconnu, mets Claude Code à jour avec la commande claude update.",
+    ],
+    commands: [
+      {
+        name: "gstack",
+        what: "Le plan. Tape /office-hours et décris ton projet : il remet en question ton idée, puis il écrit le plan.",
+        by: "Garry Tan, président de Y Combinator",
+        repo: "https://github.com/garrytan/gstack",
+        command: "/plugin marketplace add garrytan/gstack\n/plugin install gstack@gstack",
+      },
+      {
+        name: "UI UX Pro Max",
+        what: "Le design. Décris ton activité : il choisit les couleurs et les polices qui vont avec, parmi 194 palettes et 74 duos de polices.",
+        by: "nextlevelbuilder",
+        repo: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        command: "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+      },
+      {
+        name: "Impeccable",
+        what: "La chasse au site qui sent l'IA. Avant la mise en ligne, il relit ton site et repère ce qui fait site généré par IA. L'installation propose une vérification automatique à chaque modification : accepte-la.",
+        by: "Paul Bakaus",
+        repo: "https://github.com/pbakaus/impeccable",
+        command: "npx impeccable install",
+      },
+      {
+        name: "security-audit",
+        what: "La sécurité. Il cherche les failles de ton site en six étapes, et chaque faille trouvée passe à un autre agent qui essaie de prouver qu'elle n'existe pas. Demande-lui un audit de sécurité de ton site.",
+        by: "Cloudflare",
+        repo: "https://github.com/cloudflare/security-audit-skill",
+        command: "npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit",
+      },
+      {
+        name: "seo-audit et ai-seo",
+        what: "Le SEO. seo-audit fait l'audit SEO de ton site, ai-seo t'aide à apparaître dans les réponses de ChatGPT et des autres IA.",
+        by: "Corey Haines",
+        repo: "https://github.com/coreyhaines31/marketingskills",
+        command: "npx skills add coreyhaines31/marketingskills --skill seo-audit ai-seo -a claude-code",
+      },
+    ],
+  },
   {
     slug: "skills",
     title: "5 skills Claude Code pour faire ton site",

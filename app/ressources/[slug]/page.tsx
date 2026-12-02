@@ -47,7 +47,8 @@ export default async function RessourcePage({ params }: Params) {
         <p className="text-xs tracking-[0.25em] uppercase font-semibold text-primary mb-4">
           ● {r.kind === "pdf"
             ? `PDF gratuit · ${r.pages} pages`
-            : r.kind === "prompt" ? "Prompt gratuit" : "Commandes gratuites"}
+            : r.kind === "prompt" ? "Prompt gratuit"
+            : r.kind === "outils" ? "Outils gratuits et open source" : "Commandes gratuites"}
         </p>
         <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-6">
           {r.title}
@@ -127,6 +128,28 @@ export default async function RessourcePage({ params }: Params) {
                 </pre>
                 <CopyButton text={c.command} label="Copier" />
               </div>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {r.tools && (
+        <section className="mb-12 grid gap-4">
+          {r.tools.map((t, i) => (
+            <div key={t.name} className="rounded-2xl border border-border bg-card p-5">
+              <p className="text-xs tracking-[0.2em] uppercase font-semibold text-primary mb-1">
+                {i + 1}. {t.role}
+              </p>
+              <h2 className="font-bold text-xl">{t.name}</h2>
+              <p className="mt-2 mb-3 text-muted-foreground leading-relaxed">{t.what}</p>
+              <a
+                href={t.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-primary hover:underline"
+              >
+                Voir sur GitHub
+              </a>
             </div>
           ))}
         </section>
