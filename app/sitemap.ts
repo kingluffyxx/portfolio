@@ -136,5 +136,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
 
+  // Politique de confidentialité : FR-only (exigée par Meta pour l'app Instagram)
+  entries.push({
+    url: `${siteUrl}/confidentialite`,
+    lastModified: new Date("2026-12-02"),
+    changeFrequency: "yearly",
+    priority: 0.2,
+  })
+
   return entries
 }
