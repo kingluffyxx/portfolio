@@ -15,7 +15,7 @@ export default function ConfidentialitePage() {
     <article className="container py-12 md:py-20 max-w-3xl">
       <header className="mb-10">
         <p className="text-xs tracking-[0.25em] uppercase font-semibold text-primary mb-4">
-          ● Mise à jour le 2 décembre 2026
+          ● Mise à jour le 3 décembre 2026
         </p>
         <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-6">
           Politique de confidentialité
@@ -64,9 +64,7 @@ export default function ConfidentialitePage() {
           <p>
             Les messages sont gérés avec BrightBean Chat, un logiciel open
             source que j&apos;héberge sur mon propre serveur, chez Hetzner, en
-            Finlande (Union européenne). Certaines automatisations tournent
-            encore sur le service en ligne de BrightBean (brightbean.xyz), le
-            temps de tout passer sur mon serveur.
+            Finlande (Union européenne).
           </p>
           <p className="mt-3">
             Je garde ces données jusqu&apos;à ce que tu me demandes de les
