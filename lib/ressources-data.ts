@@ -58,7 +58,64 @@ Sécurité et suivi
 Les points 17, 21 et 24 se vérifient à la main : explique-moi comment faire, étape par étape.
 Termine par les 5 corrections qui auront le plus d'effet sur mon site, dans l'ordre.`
 
+const securitePrompt = `Tu es un développeur web senior spécialisé en sécurité. Audite mon appli sur les 20 consignes ci-dessous (si tu as accès au code, lis-le ; sinon je te décris l'appli).
+Pour chaque consigne, réponds : OK, À corriger, À vérifier à la main ou Sans objet (la consigne ne concerne pas mon appli, par exemple pas d'envoi de fichiers). Explique en une phrase simple pourquoi, puis propose la correction. Ne modifie rien avant que je valide.
+Sépare ce que tu as vérifié dans le code de ce que tu supposes. Ne devine pas.
+Commence par un résumé en 3 lignes : le nombre de consignes OK, à corriger et à vérifier, puis la faille la plus grave.
+
+Accès
+1. Toutes les pages privées sont derrière une connexion (une page réservée, ouverte en navigation privée, renvoie vers la connexion)
+2. Chaque utilisateur ne voit que ses propres données (changer un identifiant dans l'adresse ou dans une requête ne donne rien)
+3. Sécurité ligne par ligne (Row Level Security) activée sur la base, si elle le permet (Supabase, PostgreSQL)
+
+Clés secrètes
+4. Aucune clé secrète dans le code : elles sont dans des variables d'environnement, et le fichier .env n'est pas dans Git
+5. Aucune clé secrète envoyée au navigateur (rien de secret dans le code front ni dans une variable publique comme NEXT_PUBLIC_)
+
+Ce que l'utilisateur envoie
+6. Tout ce que l'utilisateur envoie est vérifié côté serveur, pas seulement dans le formulaire
+7. Requêtes préparées ou ORM, jamais de texte collé dans une requête SQL (injection SQL)
+8. Le texte écrit par les utilisateurs est échappé avant d'être affiché (XSS)
+
+Connexion
+9. Mots de passe hachés avec Argon2 ou bcrypt, jamais en clair, ni en MD5 ou SHA-1
+10. Nombre de tentatives de connexion limité
+11. Double authentification sur les comptes admin
+12. Cookies de session en HttpOnly, Secure et SameSite
+
+Navigateur et réseau
+13. HTTPS partout, avec redirection de http vers https
+14. En-têtes de sécurité posés : Content-Security-Policy, Strict-Transport-Security et X-Frame-Options (ou frame-ancestors)
+
+API et fichiers
+15. Nombre d'appels à l'API limité par utilisateur et par adresse IP
+16. Fichiers envoyés filtrés : type vérifié sur le contenu du fichier, taille maximale, stockage hors d'un dossier où ils pourraient s'exécuter
+
+Maintenance
+17. Dépendances à jour, sans faille connue (npm audit ou l'équivalent de ton langage)
+18. Aucun détail technique d'erreur montré aux visiteurs (requête SQL, chemin du serveur, pile d'appels)
+19. Sauvegarde automatique de la base chaque jour, et restauration déjà testée
+
+Relecture
+20. Liste ce qu'un développeur doit relire à la main avant la mise en ligne : ce que tu n'as pas pu vérifier et les endroits les plus sensibles.
+
+Termine par les 5 corrections les plus urgentes, dans l'ordre.`
+
 export const resources: Resource[] = [
+  {
+    slug: "securite",
+    title: "Le prompt pour protéger ton appli en 20 consignes",
+    description:
+      "Colle-le dans ton outil d'IA : il passe ton appli sur les 20 consignes du Reel (accès, clés secrètes, connexion, HTTPS, sauvegardes) et te dit quoi corriger en premier.",
+    date: "2026-12-07",
+    kind: "prompt",
+    points: [
+      "Ouvre l'outil d'IA qui a accès au code de ton appli (Claude Code, Cursor, Codex).",
+      "Colle le prompt et envoie-le.",
+      "Corrige les failles une par une, en commençant par les 5 du résumé. Et avant la mise en ligne, fais relire ton appli par un dev.",
+    ],
+    prompt: securitePrompt,
+  },
   {
     slug: "crm",
     title: "Un CRM automatisé avec Claude : les 8 outils",
