@@ -103,6 +103,45 @@ Termine par les 5 corrections les plus urgentes, dans l'ordre.`
 
 export const resources: Resource[] = [
   {
+    slug: "outils",
+    title: "4 outils d'IA gratuits qui tournent sur ton ordi",
+    description:
+      "Les liens et l'installation d'Ollama, Handy, Chatterbox et Hyperframes : discuter avec une IA, dicter tes textes, faire lire un texte à voix haute et monter une vidéo. Tous gratuits et open source.",
+    date: "2026-12-08",
+    kind: "outils",
+    points: [
+      "Commence par Ollama et Handy : ce sont des applis à télécharger, sans ligne de commande.",
+      "Chatterbox et Hyperframes demandent un peu plus de technique. Si tu bloques, donne le lien GitHub de l'outil à Claude Code et demande-lui de te guider pas à pas.",
+      "Une fois leurs modèles téléchargés, Ollama, Handy et Chatterbox marchent sans internet.",
+    ],
+    tools: [
+      {
+        name: "Ollama",
+        role: "Discuter",
+        what: "Une IA comme ChatGPT qui tourne sur ton ordi, même sans internet. Télécharge l'appli sur ollama.com, ouvre-la et choisis un modèle : il se télécharge une fois, ensuite tes messages restent chez toi.",
+        repo: "https://github.com/ollama/ollama",
+      },
+      {
+        name: "Handy",
+        role: "Dicter",
+        what: "Tu gardes un raccourci clavier appuyé, tu parles, et ton texte s'écrit dans l'appli ouverte. Télécharge-le sur handy.computer, choisis un modèle au premier lancement et autorise le micro quand ton ordi le demande.",
+        repo: "https://github.com/cjpais/Handy",
+      },
+      {
+        name: "Chatterbox",
+        role: "Faire parler",
+        what: "Lit ton texte avec une voix naturelle, dans 23 langues dont le français, et peut prendre ta voix à partir de 10 secondes d'enregistrement. Il s'installe avec Python : demande à Claude Code de l'installer et de lancer l'exemple en français. Il est lent : compte 30 secondes ou plus pour lire une phrase.",
+        repo: "https://github.com/resemble-ai/chatterbox",
+      },
+      {
+        name: "Hyperframes",
+        role: "Monter une vidéo",
+        what: "Claude écrit ta vidéo comme une page web, puis l'exporte en MP4. Lance npx skills add heygen-com/hyperframes dans le terminal, puis décris ta vidéo à Claude Code. Sans code, l'appli Studio existe aussi en version gratuite pour Mac, Windows et Linux.",
+        repo: "https://github.com/heygen-com/hyperframes",
+      },
+    ],
+  },
+  {
     slug: "securite",
     title: "Le prompt pour protéger ton appli en 20 consignes",
     description:
