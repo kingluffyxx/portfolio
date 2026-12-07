@@ -102,7 +102,38 @@ Relecture
 
 Termine par les 5 corrections les plus urgentes, dans l'ordre.`
 
+const briefPrompt = `Tu es un développeur web senior. Je veux une page d'accueil pour mon activité. Avant de coder, pose-moi les questions qui manquent, puis propose-moi le texte de la page. Je le valide, et seulement après tu codes.
+
+Qui je suis : [ton métier] à [ta ville].
+Mes clients : [qui ils sont], qui viennent me voir pour [leur problème].
+Ce que je propose : [tes 3 services], à [leurs prix].
+Mes infos pratiques : [ton adresse], [ton téléphone], [tes horaires]. N'invente aucune info : s'il en manque une, demande-la-moi.
+
+La page que je veux :
+- en haut, une phrase qui dit pour qui je travaille et ce que je règle ;
+- mes 3 services avec leur prix ;
+- un bouton « [Prendre rendez-vous ou Demander un devis] » qui mène à [ton lien de réservation ou ton formulaire] ;
+- [une autre partie si tu veux : avis de clients, photos, questions fréquentes].
+
+Le style : inspire-toi de [le lien d'un site que tu aimes], surtout pour [ce que tu aimes : les couleurs, l'espace, les photos].
+
+Ce que je ne veux pas : des phrases toutes faites comme « Bienvenue sur notre site » ou « avec passion et expertise ».`
+
 export const resources: Resource[] = [
+  {
+    slug: "brief",
+    title: "Le modèle de demande pour faire ton site avec l'IA",
+    description:
+      "Un modèle à remplir et à coller dans Claude ou ChatGPT : ton métier, tes clients, la page que tu veux et un site que tu aimes. Pour que l'IA ne devine pas ton métier, tes prix ou tes horaires.",
+    date: "2026-12-11",
+    kind: "prompt",
+    points: [
+      "Remplace tout ce qui est entre crochets. Plus tu détailles tes clients et leur problème, moins la page sera générique.",
+      "Colle le lien d'un site que tu aimes vraiment, même s'il n'est pas dans ton métier.",
+      "Colle le tout dans Claude ou ChatGPT. Commence par la page d'accueil : les autres pages viennent après, avec la même méthode.",
+    ],
+    prompt: briefPrompt,
+  },
   {
     slug: "plafond",
     title: "Mettre un plafond de dépense sur ta clé IA",
