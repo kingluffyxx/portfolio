@@ -6,14 +6,15 @@ export type Resource = {
   title: string
   description: string
   date: string
-  kind: "prompt" | "pdf" | "commandes" | "outils"
-  // prompt, commandes et outils : mode d'emploi ; pdf : sommaire
+  kind: "prompt" | "pdf" | "commandes" | "outils" | "guide"
+  // prompt, commandes, outils et guide : mode d'emploi ; pdf : sommaire
   points: string[]
   prompt?: string
   file?: string
   pages?: number
   commands?: { name: string; what: string; by: string; repo: string; command: string }[]
-  tools?: { name: string; role: string; what: string; repo: string }[]
+  // repo : lien GitHub par défaut ; linkLabel remplace « Voir sur GitHub » pour un autre lien
+  tools?: { name: string; role: string; what: string; repo: string; linkLabel?: string }[]
 }
 
 const optiPrompt = `Tu es un développeur web senior. Audite mon site sur les 24 points ci-dessous (si tu as accès au code, lis-le ; sinon je te donne l'adresse du site).
@@ -102,6 +103,42 @@ Relecture
 Termine par les 5 corrections les plus urgentes, dans l'ordre.`
 
 export const resources: Resource[] = [
+  {
+    slug: "plafond",
+    title: "Mettre un plafond de dépense sur ta clé IA",
+    description:
+      "Les étapes pour bloquer ta clé Claude, OpenAI ou Gemini au-delà d'un montant par mois. Si ta clé est volée, la facture s'arrête autour de ton plafond.",
+    date: "2026-12-09",
+    kind: "guide",
+    points: [
+      "Choisis un montant un peu au-dessus de ta dépense normale : si tu dépenses 20 $ par mois, un plafond à 50 $ suffit.",
+      "Fais-le sur chaque plateforme où tu as une clé, même celles que tu n'utilises plus. Et supprime les clés dont tu ne te sers pas.",
+      "Le plafond limite la facture si ta clé est volée. Pour éviter le vol, garde tes clés hors du code envoyé au navigateur et hors de GitHub.",
+    ],
+    tools: [
+      {
+        name: "Claude (Anthropic)",
+        role: "Console Claude",
+        what: "Ouvre la page Spend limits de la console. À côté de Monthly spend limit, clique sur Set limit (ou Adjust limit si un plafond existe déjà), puis entre ton montant par mois. Une fois le plafond atteint, les appels faits avec ta clé sont refusés.",
+        repo: "https://platform.claude.com/spending/spend-limits",
+        linkLabel: "Ouvrir Spend limits",
+      },
+      {
+        name: "OpenAI (ChatGPT)",
+        role: "Plateforme OpenAI",
+        what: "Ouvre la page Limits de ton organisation. Dans Spend, clique sur Edit spend limit, entre ton montant par mois, active Enforce a hard limit, puis Save. Sans cette option, tu reçois une alerte mais rien n'est bloqué. Le blocage n'est pas instantané : la dépense peut dépasser un peu le plafond.",
+        repo: "https://platform.openai.com/settings/organization/limits",
+        linkLabel: "Ouvrir Limits",
+      },
+      {
+        name: "Gemini (Google)",
+        role: "Google AI Studio",
+        what: "Ouvre l'onglet Spend d'AI Studio. Dans Monthly spend cap, entre un montant pour chaque projet qui a une clé. Le blocage arrive environ 10 minutes après le dépassement, et ce qui est consommé pendant ce temps reste à payer : garde un plafond bas.",
+        repo: "https://aistudio.google.com/spend",
+        linkLabel: "Ouvrir l'onglet Spend",
+      },
+    ],
+  },
   {
     slug: "outils",
     title: "4 outils d'IA gratuits qui tournent sur ton ordi",

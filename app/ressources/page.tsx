@@ -59,7 +59,8 @@ export default function RessourcesIndexPage() {
                   {r.kind === "pdf"
                     ? `PDF · ${r.pages} pages`
                     : r.kind === "prompt" ? "Prompt"
-                    : r.kind === "outils" ? "Outils" : "Commandes"}
+                    : r.kind === "outils" ? "Outils"
+                    : r.kind === "guide" ? "Guide" : "Commandes"}
                 </p>
                 <h2 className="font-semibold text-lg leading-snug mb-1 group-hover:text-primary transition-colors">
                   {r.title}

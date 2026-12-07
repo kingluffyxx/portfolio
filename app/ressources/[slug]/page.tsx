@@ -48,7 +48,8 @@ export default async function RessourcePage({ params }: Params) {
           ● {r.kind === "pdf"
             ? `PDF gratuit · ${r.pages} pages`
             : r.kind === "prompt" ? "Prompt gratuit"
-            : r.kind === "outils" ? "Outils gratuits et open source" : "Commandes gratuites"}
+            : r.kind === "outils" ? "Outils gratuits et open source"
+            : r.kind === "guide" ? "Guide gratuit" : "Commandes gratuites"}
         </p>
         <h1 className="font-bold text-3xl md:text-4xl lg:text-5xl leading-[1.1] tracking-tight mb-6">
           {r.title}
@@ -148,7 +149,7 @@ export default async function RessourcePage({ params }: Params) {
                 rel="noopener noreferrer"
                 className="text-sm text-primary hover:underline"
               >
-                Voir sur GitHub
+                {t.linkLabel ?? "Voir sur GitHub"}
               </a>
             </div>
           ))}
