@@ -119,7 +119,32 @@ Le style : inspire-toi de [le lien d'un site que tu aimes], surtout pour [ce que
 
 Ce que je ne veux pas : des phrases toutes faites comme « Bienvenue sur notre site » ou « avec passion et expertise ».`
 
+const robotPrompt = `Tu es un développeur web senior. Je veux que le texte de mes pages soit déjà dans le code envoyé par le serveur, pour que les robots qui ne lancent pas le JavaScript (ceux de ChatGPT, Claude et Perplexity) puissent le lire.
+
+1. Regarde avec quoi mon site est fait et, pour chaque page, dis-moi si son texte est déjà dans le HTML envoyé, sans JavaScript.
+2. Propose la solution la plus simple pour mon site : pré-rendu au moment de la construction du site, ou rendu côté serveur. Attends que je valide avant de modifier quoi que ce soit.
+3. Fais la correction sans changer l'apparence du site.
+4. Vérifie mon fichier robots.txt : OAI-SearchBot, le robot de recherche de ChatGPT, ne doit pas être bloqué.
+5. Montre-moi comment vérifier moi-même : dans Chrome avec le code source de la page (Ctrl+U), et avec une commande curl sur l'adresse en ligne.
+
+Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.`
+
 export const resources: Resource[] = [
+  {
+    slug: "robot",
+    title: "Le test pour savoir si ChatGPT lit ton site",
+    description:
+      "Le test en 10 secondes pour voir si les robots de ChatGPT, Claude et Perplexity lisent le texte de ton site, et la demande à donner à Claude ou à ton prestataire si le texte manque.",
+    date: "2026-12-12",
+    kind: "guide",
+    points: [
+      "Ouvre ton site dans Chrome, sur ordi. Fais Ctrl+U (sur Mac : Cmd+Option+U) pour afficher le code source, puis Ctrl+F (sur Mac : Cmd+F) et tape une phrase de ta page d'accueil. Si elle n'y est pas, les robots de ChatGPT, Claude et Perplexity ne la lisent pas : ils ne lancent pas le JavaScript. Refais le test sur 2 ou 3 pages importantes.",
+      "Ouvre tonsite.fr/robots.txt. Si tu y vois « User-agent: OAI-SearchBot » ou « User-agent: * » suivi de « Disallow: / », ChatGPT ne montrera pas ton site dans ses réponses. Bloquer GPTBot ne change rien à la recherche : il sert à entraîner l'IA.",
+      "Si ton domaine passe par Cloudflare, regarde son réglage des robots IA : « Block » les bloque tous, recherche comprise, alors que « Disallow AI Training » ne bloque que l'entraînement.",
+      "Si la phrase manque, colle la demande ci-dessous dans Claude, ou envoie-la à ton prestataire avec les mots « rendu côté serveur » ou « pré-rendu ». Une fois le site remis en ligne, refais le test.",
+    ],
+    prompt: robotPrompt,
+  },
   {
     slug: "brief",
     title: "Le modèle de demande pour faire ton site avec l'IA",
