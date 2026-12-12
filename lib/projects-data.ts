@@ -578,11 +578,11 @@ export const projects: Record<ProjectSlug, ProjectData> = {
   pns: {
     slug: "pns",
     image: "/images/projects/pns.jpg",
-    tags: ["Symfony", "PHP 8", "MySQL", "Doctrine", "Twig"],
+    tags: ["Symfony", "PHP 8", "MariaDB", "Doctrine", "Twig"],
     stack: [
-      { category: "Backend", items: ["Symfony 6.4", "PHP 8", "Doctrine"] },
-      { category: "Frontend", items: ["Twig", "Bootstrap", "Stimulus"] },
-      { category: "Infra", items: ["MySQL", "Sendgrid", "Sentry"] },
+      { category: "Backend", items: ["Symfony 3.4", "PHP 8.3", "Doctrine"] },
+      { category: "Frontend", items: ["Twig", "Bootstrap", "Assetic"] },
+      { category: "Infra", items: ["MariaDB", "Brevo", "Hostinger"] },
     ],
     links: { live: "https://www.pns-mooc.com/fr/" },
     status: "live",
@@ -592,11 +592,11 @@ export const projects: Record<ProjectSlug, ProjectData> = {
       tagline:
         "Plateforme e-learning (LMS) bilingue pour créer et diffuser des MOOC de formation en santé, en ligne sur pns-mooc.com.",
       description:
-        "Refonte d'une plateforme de MOOC dédiée à la formation en santé : parcours composés de modules et de cours, quiz, attestations de réussite et back-office complet. Site bilingue FR/EN.",
+        "Plateforme de MOOC dédiée à la formation en santé : parcours composés de modules et de cours, quiz, attestations de réussite et back-office complet. Site bilingue FR/EN.",
       longDescription:
         "PNS (Pédagogie Numérique en Santé) est une plateforme de MOOC permettant de créer et diffuser des formations en ligne pour les professionnels et étudiants en santé. Chaque MOOC se compose de modules et de cours, avec teasers, partenaires, équipes et comités scientifiques. Les apprenants s'inscrivent, suivent les modules, passent des quiz (avec système de chances) et obtiennent une attestation de réussite au-delà d'un seuil paramétrable. Un MOOC peut être public, protégé par mot de passe ou réservé aux administrateurs. Le back-office permet de gérer l'ensemble des contenus, médias et utilisateurs, et l'interface est entièrement traduite FR/EN. La plateforme est en ligne sur pns-mooc.com.",
       context:
-        "Prestation freelance : refonte technique d'une plateforme LMS/MOOC existante (migration Symfony 3 vers 6.4) tout en conservant les fonctionnalités pédagogiques.",
+        "Prestation freelance : maintenance et évolution d'une plateforme LMS/MOOC en production (Symfony 3.4 sur PHP 8.3), dont son passage chez un nouvel hébergeur.",
       highlights: [
         "Création et diffusion de MOOC (modules, cours, sessions)",
         "Quiz et questionnaires avec correction et système de chances",
@@ -615,11 +615,11 @@ export const projects: Record<ProjectSlug, ProjectData> = {
       tagline:
         "Bilingual e-learning platform (LMS) to build and deliver health-training MOOCs, live on pns-mooc.com.",
       description:
-        "Rebuild of a MOOC platform dedicated to health training: learning paths made of modules and courses, quizzes, completion certificates and a full back-office. Bilingual FR/EN.",
+        "A MOOC platform dedicated to health training: learning paths made of modules and courses, quizzes, completion certificates and a full back-office. Bilingual FR/EN.",
       longDescription:
         "PNS (Digital Education in Health) is a MOOC platform to create and deliver online training for health professionals and students. Each MOOC is made of modules and courses, with teasers, partners, teams and scientific committees. Learners sign up, follow the modules, take quizzes (with an attempts system) and earn a completion certificate above a configurable threshold. A MOOC can be public, password-protected or admin-only. The back-office manages all content, media and users, and the interface is fully translated FR/EN. The platform is live on pns-mooc.com.",
       context:
-        "Freelance work: technical rebuild of an existing LMS/MOOC platform (Symfony 3 to 6.4 migration) while preserving the educational features.",
+        "Freelance work: maintenance and evolution of an LMS/MOOC platform in production (Symfony 3.4 on PHP 8.3), including its move to a new host.",
       highlights: [
         "Create and deliver MOOCs (modules, courses, sessions)",
         "Quizzes and questionnaires with grading and an attempts system",
