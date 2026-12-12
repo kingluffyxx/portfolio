@@ -125,7 +125,7 @@
         "period": "January 2019",
         "duration": "6 years",
         "current": true,
-        "stack": ["Symfony 3.4", "PHP", "MySQL", "I18n"],
+        "stack": ["Symfony 3.4", "PHP", "MariaDB", "I18n"],
         "impacts": [
           { "icon": "performance", "text": "Ongoing maintenance of an e-learning platform" },
           { "icon": "feature", "text": "Development of new business features" },
