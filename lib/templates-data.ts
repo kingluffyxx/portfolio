@@ -30,7 +30,7 @@ export interface Template {
   recommendedService: string
   /** Si défini, la card devient un vrai projet live (badge + lien externe) */
   liveUrl?: string
-  /** Démo interactive servie depuis public/ (restaurant fictif) : la card l'ouvre dans un nouvel onglet, badge DÉMO */
+  /** Maquette en HTML servie depuis public/ (restaurant fictif) : la card l'ouvre dans un nouvel onglet */
   demoUrl?: string
   /** Tags techniques affichés quand c'est un vrai projet */
   techStack?: string[]
@@ -241,17 +241,17 @@ export const templates: Template[] = [
       title: "Restaurant asiatique haut de gamme",
       industry: "Restauration",
       description:
-        "Démo interactive pour un restaurant fictif, HAI : table qui tourne, carte qui se feuillette, cocktails et réservation avec précommande.",
-      ctaLabel: "Voir la démo",
-      mood: "Restaurant fictif",
+        "Maquette pour un restaurant fictif, HAI : table qui tourne, carte qui se feuillette, cocktails et réservation avec précommande.",
+      ctaLabel: "Voir la maquette",
+      mood: "Premium & gourmand",
     },
     en: {
       title: "Premium Asian restaurant",
       industry: "Restaurant",
       description:
-        "Interactive demo for a fictional restaurant, HAI: a rotating table, a menu you leaf through, cocktails and booking with pre-order.",
-      ctaLabel: "View the demo",
-      mood: "Fictional restaurant",
+        "Mockup for a fictional restaurant, HAI: a rotating table, a menu you leaf through, cocktails and booking with pre-order.",
+      ctaLabel: "View mockup",
+      mood: "Premium & gourmet",
     },
   },
   {

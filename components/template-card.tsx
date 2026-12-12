@@ -38,8 +38,8 @@ export function TemplateCard({ template }: TemplateCardProps) {
       : `/services/${template.recommendedService}`)
 
   const labels = locale === "en"
-    ? { welcome: "Welcome", visit: "Visit site", preview: "View mockup", demo: "View the demo", start: "Start", start2: "Start" }
-    : { welcome: "Bienvenue", visit: "Visiter le site", preview: "Voir la maquette", demo: "Voir la démo", start: "Démarrer", start2: "Démarrer" }
+    ? { welcome: "Welcome", visit: "Visit site", preview: "View mockup", start: "Start", start2: "Start" }
+    : { welcome: "Bienvenue", visit: "Visiter le site", preview: "Voir la maquette", start: "Démarrer", start2: "Démarrer" }
 
   const Wrapper = ({ children }: { children: React.ReactNode }) =>
     isLive || isDemo ? (
@@ -80,13 +80,6 @@ export function TemplateCard({ template }: TemplateCardProps) {
                   <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
                 </span>
                 LIVE
-              </Badge>
-            </div>
-          )}
-          {isDemo && (
-            <div className="absolute top-3 right-3 z-10">
-              <Badge className="shadow-lg">
-                {locale === "en" ? "INTERACTIVE DEMO" : "DÉMO INTERACTIVE"}
               </Badge>
             </div>
           )}
@@ -225,7 +218,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
               </>
             ) : isDemo ? (
               <>
-                {labels.demo}
+                {labels.preview}
                 <ExternalLink className="w-4 h-4" />
               </>
             ) : hasPreviewPage ? (
