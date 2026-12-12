@@ -1,4 +1,4 @@
-export type ProjectSlug = "flowsolo" | "steamhunter" | "artedas" | "ilearnromanian" | "theredmaster" | "crse-idf" | "copresen" | "pns"
+export type ProjectSlug = "flowsolo" | "steamhunter" | "artedas" | "rexchange" | "ilearnromanian" | "theredmaster" | "crse-idf" | "copresen" | "pns"
 export type Locale = "fr" | "en"
 
 /** Locale-sensitive prose for a project */
@@ -234,6 +234,69 @@ export const projects: Record<ProjectSlug, ProjectData> = {
         role: "DevOps Engineer, Artedas France",
         authorUrl: "https://www.linkedin.com/in/aur%C3%A9lien-jouanisson-5729b5a8/",
       },
+    },
+  },
+  rexchange: {
+    slug: "rexchange",
+    image: "/images/projects/rexchange-home.jpg",
+    tags: ["WordPress", "WooCommerce", "PHP", "Sass", "Vite"],
+    stack: [
+      { category: "Backend", items: ["WordPress", "WooCommerce", "PHP"] },
+      { category: "Frontend", items: ["Thème sur mesure", "Sass", "Vite"] },
+      { category: "Prestation", items: ["Boutique en ligne", "Reprise de projet", "Mise en production"] },
+    ],
+    links: { live: "https://rexchange.ch/fr/shop/" },
+    status: "live",
+    datePublished: "2026-10-12",
+    fr: {
+      title: "Rex Change : boutique en ligne de métaux précieux",
+      tagline:
+        "Boutique WooCommerce de pièces et de lingots d'or et d'argent, intégrée au site d'un comptoir d'échange genevois.",
+      description:
+        "Travail sur la boutique de Rex Change, comptoir d'échange à Genève : catalogue de métaux précieux, prix de vente et de rachat suivant le cours, en francs suisses et en deux langues.",
+      longDescription:
+        "Rex Change est un comptoir d'échange genevois (devises, métaux précieux, crypto) ouvert aux particuliers et aux professionnels. Son site WordPress avait été confié à un précédent prestataire, qui avait arrêté le développement en cours de route, boutique comprise. Ma mission portait sur la boutique : la remettre en état et la terminer sur le site existant. Le catalogue présente les pièces et les lingots par métal, avec sur chaque produit un prix d'achat et un prix de rachat calculés à partir du cours du marché, en francs suisses, en français et en anglais. Le thème sur mesure se charge uniquement de l'affichage (Sass compilé avec Vite), la logique reste dans WooCommerce et ses extensions. La boutique a été préparée sur un site de test avant la mise en production, puis le code et sa documentation ont été remis à l'équipe interne qui reprend le site.",
+      context:
+        "Prestation client en freelance : reprise d'un développement abandonné et livraison de la boutique WooCommerce sur le site WordPress existant du client.",
+      highlights: [
+        "Catalogue de pièces et de lingots, classés par métal",
+        "Prix d'achat et prix de rachat sur chaque produit, selon le cours",
+        "Prix en francs suisses, boutique en français et en anglais",
+        "Commande avec retrait au comptoir à Genève",
+        "Thème sur mesure limité à l'affichage, logique dans WooCommerce",
+        "Passation du code et de la documentation à l'équipe interne",
+      ],
+      results: [
+        "Boutique en ligne sur rexchange.ch, 22 produits publiés",
+        "Développement abandonné par un précédent prestataire, repris et livré",
+        "Site remis à l'équipe interne du client avec sa documentation",
+      ],
+      statusLabel: "En ligne",
+    },
+    en: {
+      title: "Rex Change: an online shop for precious metals",
+      tagline:
+        "WooCommerce shop for gold and silver coins and bars, built into the website of a Geneva exchange office.",
+      description:
+        "Work on the Rex Change shop, an exchange office in Geneva: a precious metals catalog with buy and buyback prices that follow the market, in Swiss francs and in two languages.",
+      longDescription:
+        "Rex Change is an exchange office in Geneva (currencies, precious metals, crypto) serving individuals and businesses. Its WordPress site had been handed to a previous contractor who stopped development halfway, shop included. My mission was the shop: bring it back into shape and finish it on the existing site. The catalog shows coins and bars by metal, each product with a buy price and a buyback price based on the market rate, in Swiss francs, in French and English. The custom theme only handles display (Sass built with Vite), the logic stays in WooCommerce and its extensions. The shop was prepared on a test site before going to production, then the code and its documentation were handed over to the in-house team taking over the site.",
+      context:
+        "Freelance client work: taking over an abandoned build and delivering the WooCommerce shop on the client's existing WordPress site.",
+      highlights: [
+        "Catalog of coins and bars, sorted by metal",
+        "Buy price and buyback price on every product, based on the market rate",
+        "Prices in Swiss francs, shop in French and English",
+        "Orders with pickup at the Geneva counter",
+        "Custom theme limited to display, logic in WooCommerce",
+        "Handover of the code and documentation to the in-house team",
+      ],
+      results: [
+        "Shop live on rexchange.ch, 22 products published",
+        "Build abandoned by a previous contractor, taken over and delivered",
+        "Site handed over to the client's in-house team with its documentation",
+      ],
+      statusLabel: "Live",
     },
   },
 
@@ -522,16 +585,16 @@ export const projects: Record<ProjectSlug, ProjectData> = {
       { category: "Infra", items: ["MySQL", "Sendgrid", "Sentry"] },
     ],
     links: { live: "https://www.pns-mooc.com/fr/" },
-    status: "development",
+    status: "live",
     datePublished: "2025-02-01",
     fr: {
       title: "PNS : plateforme de MOOC en Pédagogie Numérique en Santé",
       tagline:
-        "Plateforme e-learning (LMS) bilingue pour créer et diffuser des MOOC de formation en santé, en ligne et en cours de refonte technique sous Symfony 6.4.",
+        "Plateforme e-learning (LMS) bilingue pour créer et diffuser des MOOC de formation en santé, en ligne sur pns-mooc.com.",
       description:
         "Refonte d'une plateforme de MOOC dédiée à la formation en santé : parcours composés de modules et de cours, quiz, attestations de réussite et back-office complet. Site bilingue FR/EN.",
       longDescription:
-        "PNS (Pédagogie Numérique en Santé) est une plateforme de MOOC permettant de créer et diffuser des formations en ligne pour les professionnels et étudiants en santé. Chaque MOOC se compose de modules et de cours, avec teasers, partenaires, équipes et comités scientifiques. Les apprenants s'inscrivent, suivent les modules, passent des quiz (avec système de chances) et obtiennent une attestation de réussite au-delà d'un seuil paramétrable. Un MOOC peut être public, protégé par mot de passe ou réservé aux administrateurs. Le back-office permet de gérer l'ensemble des contenus, médias et utilisateurs, et l'interface est entièrement traduite FR/EN. La plateforme est en ligne (pns-mooc.com) et fait l'objet d'une refonte technique en cours, de Symfony 3.4 vers Symfony 6.4 / PHP 8, avec Doctrine, Sentry et Webpack Encore.",
+        "PNS (Pédagogie Numérique en Santé) est une plateforme de MOOC permettant de créer et diffuser des formations en ligne pour les professionnels et étudiants en santé. Chaque MOOC se compose de modules et de cours, avec teasers, partenaires, équipes et comités scientifiques. Les apprenants s'inscrivent, suivent les modules, passent des quiz (avec système de chances) et obtiennent une attestation de réussite au-delà d'un seuil paramétrable. Un MOOC peut être public, protégé par mot de passe ou réservé aux administrateurs. Le back-office permet de gérer l'ensemble des contenus, médias et utilisateurs, et l'interface est entièrement traduite FR/EN. La plateforme est en ligne sur pns-mooc.com.",
       context:
         "Prestation freelance : refonte technique d'une plateforme LMS/MOOC existante (migration Symfony 3 vers 6.4) tout en conservant les fonctionnalités pédagogiques.",
       highlights: [
@@ -544,18 +607,17 @@ export const projects: Record<ProjectSlug, ProjectData> = {
       ],
       results: [
         "Plateforme MOOC en ligne sur pns-mooc.com",
-        "Refonte technique vers Symfony 6.4 / PHP 8 en cours",
       ],
-      statusLabel: "Refonte en cours",
+      statusLabel: "En ligne",
     },
     en: {
       title: "PNS: a MOOC platform for digital education in health",
       tagline:
-        "Bilingual e-learning platform (LMS) to build and deliver health-training MOOCs, rebuilt on Symfony 6.4.",
+        "Bilingual e-learning platform (LMS) to build and deliver health-training MOOCs, live on pns-mooc.com.",
       description:
         "Rebuild of a MOOC platform dedicated to health training: learning paths made of modules and courses, quizzes, completion certificates and a full back-office. Bilingual FR/EN.",
       longDescription:
-        "PNS (Digital Education in Health) is a MOOC platform to create and deliver online training for health professionals and students. Each MOOC is made of modules and courses, with teasers, partners, teams and scientific committees. Learners sign up, follow the modules, take quizzes (with an attempts system) and earn a completion certificate above a configurable threshold. A MOOC can be public, password-protected or admin-only. The back-office manages all content, media and users, and the interface is fully translated FR/EN. The platform is live (pns-mooc.com) and is undergoing an ongoing technical rebuild, from Symfony 3.4 to Symfony 6.4 / PHP 8, with Doctrine, Sentry and Webpack Encore.",
+        "PNS (Digital Education in Health) is a MOOC platform to create and deliver online training for health professionals and students. Each MOOC is made of modules and courses, with teasers, partners, teams and scientific committees. Learners sign up, follow the modules, take quizzes (with an attempts system) and earn a completion certificate above a configurable threshold. A MOOC can be public, password-protected or admin-only. The back-office manages all content, media and users, and the interface is fully translated FR/EN. The platform is live on pns-mooc.com.",
       context:
         "Freelance work: technical rebuild of an existing LMS/MOOC platform (Symfony 3 to 6.4 migration) while preserving the educational features.",
       highlights: [
@@ -568,9 +630,8 @@ export const projects: Record<ProjectSlug, ProjectData> = {
       ],
       results: [
         "MOOC platform live on pns-mooc.com",
-        "Technical rebuild to Symfony 6.4 / PHP 8 in progress",
       ],
-      statusLabel: "Rebuild in progress",
+      statusLabel: "Live",
     },
   },
 }
