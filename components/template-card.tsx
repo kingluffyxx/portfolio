@@ -14,13 +14,14 @@ interface TemplateCardProps {
 export function TemplateCard({ template }: TemplateCardProps) {
   const locale = (useLocale() as Locale) || "fr"
   const content = getLocalizedTemplate(template, locale)
-  const { style, liveUrl, techStack, image } = template
+  const { style, liveUrl, demoUrl, techStack, image } = template
   const mockup = content.mockup
   const isLive = Boolean(liveUrl)
+  const isDemo = Boolean(demoUrl)
   const hasMockup = Boolean(mockup)
   const hasRealImage = Boolean(image)
-  // Image présente sans liveUrl = capture de maquette premium → page preview existe
-  const hasPreviewPage = hasMockup || (hasRealImage && !isLive)
+  // Image présente sans liveUrl ni demoUrl = capture de maquette premium → page preview existe
+  const hasPreviewPage = hasMockup || (hasRealImage && !isLive && !isDemo)
 
   const fontFamily =
     style.font === "serif"
@@ -31,16 +32,17 @@ export function TemplateCard({ template }: TemplateCardProps) {
 
   const href =
     liveUrl ??
+    demoUrl ??
     (hasPreviewPage
       ? `/realisations/${template.slug}`
       : `/services/${template.recommendedService}`)
 
   const labels = locale === "en"
-    ? { welcome: "Welcome", visit: "Visit site", preview: "View mockup", start: "Start", start2: "Start" }
-    : { welcome: "Bienvenue", visit: "Visiter le site", preview: "Voir la maquette", start: "Démarrer", start2: "Démarrer" }
+    ? { welcome: "Welcome", visit: "Visit site", preview: "View mockup", demo: "View the demo", start: "Start", start2: "Start" }
+    : { welcome: "Bienvenue", visit: "Visiter le site", preview: "Voir la maquette", demo: "Voir la démo", start: "Démarrer", start2: "Démarrer" }
 
   const Wrapper = ({ children }: { children: React.ReactNode }) =>
-    isLive ? (
+    isLive || isDemo ? (
       <a
         href={href}
         target="_blank"
@@ -78,6 +80,13 @@ export function TemplateCard({ template }: TemplateCardProps) {
                   <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
                 </span>
                 LIVE
+              </Badge>
+            </div>
+          )}
+          {isDemo && (
+            <div className="absolute top-3 right-3 z-10">
+              <Badge className="shadow-lg">
+                {locale === "en" ? "INTERACTIVE DEMO" : "DÉMO INTERACTIVE"}
               </Badge>
             </div>
           )}
@@ -212,6 +221,11 @@ export function TemplateCard({ template }: TemplateCardProps) {
             {isLive ? (
               <>
                 {labels.visit}
+                <ExternalLink className="w-4 h-4" />
+              </>
+            ) : isDemo ? (
+              <>
+                {labels.demo}
                 <ExternalLink className="w-4 h-4" />
               </>
             ) : hasPreviewPage ? (

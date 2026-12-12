@@ -30,6 +30,8 @@ export interface Template {
   recommendedService: string
   /** Si défini, la card devient un vrai projet live (badge + lien externe) */
   liveUrl?: string
+  /** Démo interactive servie depuis public/ (restaurant fictif) : la card l'ouvre dans un nouvel onglet, badge DÉMO */
+  demoUrl?: string
   /** Tags techniques affichés quand c'est un vrai projet */
   techStack?: string[]
   /** Screenshot réel du projet, affiché à la place du mockup CSS */
@@ -215,6 +217,41 @@ export const templates: Template[] = [
           phone: "+33 5 61 23 45 67",
         },
       },
+    },
+  },
+  {
+    slug: "restaurant-asiatique",
+    category: "vitrine",
+    style: {
+      primary: "#F2B544",
+      secondary: "#D63A24",
+      bg: "#0D2331",
+      font: "sans",
+    },
+    features: [
+      "Table qui tourne vers chaque plat signature",
+      "Carte en forme de livre qui se feuillette",
+      "Précommande reprise dans la réservation",
+      "Chargement rapide, même en 4G",
+    ],
+    recommendedService: "site-vitrine",
+    demoUrl: "/demos/hai/index.html",
+    image: "/images/templates/restaurant-asiatique-hai.jpg",
+    fr: {
+      title: "Restaurant asiatique haut de gamme",
+      industry: "Restauration",
+      description:
+        "Démo interactive pour un restaurant fictif, HAI : table qui tourne, carte qui se feuillette, cocktails et réservation avec précommande.",
+      ctaLabel: "Voir la démo",
+      mood: "Restaurant fictif",
+    },
+    en: {
+      title: "Premium Asian restaurant",
+      industry: "Restaurant",
+      description:
+        "Interactive demo for a fictional restaurant, HAI: a rotating table, a menu you leaf through, cocktails and booking with pre-order.",
+      ctaLabel: "View the demo",
+      mood: "Fictional restaurant",
     },
   },
   {
