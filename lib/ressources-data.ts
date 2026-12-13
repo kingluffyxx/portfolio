@@ -129,7 +129,92 @@ const robotPrompt = `Tu es un développeur web senior. Je veux que le texte de m
 
 Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.`
 
+const uxPrompt = `Tu es un développeur web senior. Vérifie mon site sur les 7 points ci-dessous (si tu as accès au code, lis-le ; sinon je te donne l'adresse du site).
+Pour chaque point, réponds : OK, À corriger ou À vérifier à la main. Explique en une phrase simple pourquoi, puis propose la correction. Ne modifie rien avant que je valide.
+
+1. Chaque image a sa largeur et sa hauteur réservées, pour que le texte ne saute pas pendant le chargement.
+2. Pas de carrousel qui défile tout seul en haut de la page d'accueil.
+3. Le numéro de téléphone et l'adresse mail sont cliquables (liens tel: et mailto:).
+4. Sur téléphone, les liens et les boutons font au moins 44 pixels de haut et sont assez espacés pour le pouce.
+5. Les formulaires acceptent un numéro écrit avec des espaces ou avec +33.
+6. Un formulaire incomplet dit ce qui manque, à côté du champ, au lieu de griser le bouton sans explication.
+7. Aucune pop-up ne s'ouvre dès l'arrivée sur la page.
+
+Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.
+Termine par les corrections qui auront le plus d'effet, dans l'ordre.`
+
+const boutiquePrompt = `Tu es un développeur e-commerce senior. Vérifie ma boutique en ligne sur les 4 points ci-dessous (si tu as accès au code ou au thème, lis-le ; sinon je te donne l'adresse de la boutique).
+Pour chaque point, réponds : OK, À corriger ou À vérifier à la main. Explique en une phrase simple pourquoi, puis propose la correction pour ma solution (Shopify, WooCommerce, autre). Ne modifie rien avant que je valide.
+
+1. Les photos produits ont le même fond, le même format et le même cadrage.
+2. Les frais de livraison sont affichés sur la fiche produit, avant le panier.
+3. La livraison annonce une date (« chez toi le jeudi 18 décembre ») et pas seulement un délai en jours ouvrés.
+4. Sur téléphone, le bouton du panier reste visible en bas de l'écran quand on descend dans la fiche produit.
+
+Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.`
+
+const demarquePrompt = `Tu es un développeur web senior. Vérifie mon site sur les 4 points ci-dessous (si tu as accès au code, lis-le ; sinon je te donne l'adresse du site).
+Pour chaque point, réponds : OK, À corriger ou À vérifier à la main. Explique en une phrase simple pourquoi, puis propose la correction. Ne modifie rien avant que je valide.
+
+1. Chaque page a une image de partage (balise og:image) en 1200 sur 630 pixels, pour qu'un lien envoyé sur WhatsApp ou Messenger s'affiche avec une image.
+2. Le haut de la page d'accueil dit en une phrase ce que je fais, pour qui et où.
+3. Le titre de chaque page (balise title) contient mon métier et ma ville, et le site a une icône d'onglet (favicon) à mon logo.
+4. Mes tarifs affichent un prix de départ (« à partir de ») plutôt que « sur devis ».
+
+Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.`
+
 export const resources: Resource[] = [
+  {
+    slug: "demarque",
+    title: "4 astuces pour te démarquer de tes concurrents",
+    description:
+      "Les 4 astuces du reel, avec le test à faire sur ton site et la correction pour chacune : image de partage, phrase du haut de page, titre d'onglet et prix affiché.",
+    date: "2026-12-15",
+    kind: "guide",
+    points: [
+      "L'image de partage : envoie l'adresse de ton site dans une conversation WhatsApp avec toi-même. S'il n'y a pas d'image, ajoute une image de partage (la balise og:image) en 1200 sur 630 pixels, avec ton nom et ton métier lisibles.",
+      "Ce que l'IA comprend de ton site : demande à ChatGPT « Que vend [l'adresse de ton site], et à qui ? ». S'il reste vague, écris tout en haut de ta page d'accueil, en une phrase, ce que tu fais, pour qui et où. Par exemple : « Salon de coiffure à Nantes, pour femmes, hommes et enfants ».",
+      "Le titre de l'onglet : regarde l'onglet de ton navigateur sur ta page d'accueil. S'il affiche juste « Accueil », mets ton nom, ton métier et ta ville dans la balise title, par exemple « Salon Iris · Coiffure à Nantes ». C'est souvent ce titre que Google affiche. Ajoute aussi ton logo en icône d'onglet (favicon).",
+      "Le prix : si tes concurrents écrivent « sur devis », affiche un prix de départ, par exemple « à partir de 25 € ». Le visiteur sait tout de suite si c'est dans son budget.",
+      "Pour tout vérifier d'un coup, colle la demande ci-dessous dans Claude avec l'adresse de ton site ou son code.",
+    ],
+    prompt: demarquePrompt,
+  },
+  {
+    slug: "boutique",
+    title: "La checklist d'une boutique en ligne qui fait pro",
+    description:
+      "Les 4 points du reel à vérifier sur ta boutique, avec la correction pour chacun : photos produits, frais de livraison, date de livraison et bouton du panier.",
+    date: "2026-12-14",
+    kind: "guide",
+    points: [
+      "Les photos produits : mets-les toutes sur le même fond, au même format (carré ou 4:5) et avec le même cadrage. Si tu les prends toi-même, garde le même endroit et la même lumière pour toute la série.",
+      "Les frais de livraison : affiche-les sur la fiche produit, juste sous le bouton du panier, avec le montant à partir duquel la livraison est offerte s'il y en a un. Le client ne doit pas les découvrir au moment de payer.",
+      "La date de livraison : remplace « 3 à 5 jours ouvrés » par une vraie date, par exemple « chez toi le jeudi 18 décembre si tu commandes avant 14 h ». Shopify et WooCommerce ont des extensions qui la calculent toutes seules.",
+      "Le bouton du panier sur téléphone : sur la fiche produit, il doit rester visible en bas de l'écran pendant que le client descend. Teste sur ton téléphone : descends jusqu'aux avis, le bouton doit toujours être là.",
+      "Pour tout vérifier d'un coup, colle la demande ci-dessous dans Claude avec l'adresse de ta boutique.",
+    ],
+    prompt: boutiquePrompt,
+  },
+  {
+    slug: "ux",
+    title: "Les 7 détails qui changent ton site",
+    description:
+      "La checklist du reel : pour chaque détail, le test à faire sur ton site en moins d'une minute, et la correction. Avec une demande à coller dans Claude pour qu'il vérifie tout.",
+    date: "2026-12-13",
+    kind: "guide",
+    points: [
+      "Le texte qui saute : ouvre ton site sur ton téléphone et regarde pendant le chargement. Si le texte bouge quand une image arrive, donne à chaque image sa largeur et sa hauteur dans le code (attributs width et height) : la place est réservée avant que l'image arrive.",
+      "Le carrousel qui défile tout seul : remplace-le par une seule image avec ton message principal. Si tu gardes plusieurs images, laisse le visiteur les faire défiler lui-même.",
+      "Le numéro en simple texte : depuis ton téléphone, touche ton numéro sur le site. Si l'appel ne se lance pas, il faut un lien « tel: » autour du numéro, et « mailto: » autour de ton adresse mail.",
+      "Les liens trop petits : essaie de toucher chaque lien du menu et du bas de page avec le pouce. Vise des boutons d'au moins 44 pixels de haut, la taille conseillée par Apple, avec de l'espace entre eux.",
+      "Le formulaire qui refuse les espaces : tape ton numéro avec des espaces (06 12 34 56 78), puis avec +33. Le formulaire doit accepter les deux et retirer les espaces lui-même.",
+      "Le bouton grisé sans explication : laisse un champ vide et regarde ce qui se passe. Le formulaire doit dire en clair ce qui manque, à côté du champ concerné.",
+      "La pop-up dès l'arrivée : fais-la apparaître après un moment de lecture, par exemple quand le visiteur a descendu la moitié de la page. Sur téléphone, Google déconseille les pop-ups qui cachent le contenu dès l'arrivée.",
+      "Pour tout vérifier d'un coup, colle la demande ci-dessous dans Claude avec l'adresse de ton site ou son code.",
+    ],
+    prompt: uxPrompt,
+  },
   {
     slug: "robot",
     title: "Le test pour savoir si ChatGPT lit ton site",
