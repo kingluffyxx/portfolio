@@ -56,7 +56,7 @@ export function BlogFilter({ posts }: { posts: BlogPost[] }) {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="group block p-6 rounded-2xl bg-card card-offset"
+            className="group block p-6 rounded-2xl bg-card card-raised"
           >
             <div className="flex items-start gap-5">
               {post.coverIsEmoji ? (

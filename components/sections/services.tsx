@@ -13,7 +13,6 @@ import {
   RefreshCw,
   Wrench,
   ArrowRight,
-  Sparkles,
   Check,
   Bot,
 } from "lucide-react"
@@ -32,16 +31,6 @@ const iconMap: Record<ServiceSlug, typeof Globe> = {
   "developpement-nextjs": Code2,
 }
 
-// Palette d'accents pour varier la couleur des icônes (le violet reste la marque).
-const iconAccents = [
-  "text-violet-500",
-  "text-sky-500",
-  "text-emerald-500",
-  "text-amber-500",
-  "text-rose-500",
-  "text-indigo-500",
-]
-
 export function Services() {
   const { elementRef, isVisible } = useScrollAnimation()
   const rawLocale = useLocale()
@@ -54,12 +43,16 @@ export function Services() {
       : "Websites, e-commerce, applications and SEO. Quote within 48h, SEO included.",
     mostRequested: isFr ? "Le plus demandé" : "Most requested",
     learnMore: isFr ? "En savoir plus" : "Learn more",
-    quoteIn48h: isFr ? "Devis sous 48h" : "Quote within 48h",
     notSure: isFr
       ? "Pas sûr de l'offre dont vous avez besoin ?"
       : "Not sure which option fits your need?",
     askQuote: isFr ? "Demander un devis gratuit" : "Request a free quote",
   }
+
+  // En 3 colonnes : la grande carte prend 2 lignes à côté de 4 petites, les suivantes vont par 3.
+  // La dernière carte s'élargit pour ne pas laisser de trou sur la dernière ligne.
+  const lastRowCount = (featuredServices.length - 5) % 3
+  const lastRowSpan = lastRowCount === 2 ? "lg:col-span-2" : lastRowCount === 1 ? "lg:col-span-3" : ""
 
   return (
     <section
@@ -98,27 +91,26 @@ export function Services() {
               <Link
                 key={slug}
                 href={`${locale === "fr" ? "" : "/en"}/services/${localizedSlug}`}
-                className={`group relative scroll-animate card-offset ${
+                className={`group relative scroll-animate card-raised ${
                   isVisible ? "scroll-animate-visible" : ""
                 } ${
                   isHero
-                    ? "sm:col-span-2 lg:col-span-1 lg:row-span-2 bg-linear-to-br from-primary/15 via-card to-accent/10"
+                    ? "sm:col-span-2 lg:col-span-1 lg:row-span-2 bg-linear-to-b from-primary/12 to-card to-60%"
                     : "bg-card"
-                } rounded-2xl p-6 md:p-8 flex flex-col`}
+                } ${idx === featuredServices.length - 1 ? lastRowSpan : ""} rounded-xl p-6 md:p-8 flex flex-col`}
                 style={{ transitionDelay: `${0.15 + idx * 0.05}s` }}
               >
                 {isHero && (
-                  <div className="absolute top-4 right-4">
-                    <Badge className="bg-primary text-primary-foreground border-transparent gap-1 shadow-sm">
-                      <Sparkles className="w-3 h-3" />
+                  <div className="absolute top-5 right-5">
+                    <Badge className="bg-primary text-primary-foreground border-transparent shadow-sm">
                       {labels.mostRequested}
                     </Badge>
                   </div>
                 )}
 
-                <div className="mb-4">
+                <div className="mb-5">
                   <Icon
-                    className={`${isHero ? "w-9 h-9" : "w-8 h-8"} ${iconAccents[idx % iconAccents.length]} transition-transform duration-200 group-hover:scale-110`}
+                    className={`${isHero ? "w-9 h-9" : "w-7 h-7"} text-primary`}
                     strokeWidth={1.5}
                   />
                 </div>
@@ -153,11 +145,7 @@ export function Services() {
                   </ul>
                 )}
 
-                <div className="flex items-center justify-between gap-2 mt-auto pt-4 border-t border-border/60">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                    <Sparkles className="w-3 h-3 text-primary" />
-                    {labels.quoteIn48h}
-                  </span>
+                <div className="mt-auto pt-2">
                   <span className="inline-flex items-center gap-1 text-sm text-primary font-medium group-hover:gap-2 transition-all">
                     {labels.learnMore}
                     <ArrowRight className="w-4 h-4" />

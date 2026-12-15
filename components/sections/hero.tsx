@@ -2,8 +2,10 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button } from "@/components/ui/button"
+import { GoogleG, Stars } from "@/components/google-rating"
+import { googleRating } from "@/lib/google-reviews"
 import { LayoutTextFlip } from "@/src/components/ui/layout-text-flip"
 import { Vortex } from "@/src/components/ui/vortex"
 import { ArrowRight, Calendar } from "lucide-react"
@@ -11,6 +13,7 @@ import { yearsOfExperience } from "@/lib/experience"
 
 export function Hero() {
     const t = useTranslations('hero')
+    const locale = useLocale()
     const flipWords = t.raw('flipWords') as string[]
 
     return (
@@ -88,6 +91,20 @@ export function Hero() {
                                     </Link>
                                 </Button>
                             </div>
+                            <a
+                                href="#testimonials"
+                                className="inline-flex flex-wrap justify-center md:justify-start items-center gap-x-2.5 gap-y-1 self-center md:self-start text-sm text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                                <GoogleG className="w-4 h-4" />
+                                <Stars label={t('googleStars')} className="w-3.5 h-3.5" />
+                                <span>
+                                    <strong className="font-semibold text-foreground tabular-nums">
+                                        {googleRating.value.toLocaleString(locale === 'en' ? 'en-US' : 'fr-FR', { minimumFractionDigits: 1 })}
+                                    </strong>
+                                    {' · '}
+                                    {t('googleReviews', { count: googleRating.count })}
+                                </span>
+                            </a>
                         </div>
 
                         {/* Photo de profil */}

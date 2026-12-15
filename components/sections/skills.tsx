@@ -14,7 +14,6 @@ type Skill = {
 type SkillCategory = {
     key: string
     icon: React.ElementType
-    gradient: string
     skills: Skill[]
 }
 
@@ -22,7 +21,6 @@ const skillCategories: SkillCategory[] = [
     {
         key: "backend",
         icon: Server,
-        gradient: "from-violet-500 to-purple-600",
         skills: [
             { name: "PHP 8", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-plain.svg" },
             { name: "Symfony", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/symfony/symfony-original.svg" },
@@ -33,7 +31,6 @@ const skillCategories: SkillCategory[] = [
     {
         key: "frontend",
         icon: Layout,
-        gradient: "from-cyan-500 to-blue-600",
         skills: [
             { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
             { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
@@ -44,7 +41,6 @@ const skillCategories: SkillCategory[] = [
     {
         key: "languages",
         icon: Code2,
-        gradient: "from-amber-500 to-orange-600",
         skills: [
             { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
             { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
@@ -55,7 +51,6 @@ const skillCategories: SkillCategory[] = [
     {
         key: "databases",
         icon: Database,
-        gradient: "from-emerald-500 to-green-600",
         skills: [
             { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
             { name: "MySQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
@@ -65,7 +60,6 @@ const skillCategories: SkillCategory[] = [
     {
         key: "devops",
         icon: Cloud,
-        gradient: "from-rose-500 to-pink-600",
         skills: [
             { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
             { name: "Kubernetes", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
@@ -76,7 +70,6 @@ const skillCategories: SkillCategory[] = [
     {
         key: "cmsTools",
         icon: Wrench,
-        gradient: "from-slate-500 to-gray-600",
         skills: [
             { name: "WordPress", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" },
             { name: "Shopify", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/shopify.svg", colorClass: "shopify-green" },
@@ -110,31 +103,28 @@ export function Skills() {
                         return (
                             <div
                                 key={category.key}
-                                className={`group relative rounded-2xl bg-card p-6 card-offset scroll-animate-scale ${isVisible ? 'scroll-animate-scale-visible' : ''}`}
+                                className={`group relative rounded-xl bg-card p-6 card-raised scroll-animate-scale ${isVisible ? 'scroll-animate-scale-visible' : ''}`}
                                 style={{ transitionDelay: `${0.1 + categoryIndex * 0.1}s` }}
                             >
                                 {/* En-tête de catégorie */}
-                                <div className="flex items-center gap-3 mb-6">
-                                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br ${category.gradient} text-white shadow-lg`}>
-                                        <IconComponent className="w-5 h-5" />
-                                    </div>
+                                <div className="flex items-center gap-2.5 mb-5">
+                                    <IconComponent className="w-5 h-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
                                     <h3 className="font-semibold text-lg">{t(category.key)}</h3>
                                 </div>
 
                                 {/* Grille de skills */}
                                 <div className="gap-3 grid grid-cols-2">
-                                    {category.skills.map((skill, skillIndex) => (
+                                    {category.skills.map((skill) => (
                                         <div
                                             key={skill.name}
-                                            className="group/skill flex items-center gap-3 bg-muted/50 hover:bg-muted p-3 rounded-xl hover:scale-105 transition-all duration-200"
-                                            style={{ transitionDelay: `${skillIndex * 0.05}s` }}
+                                            className="flex items-center gap-3 bg-muted/50 p-3 rounded-lg"
                                         >
                                             <div className="relative w-8 h-8 shrink-0">
                                                 <Image
                                                     src={skill.icon}
                                                     alt={skill.name}
                                                     fill
-                                                    className={`object-contain group-hover/skill:scale-110 transition-transform duration-200 ${skill.colorClass || ''}`}
+                                                    className={`object-contain ${skill.colorClass || ''}`}
                                                 />
                                             </div>
                                             <span className="font-medium text-sm truncate">{skill.name}</span>

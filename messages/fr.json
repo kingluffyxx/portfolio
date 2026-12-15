@@ -13,7 +13,6 @@
     "parcours": "Parcours"
   },
   "seo": {
-    "badge": "SEO inclus dans toutes mes prestations",
     "titleHighlight": "SEO inclus",
     "titleRest": "sur chaque projet",
     "subtitle": "Indexation, Core Web Vitals, schema.org et structure de pages travaillés dès la conception, pas en option à la fin.",
@@ -62,10 +61,11 @@
     "ctaProjects": "Obtenir un devis gratuit",
     "ctaContact": "Réserver un appel 15 min",
     "ctaDownloadCV": "Voir mes réalisations",
-    "trustBadge": "Devis sous 48h · {years}+ ans d'expérience"
+    "trustBadge": "Devis sous 48h · {years}+ ans d'expérience",
+    "googleStars": "Note : 5 sur 5",
+    "googleReviews": "{count} avis Google"
   },
   "whyWebsite": {
-    "eyebrow": "Ce qu'un bon site doit faire",
     "title": "Votre site doit vous ramener des clients",
     "lead": "Un beau design ne sert à rien si Google ne vous trouve pas, si le site est lent sur mobile, ou si le visiteur ne sait pas comment vous joindre. Je conçois des sites visibles dans les recherches, rapides à charger et qui poussent à l'action.",
     "card1Title": "Visible sur Google",

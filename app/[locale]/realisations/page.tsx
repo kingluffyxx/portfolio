@@ -1,7 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
+import { ArrowLeft, ArrowRight, ExternalLink, Star } from "lucide-react"
+import { GoogleG } from "@/components/google-rating"
+import { googleRating, googleReviews } from "@/lib/google-reviews"
 import { setRequestLocale } from "next-intl/server"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -128,13 +130,21 @@ export default async function RealisationsPage({
                 />
               </div>
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center gap-2 mb-3">
+                <div className="flex flex-wrap items-center gap-2 mb-3">
                   <h3 className="font-bold text-xl group-hover:text-primary transition-colors">
                     {pc.title.split(/[:—]/)[0].trim()}
                   </h3>
                   <Badge variant={project.status === "live" ? "default" : "secondary"}>
                     {pc.statusLabel}
                   </Badge>
+                  {googleReviews.some((r) => r.projectSlug === project.slug) && (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+                      <GoogleG className="w-3.5 h-3.5" />
+                      {loc === "en" ? "Google review" : "Avis Google"}
+                      <Star className="ml-0.5 w-3.5 h-3.5 fill-amber-400 text-amber-400" aria-hidden />
+                      {googleRating.value.toLocaleString(loc === "en" ? "en-US" : "fr-FR", { minimumFractionDigits: 1 })}
+                    </span>
+                  )}
                 </div>
                 <p className="text-muted-foreground mb-4 flex-1">
                   {pc.tagline}

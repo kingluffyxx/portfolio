@@ -25,10 +25,7 @@ export function WhyWebsite() {
       />
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-primary/80 mb-4">
-            {t("eyebrow")}
-          </span>
-          <h2 className="font-bold text-3xl md:text-5xl tracking-tight">
+          <h2 className="font-bold text-3xl md:text-5xl tracking-tight text-balance">
             {t("title")}
           </h2>
           <p className="mt-6 text-lg md:text-xl text-muted-foreground leading-relaxed">
@@ -36,23 +33,13 @@ export function WhyWebsite() {
           </p>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
-          {cards.map((card, i) => {
+        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 md:grid-cols-3 rounded-xl bg-card card-raised divide-y md:divide-y-0 md:divide-x divide-border">
+          {cards.map((card) => {
             const Icon = card.icon
-            const accents = [
-              "bg-sky-500/10 text-sky-500",
-              "bg-emerald-500/10 text-emerald-500",
-              "bg-amber-500/10 text-amber-500",
-            ]
             return (
-              <div
-                key={card.title}
-                className="group relative bg-card rounded-2xl p-6 md:p-7 card-offset"
-              >
-                <div className={`inline-flex items-center justify-center size-11 rounded-xl mb-4 transition-colors ${accents[i % accents.length]}`}>
-                  <Icon className="size-5 transition-transform duration-200 group-hover:scale-110" />
-                </div>
-                <h3 className="font-semibold text-lg text-foreground mb-2">
+              <div key={card.title} className="p-6 md:p-8">
+                <h3 className="flex items-center gap-2.5 font-semibold text-lg text-foreground mb-3">
+                  <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
                   {card.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">

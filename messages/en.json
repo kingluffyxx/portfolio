@@ -13,7 +13,6 @@
     "parcours": "Career"
   },
   "seo": {
-    "badge": "SEO included in every engagement",
     "titleHighlight": "SEO included",
     "titleRest": "on every project",
     "subtitle": "Indexing, Core Web Vitals, schema.org and page structure are handled from the start, not bolted on at the end.",
@@ -62,10 +61,11 @@
     "ctaProjects": "Get a free quote",
     "ctaContact": "Book a 15-min call",
     "ctaDownloadCV": "See my work",
-    "trustBadge": "Quote within 48h · {years}+ years of experience"
+    "trustBadge": "Quote within 48h · {years}+ years of experience",
+    "googleStars": "Rated 5 out of 5",
+    "googleReviews": "{count} Google reviews"
   },
   "whyWebsite": {
-    "eyebrow": "What a good website should do",
     "title": "Your website should bring you customers",
     "lead": "A polished design is worthless if Google can't find you, the mobile version drags, or visitors don't know how to reach you. I build websites that show up in search, load fast and push visitors to act.",
     "card1Title": "Visible on Google",

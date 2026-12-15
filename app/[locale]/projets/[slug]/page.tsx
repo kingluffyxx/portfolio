@@ -2,10 +2,12 @@ import { notFound } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import type { Metadata } from "next"
-import { ArrowLeft, ExternalLink, Calendar, CheckCircle2, Star } from "lucide-react"
+import { ArrowLeft, ArrowUpRight, ExternalLink, Calendar, CheckCircle2 } from "lucide-react"
 import { setRequestLocale } from "next-intl/server"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { GoogleG, Stars } from "@/components/google-rating"
+import { googleProfileUrl, googleReviews } from "@/lib/google-reviews"
 import {
   projects,
   projectSlugs,
@@ -82,6 +84,10 @@ export default async function ProjectPage({ params }: Params) {
         stack: "Tech stack",
         results: "Results",
         testimonial: "What the client says",
+        google: "Google review",
+        seeOnGoogle: "See on Google",
+        translated: "Translated from French",
+        stars: "Rated 5 out of 5",
         similar: "A similar project?",
         ctaDesc: "Available to build your web or mobile application.",
         cta: "Start a project",
@@ -98,6 +104,10 @@ export default async function ProjectPage({ params }: Params) {
         stack: "Stack technique",
         results: "Résultats",
         testimonial: "Ce qu'en dit le client",
+        google: "Avis Google",
+        seeOnGoogle: "Voir sur Google",
+        translated: "Traduit de l'anglais",
+        stars: "Note : 5 sur 5",
         similar: "Un projet similaire ?",
         ctaDesc: "Disponible pour développer votre application web ou mobile.",
         cta: "Démarrer un projet",
@@ -106,6 +116,38 @@ export default async function ProjectPage({ params }: Params) {
   const localePath = loc === "fr" ? "" : "/en"
   const url = `${siteUrl}${localePath}/projets/${project.slug}`
   const homeUrl = `${siteUrl}${localePath}` || siteUrl
+
+  const review = googleReviews.find((r) => r.projectSlug === project.slug)
+  const rating5 = { "@type": "Rating", ratingValue: "5", bestRating: "5", worstRating: "1" }
+  const ldReviews = [
+    ...(review
+      ? [
+          {
+            "@type": "Review",
+            reviewBody: review.text[review.lang],
+            inLanguage: review.lang,
+            datePublished: review.date,
+            reviewRating: rating5,
+            author: { "@type": review.company ? "Organization" : "Person", name: review.author },
+            publisher: { "@type": "Organization", name: "Google" },
+          },
+        ]
+      : []),
+    ...(pc.testimonial
+      ? [
+          {
+            "@type": "Review",
+            reviewBody: pc.testimonial.quote,
+            reviewRating: rating5,
+            author: {
+              "@type": "Person",
+              name: pc.testimonial.author ?? "Artedas France",
+              ...(pc.testimonial.authorUrl ? { sameAs: pc.testimonial.authorUrl } : {}),
+            },
+          },
+        ]
+      : []),
+  ]
 
   const baseLd = {
     name: pc.title,
@@ -117,27 +159,7 @@ export default async function ProjectPage({ params }: Params) {
     creator: { "@id": `${siteUrl}/#person` },
     keywords: project.tags.join(", "),
     inLanguage: loc === "en" ? "en-US" : "fr-FR",
-    ...(pc.testimonial
-      ? {
-          review: {
-            "@type": "Review",
-            reviewBody: pc.testimonial.quote,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: "5",
-              bestRating: "5",
-              worstRating: "1",
-            },
-            author: {
-              "@type": "Person",
-              name: pc.testimonial.author ?? "Artedas France",
-              ...(pc.testimonial.authorUrl
-                ? { sameAs: pc.testimonial.authorUrl }
-                : {}),
-            },
-          },
-        }
-      : {}),
+    ...(ldReviews.length ? { review: ldReviews } : {}),
   }
 
   const projectLd =
@@ -304,25 +326,58 @@ export default async function ProjectPage({ params }: Params) {
         </ul>
       </section>
 
-      {pc.testimonial && (
+      {(review || pc.testimonial) && (
         <section className="mb-12">
           <h2 className="text-3xl font-bold mb-6">{labels.testimonial}</h2>
+          <div className="space-y-6">
+          {review && (
+            <figure className="rounded-xl border border-primary/20 bg-primary/5 p-8">
+              <div className="mb-5 flex items-center justify-between gap-3">
+                <Stars label={labels.stars} className="w-5 h-5" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                  <GoogleG className="w-3.5 h-3.5" />
+                  {labels.google}
+                </span>
+              </div>
+              <blockquote className="text-lg leading-relaxed text-foreground/90 whitespace-pre-line text-pretty">
+                {/* espace fine insécable avant ! ? : ; comme dans la section avis de l'accueil */}
+                {review.text[loc].replace(/ ([!?:;])/g, " $1")}
+              </blockquote>
+              {review.lang !== loc && (
+                <p className="mt-3 text-xs text-muted-foreground">{labels.translated}</p>
+              )}
+              <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
+                <span>
+                  <span className="block font-semibold text-foreground">{review.author}</span>
+                  <span className="block text-muted-foreground">
+                    {review.context[loc]} ·{" "}
+                    {new Date(review.date).toLocaleDateString(loc === "fr" ? "fr-FR" : "en-US", {
+                      month: "long",
+                      year: "numeric",
+                      timeZone: "UTC",
+                    })}
+                  </span>
+                </span>
+                <a
+                  href={googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-primary hover:underline underline-offset-4"
+                >
+                  {labels.seeOnGoogle}
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
+                </a>
+              </figcaption>
+            </figure>
+          )}
+          {pc.testimonial && (
           <figure className="rounded-xl border border-primary/20 bg-primary/5 p-8">
-            <div className="flex gap-1 mb-5" aria-label="5 sur 5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-5 h-5 fill-amber-400 text-amber-400"
-                  aria-hidden
-                />
-              ))}
-            </div>
-            <blockquote className="text-lg leading-relaxed text-foreground/90 whitespace-pre-line italic">
-              « {pc.testimonial.quote} »
+            <Stars label={labels.stars} className="w-5 h-5" />
+            <blockquote className="mt-5 text-lg leading-relaxed text-foreground/90 whitespace-pre-line text-pretty">
+              « {pc.testimonial.quote.replace(/ ([!?:;])/g, " $1")} »
             </blockquote>
             {(pc.testimonial.author || pc.testimonial.role) && (
-              <figcaption className="mt-5 text-sm font-medium text-muted-foreground not-italic">
-                —{" "}
+              <figcaption className="mt-5 text-sm font-medium text-muted-foreground">
                 {pc.testimonial.authorUrl && pc.testimonial.author ? (
                   <a
                     href={pc.testimonial.authorUrl}
@@ -340,6 +395,8 @@ export default async function ProjectPage({ params }: Params) {
               </figcaption>
             )}
           </figure>
+          )}
+          </div>
         </section>
       )}
 
