@@ -163,7 +163,134 @@ Pour chaque point, réponds : OK, À corriger ou À vérifier à la main. Expliq
 
 Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.`
 
+const panierPrompt = `Tu es un développeur e-commerce senior. Vérifie mes fiches produits sur les 3 points ci-dessous (si tu as accès au code ou au thème, lis-le ; sinon je te donne l'adresse d'une fiche).
+Pour chaque point, réponds : OK, À corriger ou À vérifier à la main. Explique en une phrase simple pourquoi, puis propose la correction pour ma solution (Shopify, WooCommerce, autre). Ne modifie rien avant que je valide.
+
+1. Chaque image de la fiche a sa largeur et sa hauteur (attributs width et height, ou aspect-ratio en CSS), pour que la page ne saute pas quand elle arrive.
+2. Les blocs chargés après coup (avis, étoiles, recommandations) ont une hauteur minimale réservée (min-height), pour ne pas pousser le bouton du panier.
+3. Les bandeaux ajoutés en haut de page (promo, cookies, livraison offerte) s'affichent par-dessus la page (position: fixed) ou ont leur place réservée dès le départ, au lieu de pousser la fiche.
+
+Sépare ce que tu as vérifié de ce que tu supposes. Ne devine pas.`
+
+const clicPrompt = `Tu es un développeur web senior. Mon bouton de réservation (ou d'envoi de formulaire) met trop de temps à réagir : le client ne voit rien pendant l'envoi et tape plusieurs fois. Corrige-le sans changer le reste du site (si tu as accès au code, lis-le ; sinon je te colle le code du bouton).
+
+1. Dès le tap, mets l'écran à jour : le bouton passe en « Réservation en cours » (ou un texte adapté).
+2. Laisse le navigateur afficher ce changement avant le reste : attends l'image suivante, par exemple avec await new Promise(r => requestAnimationFrame(() => setTimeout(r))).
+3. Seulement après, envoie la réservation.
+4. Désactive le bouton pendant l'envoi (disabled), puis réactive-le si l'envoi échoue, avec un message d'erreur clair.
+5. Si c'est possible côté serveur, refuse les doublons (même client, même créneau envoyés deux fois).
+
+Montre-moi le code avant et après, et explique chaque changement en une phrase simple. Ne modifie rien avant que je valide.`
+
+const clavierPrompt = `Tu es un développeur web senior. Vérifie les formulaires de mon site sur téléphone (si tu as accès au code, lis-le ; sinon je te colle le code du formulaire).
+Pour chaque champ, vérifie et corrige :
+
+1. Le type : type="tel" pour un téléphone, type="email" pour un e-mail, inputmode="numeric" pour un code ou un nombre.
+2. Le remplissage automatique : autocomplete avec la bonne valeur (name, given-name, family-name, email, tel, street-address, postal-code).
+3. La touche Entrée : enterkeyhint="next" sur les champs qui ne sont pas les derniers, enterkeyhint="send" sur le dernier, et un petit script qui, à l'appui sur Entrée, passe au champ suivant au lieu d'envoyer le formulaire trop tôt.
+
+Donne-moi le code corrigé, champ par champ, et explique chaque changement en une phrase simple. Ne modifie rien avant que je valide.`
+
+const lecturePrompt = `Tu es un développeur web senior. Vérifie la lisibilité des textes de mon site sur ordinateur (si tu as accès au code, lis-le ; sinon je te donne l'adresse).
+
+1. Mesure la longueur des lignes des paragraphes : vise 45 à 75 caractères. Si c'est plus, limite la largeur du bloc de texte avec max-width: 65ch.
+2. Vérifie l'interligne des paragraphes : vise line-height: 1.5 à 1.7.
+3. Vérifie que ces réglages ne cassent pas l'affichage sur téléphone.
+
+Donne-moi le CSS exact à ajouter et le sélecteur à cibler, et explique chaque changement en une phrase simple. Ne modifie rien avant que je valide.`
+
+const ratioPrompt = `Tu es un développeur web senior. Ma page équipe a des photos de formats différents. Uniformise-les sans les déformer (si tu as accès au code, lis-le ; sinon je te colle le code de la page).
+
+1. Donne à toutes les photos le même format : aspect-ratio: 4 / 5.
+2. Fais-les remplir leur cadre sans déformation : object-fit: cover.
+3. Garde les visages dans le cadre : object-position: 50% 25%, à ajuster photo par photo si un visage est encore coupé.
+4. Vérifie l'affichage sur téléphone et sur ordinateur.
+
+Donne-moi le CSS exact et le sélecteur à cibler, et explique chaque changement en une phrase simple. Ne modifie rien avant que je valide.`
+
 export const resources: Resource[] = [
+  {
+    slug: "ratio",
+    title: "La page équipe qui fait pro : les 3 lignes de CSS",
+    description:
+      "Les 3 lignes du reel pour que toutes les photos de ta page équipe aient la même forme, sans déformation et sans couper les têtes.",
+    date: "2026-12-20",
+    kind: "guide",
+    points: [
+      "Le même format pour toutes : sur chaque photo de l'équipe, mets aspect-ratio: 4 / 5. Chaque cadre prend la même forme, quelle que soit la photo envoyée.",
+      "Couvrir le cadre : ajoute object-fit: cover. La photo remplit son cadre sans se déformer, le surplus est coupé.",
+      "Le point de cadrage : ajoute object-position: 50% 25%. Le recadrage garde le haut de la photo, là où sont les visages, au lieu de couper les têtes.",
+      "Les trois lignes à copier : .equipe img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; } (remplace .equipe img par le sélecteur des photos de ta page).",
+      "Le test : ouvre ta page équipe sur ton téléphone. Si les photos n'ont pas toutes la même forme, il manque le ratio.",
+      "Pour que Claude le fasse à ta place, colle la demande ci-dessous avec l'adresse de ta page ou son code.",
+    ],
+    prompt: ratioPrompt,
+  },
+  {
+    slug: "lecture",
+    title: "La ligne trop longue : les 2 réglages",
+    description:
+      "Les 2 réglages CSS du reel pour que tes articles se lisent sans effort : la largeur maximale en ch et l'interligne.",
+    date: "2026-12-19",
+    kind: "guide",
+    points: [
+      "La longueur de ligne : le confort de lecture, c'est entre 45 et 75 caractères par ligne. Au-delà, l'œil se trompe de ligne en revenant à gauche.",
+      "La largeur : sur le bloc de texte de tes articles, mets max-width: 65ch. L'unité ch vaut la largeur d'un zéro dans ta police : chaque ligne s'arrête vers 65 caractères, quelle que soit la taille de l'écran.",
+      "L'interligne : ajoute line-height: 1.6 sur les paragraphes. Les lignes respirent et le texte se lit sans effort.",
+      "Les deux réglages à coller : .article { max-width: 65ch; line-height: 1.6; } (remplace .article par la classe du bloc de texte de ton site).",
+      "Le test : sur ordinateur, compte les caractères d'une ligne de tes articles. Au-dessus de 75, raccourcis.",
+      "Pour que Claude vérifie tout ton site, colle la demande ci-dessous avec son adresse ou son code.",
+    ],
+    prompt: lecturePrompt,
+  },
+  {
+    slug: "clavier",
+    title: "Le formulaire sur téléphone : les 3 attributs",
+    description:
+      "Les 3 attributs du reel pour qu'un formulaire se remplisse presque tout seul sur téléphone : le bon clavier, le remplissage automatique et la touche Suivant.",
+    date: "2026-12-18",
+    kind: "guide",
+    points: [
+      "Le bon clavier : sur le champ du numéro, mets type=\"tel\". Le pavé numérique s'ouvre tout de suite. Pour l'e-mail, type=\"email\" ouvre le clavier avec le @.",
+      "Le remplissage automatique : ajoute autocomplete=\"name\" sur le nom, autocomplete=\"email\" sur l'e-mail et autocomplete=\"tel\" sur le téléphone. Le téléphone propose les infos du client, un tap remplit les trois champs.",
+      "La touche Entrée : ajoute enterkeyhint=\"next\" sur chaque champ sauf le dernier, et enterkeyhint=\"send\" sur le dernier. La touche affiche « Suivant ». Deux lignes de JavaScript l'envoient au champ d'après : à l'appui sur Entrée, empêche l'envoi et donne le focus au champ suivant.",
+      "Le test : ouvre ton formulaire sur ton téléphone et touche le champ du numéro. Si le clavier des lettres s'ouvre, il manque type=\"tel\".",
+      "Pour que Claude vérifie tous tes formulaires, colle la demande ci-dessous avec leur code.",
+    ],
+    prompt: clavierPrompt,
+  },
+  {
+    slug: "clic",
+    title: "Le bouton qui ne répond pas : le code à donner à Claude",
+    description:
+      "Pourquoi ton bouton met du temps à réagir, comment inverser l'ordre et bloquer le double tap, et la demande à coller dans Claude pour corriger ton code.",
+    date: "2026-12-17",
+    kind: "guide",
+    points: [
+      "Le problème : quand le site envoie la réservation avant de mettre l'écran à jour, rien ne bouge pendant l'envoi et le client tape encore. Google mesure ce délai, l'INP : au-dessus de 200 millisecondes, c'est trop lent.",
+      "Inverse l'ordre : d'abord le bouton passe en « Réservation en cours », ensuite tu laisses le navigateur afficher ce changement, et après seulement tu envoies la réservation.",
+      "Bloque le deuxième tap : désactive le bouton pendant l'envoi. Il n'y a plus qu'une réservation.",
+      "Pour mesurer : ouvre ton site dans Chrome sur ordinateur, clic droit, Inspecter, onglet Performance. Clique sur ton bouton : l'INP s'affiche tout seul dans les mesures en direct. Au-dessus de 200 ms, ça rame.",
+      "Pour corriger, colle la demande ci-dessous dans Claude avec le code de ton bouton.",
+    ],
+    prompt: clicPrompt,
+  },
+  {
+    slug: "panier",
+    title: "La fiche produit qui saute : les 3 réglages",
+    description:
+      "Les 3 réglages du reel pour que ta fiche produit ne saute plus pendant le chargement : photos, avis et bandeau promo, avec le test PageSpeed Insights.",
+    date: "2026-12-16",
+    kind: "guide",
+    points: [
+      "Les photos : donne à chaque image sa largeur et sa hauteur dans le code (width=\"900\" height=\"675\"). Le navigateur en tire le ratio et garde la place avant que la photo arrive. Sur Shopify ou WooCommerce, vérifie que ton thème les met bien.",
+      "Les avis : les étoiles arrivent souvent en JavaScript, après le reste. Donne une hauteur minimale à leur bloc, par exemple .avis { min-height: 64px; } à ajuster à la hauteur réelle de tes avis : ils se glissent dans la place gardée sans pousser le bouton du panier.",
+      "Le bandeau promo : s'il s'ajoute en haut de la page après le chargement, il pousse toute la fiche. Passe-le en position fixe (.promo { position: fixed; top: 0; }) pour qu'il s'affiche par-dessus, ou réserve sa place dès le départ.",
+      "Le test : ouvre PageSpeed Insights (pagespeed.web.dev), colle l'adresse d'une fiche produit et regarde la ligne Cumulative Layout Shift (CLS). Au-dessus de 0,1, ta page saute.",
+      "Pour tout vérifier d'un coup, colle la demande ci-dessous dans Claude avec l'adresse de ta fiche ou le code de ton thème.",
+    ],
+    prompt: panierPrompt,
+  },
   {
     slug: "demarque",
     title: "4 astuces pour te démarquer de tes concurrents",
