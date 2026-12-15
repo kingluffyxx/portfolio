@@ -193,7 +193,7 @@ Donne-moi le code corrigé, champ par champ, et explique chaque changement en un
 
 const lecturePrompt = `Tu es un développeur web senior. Vérifie la lisibilité des textes de mon site sur ordinateur (si tu as accès au code, lis-le ; sinon je te donne l'adresse).
 
-1. Mesure la longueur des lignes des paragraphes : vise 45 à 75 caractères. Si c'est plus, limite la largeur du bloc de texte avec max-width: 65ch.
+1. Mesure la longueur des lignes des paragraphes : vise 45 à 75 caractères. Si c'est plus, limite la largeur du bloc de texte avec max-width en ch (65ch pour commencer), puis recompte : dans la plupart des polices, le zéro est plus large que la lettre moyenne, et 65ch donne souvent 70 à 90 caractères. Ajuste (souvent 55 à 60ch) pour rester entre 45 et 75.
 2. Vérifie l'interligne des paragraphes : vise line-height: 1.5 à 1.7.
 3. Vérifie que ces réglages ne cassent pas l'affichage sur téléphone.
 
@@ -235,9 +235,9 @@ export const resources: Resource[] = [
     kind: "guide",
     points: [
       "La longueur de ligne : le confort de lecture, c'est entre 45 et 75 caractères par ligne. Au-delà, l'œil se trompe de ligne en revenant à gauche.",
-      "La largeur : sur le bloc de texte de tes articles, mets max-width: 65ch. L'unité ch vaut la largeur d'un zéro dans ta police : chaque ligne s'arrête vers 65 caractères, quelle que soit la taille de l'écran.",
+      "La largeur : sur le bloc de texte de tes articles, mets max-width: 65ch. L'unité ch vaut la largeur d'un zéro dans ta police, et la ligne garde la même longueur quelle que soit la taille de l'écran. Attention : dans la plupart des polices, le zéro est plus large que la lettre moyenne, donc 65ch donne souvent 70 à 90 caractères. Recompte une ligne après le réglage, et descends à 60ch ou 55ch si tu dépasses 75.",
       "L'interligne : ajoute line-height: 1.6 sur les paragraphes. Les lignes respirent et le texte se lit sans effort.",
-      "Les deux réglages à coller : .article { max-width: 65ch; line-height: 1.6; } (remplace .article par la classe du bloc de texte de ton site).",
+      "Les deux réglages à coller : .article { max-width: 65ch; line-height: 1.6; } (remplace .article par la classe du bloc de texte de ton site, et ajuste 65ch après avoir compté).",
       "Le test : sur ordinateur, compte les caractères d'une ligne de tes articles. Au-dessus de 75, raccourcis.",
       "Pour que Claude vérifie tout ton site, colle la demande ci-dessous avec son adresse ou son code.",
     ],
