@@ -10,7 +10,8 @@
     "projects": "Work",
     "about": "About",
     "contact": "Contact",
-    "parcours": "Career"
+    "parcours": "Career",
+    "googleRating": "Google rating: {rating} out of 5, {count} reviews. See the Google profile"
   },
   "seo": {
     "titleHighlight": "SEO included",

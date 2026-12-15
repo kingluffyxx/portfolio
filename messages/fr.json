@@ -10,7 +10,8 @@
     "projects": "Réalisations",
     "about": "À propos",
     "contact": "Contact",
-    "parcours": "Parcours"
+    "parcours": "Parcours",
+    "googleRating": "Note Google : {rating} sur 5, {count} avis. Voir la fiche Google"
   },
   "seo": {
     "titleHighlight": "SEO inclus",

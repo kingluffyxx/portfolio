@@ -5,8 +5,10 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import NextLink from "next/link";
 import { usePathname as useRawPathname } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
+import { GoogleG } from "@/components/google-rating";
+import { googleProfileUrl, googleRating } from "@/lib/google-reviews";
 import { ModeToggle } from "@/components/mode-toggle";
 import { LanguageToggle } from "@/components/language-toggle";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -19,6 +21,7 @@ import {
   HandCoins,
   Search,
   BookOpen,
+  Star,
 } from "lucide-react";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { cn } from "@/lib/utils";
@@ -67,6 +70,7 @@ function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
 export function Navbar() {
   const t = useTranslations("nav");
   const tHero = useTranslations("hero");
+  const locale = useLocale();
   const activeSection = useActiveSection();
   const pathname = usePathname();
   const rawPathname = useRawPathname();
@@ -75,6 +79,9 @@ export function Navbar() {
   const isHome = pathname === "/"
   const sectionPrefix = isHome ? "" : "/"
   const isBlog = rawPathname?.startsWith("/blog") ?? false
+  const rating = googleRating.value.toLocaleString(locale === "en" ? "en-US" : "fr-FR", {
+    minimumFractionDigits: 1,
+  })
 
   const navItems = [
     { name: t("services"), href: `${sectionPrefix}#services`, icon: HandCoins, isSection: true, external: false },
@@ -144,7 +151,7 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex flex-1 justify-center">
-          <div className="flex items-center space-x-6 text-sm font-medium">
+          <div className="flex items-center space-x-4 lg:space-x-6 text-sm font-medium">
             {navItems.map((item) => {
               const className = `transition-all duration-200 hover:text-primary hover:scale-105 relative pb-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-primary after:transition-all ${
                 isActive(item.href, item.isSection)
@@ -164,12 +171,27 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Right side: CTA + Toggles */}
+        {/* Right side: note Google + CTA + Toggles */}
         <div className="flex items-center gap-2">
+          <a
+            href={googleProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("googleRating", { rating, count: googleRating.count })}
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card/60 px-2.5 text-sm font-semibold transition-colors hover:border-primary/50"
+          >
+            <GoogleG className="size-4" />
+            <span className="tabular-nums">{rating}</span>
+            <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden />
+            <span className="hidden lg:inline font-normal text-muted-foreground tabular-nums">
+              ({googleRating.count})
+            </span>
+          </a>
+
           {/* CTA Desktop */}
           <Link
             href={`${sectionPrefix}#contact`}
-            className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-sm font-medium text-green-600 dark:text-green-400 hover:bg-green-500/20 transition-colors"
+            className="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-sm font-medium text-green-600 dark:text-green-400 hover:bg-green-500/20 transition-colors"
           >
             <span className="inline-grid *:[grid-area:1/1]">
               <span className="status status-success animate-ping"></span>
