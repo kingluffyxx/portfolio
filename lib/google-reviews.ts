@@ -61,6 +61,17 @@ export const googleReviews: GoogleReview[] = [
     },
     projectSlug: "artedas",
   },
+  {
+    author: "Bayogo Sékou (The Red Master)",
+    context: { fr: "Designer illustration & motion design", en: "Illustration & motion designer" },
+    date: "2026-12-15",
+    lang: "fr",
+    text: {
+      fr: "Je suis très heureux du résultat du travail effectué sur mon site.\nPlusieurs points ont pu être modifiés dans une optique d'amélioration tout en gardant mon identité.\nUn grand merci !",
+      en: "I am very happy with the result of the work done on my site.\nSeveral things were changed with improvement in mind while keeping my identity.\nMany thanks!",
+    },
+    projectSlug: "theredmaster",
+  },
 ]
 
 // ponytail: toutes les notes sont à 5, champ `rating` à ajouter au premier avis qui ne l'est pas
