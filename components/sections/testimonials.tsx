@@ -143,11 +143,14 @@ export function Testimonials() {
         >
           {items.map((item, i) => {
             const featured = i === 0
+            // la carte mise en avant prend 2 cases : la dernière carte comble sa ligne pour ne pas laisser de trou
+            const cells = items.length + 1
+            const fillLast = `${cells % 2 ? "md:col-span-2" : ""} ${["lg:col-span-1", "lg:col-span-3", "lg:col-span-2"][cells % 3]}`
             return (
               <figure
                 key={item.key}
                 className={`flex flex-col rounded-xl bg-card card-raised p-6 md:p-8 ${
-                  featured ? "md:col-span-2" : ""
+                  featured ? "md:col-span-2" : i === items.length - 1 ? fillLast : ""
                 }`}
               >
                 <div className="mb-5 flex items-center justify-between gap-3">
@@ -164,7 +167,7 @@ export function Testimonials() {
                   className={`whitespace-pre-line leading-relaxed text-pretty ${
                     featured
                       ? "text-lg md:text-2xl md:leading-snug text-foreground font-medium"
-                      : "text-[0.95rem] text-foreground/90"
+                      : "text-[0.95rem] text-foreground/90 max-w-prose"
                   }`}
                 >
                   {/* espace fine insécable avant ! ? : ; pour ne pas laisser la ponctuation seule en début de ligne */}
