@@ -74,13 +74,14 @@ export const googleReviews: GoogleReview[] = [
   },
   {
     author: "Jocelyne Hazan",
-    context: { fr: "Admin, tech et dev", en: "Admin, tech and dev" },
+    context: { fr: "MyGreatDating", en: "MyGreatDating" },
     date: "2026-12-17",
     lang: "fr",
     text: {
       fr: "J'ai fais appel à Xavier plusieurs fois en tant qu'administrateur, tech ou dev, j'ai été très contente de ses prestations rapides, efficaces en plus d'être chaleureux et très humain.\nJe le recommande sans hésiter !\nBravo !!!",
       en: "I've called on Xavier several times as an administrator, tech or dev, and I was very happy with his quick, efficient work, on top of him being warm and very human.\nI recommend him without hesitation!\nWell done!!!",
     },
+    projectSlug: "mygreatdating",
   },
 ]
 

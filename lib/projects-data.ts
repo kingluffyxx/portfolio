@@ -1,4 +1,4 @@
-export type ProjectSlug = "flowsolo" | "steamhunter" | "artedas" | "rexchange" | "ilearnromanian" | "theredmaster" | "crse-idf" | "copresen" | "pns"
+export type ProjectSlug = "flowsolo" | "steamhunter" | "artedas" | "rexchange" | "mygreatdating" | "ilearnromanian" | "theredmaster" | "crse-idf" | "copresen" | "pns"
 export type Locale = "fr" | "en"
 
 /** Locale-sensitive prose for a project */
@@ -295,6 +295,70 @@ export const projects: Record<ProjectSlug, ProjectData> = {
         "Shop live on rexchange.ch, 22 products published",
         "Build abandoned by a previous contractor, taken over and delivered",
         "Site handed over to the client's in-house team with its documentation",
+      ],
+      statusLabel: "Live",
+    },
+  },
+
+  mygreatdating: {
+    slug: "mygreatdating",
+    image: "/images/projects/mygreatdating.jpg",
+    tags: ["Symfony", "PHP", "Twig", "SEO", "Let's Encrypt"],
+    stack: [
+      { category: "Backend", items: ["Symfony", "PHP", "Twig"] },
+      { category: "Infra", items: ["Apache", "Debian", "IONOS", "Let's Encrypt"] },
+      { category: "Prestation", items: ["Maintenance", "Administration serveur", "SEO"] },
+    ],
+    links: { live: "https://www.mygreatdating.com/" },
+    status: "live",
+    datePublished: "2026-02-02",
+    fr: {
+      title: "MyGreatDating : maintenance d'un site de rencontre avec coaching",
+      tagline:
+        "Administration et interventions techniques à la demande sur un site de rencontre en Symfony, du référencement de la page d'accueil au certificat de sécurité.",
+      description:
+        "Maintenance de MyGreatDating, site de rencontre avec coaching amoureux intégré : référencement de la page d'accueil, partage sur les réseaux sociaux et sécurité HTTPS du domaine.",
+      longDescription:
+        "MyGreatDating est un site de rencontre qui associe la mise en relation à un accompagnement par des coachs. Le site, développé en Symfony avant mon arrivée, tourne sur un serveur privé chez IONOS. Depuis février 2026, j'interviens à la demande de sa fondatrice comme administrateur et développeur : chaque demande est cadrée par écrit, réalisée sans toucher au reste du site, puis vérifiée en production, preuve à l'appui. J'ai retravaillé le titre et la description de la page d'accueil pour Google, ajouté les balises Open Graph pour que le lien s'affiche avec son titre, son texte et son image quand on le partage sur les réseaux sociaux, et validé le domaine auprès de Facebook Business Manager. J'ai ensuite remplacé le certificat de sécurité par un certificat Let's Encrypt qui couvre le domaine et tous ses sous-domaines, et qui se renouvelle tout seul.",
+      context:
+        "Prestation client en freelance : maintenance et administration à la demande d'un site existant, depuis février 2026.",
+      highlights: [
+        "Titre et description de la page d'accueil retravaillés pour Google",
+        "Balises Open Graph : titre, texte et image au partage sur les réseaux sociaux",
+        "Domaine validé auprès de Facebook Business Manager",
+        "Certificat Let's Encrypt pour le domaine et tous ses sous-domaines",
+        "Renouvellement automatique du certificat, sans intervention",
+        "Chaque modification vérifiée en production, sans toucher au reste du site",
+      ],
+      results: [
+        "Certificat renouvelé automatiquement fin novembre 2026, valable jusqu'en février 2027",
+        "Balise de vérification Facebook en ligne moins de 20 minutes après la demande",
+        "Cliente suivie depuis février 2026, avis Google 5 étoiles",
+      ],
+      statusLabel: "En ligne",
+    },
+    en: {
+      title: "MyGreatDating: maintaining a dating site with coaching",
+      tagline:
+        "On-demand administration and technical work on a Symfony dating site, from homepage SEO to the security certificate.",
+      description:
+        "Maintenance of MyGreatDating, a dating site with built-in relationship coaching: homepage SEO, social media sharing and HTTPS security for the domain.",
+      longDescription:
+        "MyGreatDating is a dating site that pairs matchmaking with support from coaches. The site, built with Symfony before I joined, runs on a private server at IONOS. Since February 2026, I have worked on request for its founder as administrator and developer: each request is scoped in writing, carried out without touching the rest of the site, then checked in production with proof. I reworked the homepage title and description for Google, added Open Graph tags so the link shows its title, text and image when shared on social media, and verified the domain with Facebook Business Manager. I then replaced the security certificate with a Let's Encrypt certificate that covers the domain and all its subdomains and renews on its own.",
+      context:
+        "Freelance client work: on-demand maintenance and administration of an existing site, since February 2026.",
+      highlights: [
+        "Homepage title and description reworked for Google",
+        "Open Graph tags: title, text and image when shared on social media",
+        "Domain verified with Facebook Business Manager",
+        "Let's Encrypt certificate for the domain and all its subdomains",
+        "Automatic certificate renewal, no manual step",
+        "Every change checked in production, without touching the rest of the site",
+      ],
+      results: [
+        "Certificate renewed automatically in late November 2026, valid until February 2027",
+        "Facebook verification tag live less than 20 minutes after the request",
+        "Client since February 2026, 5-star Google review",
       ],
       statusLabel: "Live",
     },
