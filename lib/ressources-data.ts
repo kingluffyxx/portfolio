@@ -208,7 +208,143 @@ const ratioPrompt = `Tu es un développeur web senior. Ma page équipe a des pho
 
 Donne-moi le CSS exact et le sélecteur à cibler, et explique chaque changement en une phrase simple. Ne modifie rien avant que je valide.`
 
+const formulairePrompt = `Tu es un développeur web senior. Remplace le formulaire de contact de mon site par un formulaire en 3 étapes, une question à la fois (si tu as accès au code, lis-le ; sinon je te colle le code de ma page contact).
+
+1. Étape 1, le besoin : 3 à 5 choix cliquables adaptés à mon activité (propose-les-moi d'après mon site), plus un choix « Autre » avec un champ libre.
+2. Étape 2, le délai : des choix cliquables (« Urgent », « Cette semaine », « Ce mois-ci », « Je me renseigne »).
+3. Étape 3, les coordonnées : prénom, téléphone, e-mail et message facultatifs. Le numéro arrive en dernier, jamais à la première étape.
+4. Une barre d'étapes en haut (« Étape 1 sur 3 »), un bouton Retour, et le passage à l'étape suivante dès le clic sur un choix.
+5. Sur téléphone : type="tel" et autocomplete sur les champs, des choix assez grands pour le pouce.
+6. À l'envoi : la demande m'arrive par e-mail avec les 3 réponses, et le client voit une confirmation à l'écran, plus un e-mail de confirmation s'il a donné le sien.
+7. Si l'envoi échoue : un message clair, et le formulaire garde ce qui a été rempli.
+
+Garde le design de mon site. Montre-moi le texte des choix avant de coder, et explique chaque changement en une phrase simple. Ne modifie rien avant que je valide.`
+
+const rapidePrompt = `Tu es un développeur web senior. Mon site n'est pas forcément lent, mais il a l'air lent. Applique-lui ces 5 techniques, sans changer son design (si tu as accès au code, lis-le ; sinon je te colle le code des pages concernées).
+
+1. Squelette de chargement (skeleton screen) à la place de la roue qui tourne, à la forme du contenu qui arrive.
+2. Place réservée pour chaque image (width et height, ou aspect-ratio), et image qui arrive floue puis nette (blur-up).
+3. Retour immédiat sur chaque bouton : il change d'état dès le clic (« Enregistré ✓ »).
+4. Interface optimiste : l'action s'affiche tout de suite, avant la réponse du serveur, et revient en arrière avec un message si le serveur refuse.
+5. Mise à jour partielle : seule la partie qui change se recharge, pas toute la page.
+
+Respecte le réglage « réduire les animations » du téléphone (prefers-reduced-motion). Dis-moi où chaque technique s'applique sur mon site avant de coder, puis montre-moi chaque endroit modifié. Ne modifie rien avant que je valide.`
+
+const titrePrompt = `Tu es un rédacteur web. Écris 5 titres pour le haut de la page d'accueil de mon site, à la place de « Bienvenue ».
+
+Mon métier : [ton métier]
+Ma ville et ma zone : [ta ville, ton quartier ou ta zone]
+Mes clients : [qui ils sont], et ce qu'ils veulent : [leur problème ou leur envie]
+Ce qui me distingue : [délai, horaires, garantie, spécialité]
+
+Règles :
+- une seule phrase de 12 mots au plus, qui dit ce que je fais et où ;
+- un titre par modèle : métier + ville + promesse ; ce que je fais + pour qui ; le résultat sans ce que le client redoute ; la question du client + ma réponse ; métier + ce qui me distingue ;
+- n'invente aucune info (délai, prix, zone) : utilise seulement ce que je t'ai donné, et demande-moi ce qui manque ;
+- pas de « Bienvenue », ni de « avec passion », ni de « votre partenaire ».
+
+Pour chaque titre, propose aussi le texte du bouton à mettre juste en dessous.`
+
+const animationsPrompt = `Tu es un développeur front-end senior. Ajoute sur mon site les animations ci-dessous, sans changer le reste du design (si tu as accès au code, lis-le ; sinon je te colle le code des composants concernés).
+
+1. Liquid heart : sur le bouton J'aime ou Favori, le cœur se remplit comme un liquide qui ondule, puis se stabilise.
+2. Toggle squash & stretch : le rond de l'interrupteur s'étire pendant qu'il glisse, puis reprend sa forme ronde à l'arrivée.
+3. Segmented control : dans les onglets, la pastille active se déplace, son bord avant part en premier et son bord arrière rattrape après.
+4. Expanding search bar : l'icône loupe se déroule en barre de recherche et pousse les éléments voisins sur le côté.
+5. Menu transform-origin : le menu déroulant s'ouvre depuis le bouton cliqué (transform-origin placé sur le bouton), en grandissant à partir de lui.
+6. Skeleton : pendant le chargement, des formes grises à la taille du contenu, avec un reflet qui passe, puis un fondu vers le vrai contenu, sans saut.
+7. Morphing button : au clic sur Envoyer, le bouton se transforme en barre de progression, puis redevient un bouton avec un état de réussite.
+8. Hold to confirm : pour supprimer, il faut rester appuyé jusqu'à ce qu'une jauge se remplisse ; si on lâche avant, la jauge se vide et rien n'est supprimé.
+9. Magnetic button : sur ordinateur, le bouton principal se penche vers la souris quand elle approche, et son texte bouge un peu plus que le bouton.
+10. Velocity tilt : un élément qu'on fait glisser penche selon la vitesse du geste, puis revient droit.
+
+Règles :
+- avant de coder, dis-moi où chaque animation a sa place sur mon site, et laisse de côté celles qui n'en ont pas ;
+- des animations courtes (200 à 400 ms), sur transform et opacity, pour rester fluides sur téléphone ;
+- respecte le réglage « réduire les animations » du téléphone et de l'ordinateur (prefers-reduced-motion) : animations coupées ou réduites à un fondu ;
+- tout reste utilisable au clavier : Hold to confirm marche aussi en gardant Entrée ou Espace appuyé.
+
+Ne modifie rien avant que je valide.`
+
 export const resources: Resource[] = [
+  {
+    slug: "animations",
+    title: "10 animations à demander à Claude par leur nom",
+    description:
+      "Les 10 animations du reel, avec le nom exact à donner à Claude, ce que fait chacune et où la mettre sur ton site, puis la demande à copier.",
+    date: "2026-12-24",
+    kind: "guide",
+    points: [
+      "Liquid heart : le cœur se remplit comme un verre, le liquide bouge, puis il se pose. Pour le bouton J'aime ou Favori.",
+      "Toggle squash & stretch : le rond de l'interrupteur s'étire en glissant, puis arrive bien rond. Pour les réglages oui ou non (notifications, mode sombre).",
+      "Segmented control : dans les onglets, l'avant de la pastille part en premier et l'arrière rattrape après. Pour choisir entre Jour, Semaine et Mois, ou entre deux formules.",
+      "Expanding search bar : la loupe se déroule en barre de recherche et pousse le reste sur le côté. Pour la recherche en haut du site.",
+      "Menu transform-origin : le menu sort du bouton sur lequel on a cliqué, pas de nulle part. Pour les menus déroulants et les menus « … ».",
+      "Skeleton : pendant le chargement, un reflet passe sur des formes grises, puis le contenu apparaît sans coupure. Pour les listes, les fiches et les cartes qui chargent.",
+      "Morphing button : le bouton d'envoi devient la barre de chargement, puis redevient un bouton. Pour Envoyer, Payer ou Réserver.",
+      "Hold to confirm : pour supprimer, il faut rester appuyé, et si on lâche trop tôt, la jauge se vide. Pour Supprimer et toutes les actions qu'on ne peut pas annuler.",
+      "Magnetic button : le bouton se penche vers la souris, et son texte encore plus. Pour le bouton principal de la page, sur ordinateur.",
+      "Velocity tilt : la bulle penche selon la vitesse à laquelle on la tire. Pour les éléments qu'on fait glisser : cartes, bulles, curseurs.",
+      "Pour les ajouter, colle la demande ci-dessous dans Claude avec le code de ton site. Il te dira où chacune a sa place avant de coder.",
+    ],
+    prompt: animationsPrompt,
+  },
+  {
+    slug: "titre",
+    title: "Remplace « Bienvenue » : 5 modèles de titre",
+    description:
+      "5 modèles de phrase à copier pour le haut de ta page d'accueil, avec un exemple pour chacun et le test des 3 secondes.",
+    date: "2026-12-23",
+    kind: "guide",
+    points: [
+      "Le rôle du titre : en arrivant, ton visiteur veut savoir ce que tu fais, où, et comment te joindre. « Bienvenue sur notre site » ne lui dit rien de tout ça.",
+      "Modèle 1, métier, ville et promesse : « [Ton métier] à [ta ville], [ce que tu promets]. » Par exemple : « Électricien à Paris 16e, dépannage dans la journée. »",
+      "Modèle 2, ce que tu fais et pour qui : « [Ce que tu fais] pour [tes clients], à [ta ville]. » Par exemple : « Gâteaux d'anniversaire sur commande pour les familles de Nantes. »",
+      "Modèle 3, le résultat sans la crainte : « [Le résultat voulu], sans [ce que ton client redoute]. » Par exemple : « Votre salle de bain refaite en 10 jours, sans surprise sur le devis. »",
+      "Modèle 4, la question du client : « [Son problème] ? [Ta réponse]. » Par exemple : « Une fuite d'eau ? Plombier à Lyon 3e, chez vous dans la journée. »",
+      "Modèle 5, ce qui te distingue : « [Ton métier] à [ta ville] : [ce que les autres ne font pas]. » Par exemple : « Ostéopathe à Lille : rendez-vous sous 48 h, même le samedi. »",
+      "Juste en dessous du titre, ton bouton d'appel : « Appeler », « Demander un devis » ou « Réserver ». Titre et bouton tiennent dans le premier écran, sur téléphone aussi.",
+      "Le test des 3 secondes : montre ta page d'accueil à quelqu'un, puis cache-la. S'il ne sait pas dire ce que tu vends, ton titre est à refaire.",
+      "Pour que Claude t'écrive 5 titres pour ton activité, remplis la demande ci-dessous et colle-la dans Claude.",
+    ],
+    prompt: titrePrompt,
+  },
+  {
+    slug: "rapide",
+    title: "Un site qui a l'air rapide : les 5 techniques",
+    description:
+      "Les 5 techniques du reel pour que ton site paraisse rapide au même temps de chargement : squelette, image floue puis nette, bouton qui réagit, interface optimiste et mise à jour partielle.",
+    date: "2026-12-22",
+    kind: "guide",
+    points: [
+      "Le squelette : pendant le chargement, montre la forme grise de la page (skeleton screen) au lieu d'une roue qui tourne. Le visiteur voit déjà où le contenu va arriver.",
+      "L'image : réserve sa place (largeur et hauteur, ou aspect-ratio) et fais-la arriver floue puis nette (blur-up). Rien ne saute, et l'écran n'est jamais vide.",
+      "Le bouton : il change dès le clic (« Enregistré ✓ »). Le visiteur sait tout de suite que son clic a compté, et il ne clique pas deux fois.",
+      "L'interface optimiste : le cœur se remplit avant la réponse du serveur. Si le serveur refuse, il se vide avec un message.",
+      "La mise à jour partielle : seule la liste qui change se recharge, pas toute la page. Le reste de l'écran ne clignote pas.",
+      "Le test : ouvre ton site sur ton téléphone. Si tu vois une page blanche ou une roue qui tourne, commence par le squelette.",
+      "Pour que Claude applique les 5 techniques à ton site, colle la demande ci-dessous avec son code.",
+    ],
+    prompt: rapidePrompt,
+  },
+  {
+    slug: "formulaire",
+    title: "Le formulaire en 3 étapes : la demande pour Claude et les 4 tests",
+    description:
+      "La demande à coller dans Claude pour remplacer ton formulaire de contact par une question à la fois, puis les 4 tests pour être sûr que les demandes t'arrivent.",
+    date: "2026-12-21",
+    kind: "guide",
+    points: [
+      "Le principe : une question à la fois. D'abord le besoin, en choix cliquables (une fuite, une salle de bain, un chauffe-eau). Ensuite le délai, en choix aussi. Et seulement à la fin, le prénom et le numéro.",
+      "Une barre d'étapes en haut (« Étape 1 sur 3 ») montre que c'est court. Quand on a commencé, on a envie de finir.",
+      "Pour que Claude le construise sur ton site, colle la demande ci-dessous avec le code de ta page contact.",
+      "Test 1 : remplis ton formulaire toi-même, depuis ton téléphone, comme un client.",
+      "Test 2 : le message doit arriver dans ta boîte de réception, pas dans les spams. S'il tombe dans les spams, sur WordPress, une extension d'envoi SMTP (WP Mail SMTP par exemple) règle souvent le problème.",
+      "Test 3 : le client doit recevoir une confirmation. Sans elle, il croit que ça n'a pas marché, et il appelle ailleurs.",
+      "Test 4 : refais ces tests une fois par mois, et après chaque mise à jour du site ou d'une extension. Une mise à jour peut casser l'envoi, et personne ne te prévient.",
+    ],
+    prompt: formulairePrompt,
+  },
   {
     slug: "ratio",
     title: "La page équipe qui fait pro : les 3 lignes de CSS",
