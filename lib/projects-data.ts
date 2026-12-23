@@ -1,4 +1,4 @@
-export type ProjectSlug = "flowsolo" | "steamhunter" | "artedas" | "rexchange" | "mygreatdating" | "ilearnromanian" | "theredmaster" | "crse-idf" | "copresen" | "pns"
+export type ProjectSlug = "flowsolo" | "steamhunter" | "artedas" | "rexchange" | "mygreatdating" | "caliaze" | "ilearnromanian" | "theredmaster" | "crse-idf" | "copresen" | "pns"
 export type Locale = "fr" | "en"
 
 /** Locale-sensitive prose for a project */
@@ -359,6 +359,76 @@ export const projects: Record<ProjectSlug, ProjectData> = {
         "Certificate renewed automatically in late November 2026, valid until February 2027",
         "Facebook verification tag live less than 20 minutes after the request",
         "Client since February 2026, 5-star Google review",
+      ],
+      statusLabel: "Live",
+    },
+  },
+
+  caliaze: {
+    slug: "caliaze",
+    image: "/images/projects/caliaze.jpg",
+    tags: ["Laravel", "Livewire", "Stripe", "Tailwind CSS", "PHP"],
+    stack: [
+      { category: "Backend", items: ["Laravel 13", "PHP 8.4", "Livewire 4", "Laravel Cashier"] },
+      { category: "Frontend", items: ["Tailwind CSS 4", "Vite", "Blade"] },
+      { category: "Paiement", items: ["Stripe"] },
+      { category: "Données", items: ["Ciqual 2025", "Open Food Facts", "Nutri-Score"] },
+      { category: "Infra", items: ["Infomaniak", "Préproduction", "PHPUnit"] },
+    ],
+    links: { live: "https://caliaze.fr/" },
+    status: "live",
+    datePublished: "2026-11-30",
+    fr: {
+      title: "Caliaze : refonte d'une application de coaching nutritionnel en Laravel 13",
+      tagline:
+        "Un site de nutrition en Laravel 5.3 repris de zéro : nouveau socle, sécurité remise à niveau, espace membre complet et abonnements Stripe.",
+      description:
+        "Refonte de jmmanger.fr, devenu Caliaze : passage de Laravel 5.3 à Laravel 13, espace membre avec bilan, menus et scan des produits, abonnements Stripe et reprise des anciennes adresses.",
+      longDescription:
+        "Caliaze est une application de coaching nutritionnel pour le grand public : un bilan, des repères personnalisés, des menus et des listes d'aliments, à partir d'une base de plus de 3 500 aliments. Le site existait depuis des années sous le nom jmmanger.fr, en Laravel 5.3 avec Bootstrap 3 et jQuery. Sa créatrice voulait le remettre à jour sans perdre ses contenus ni ses visiteurs. J'ai reconstruit le socle en Laravel 13 et PHP 8.4, avec Livewire et Tailwind CSS, puis livré l'espace membre : inscription avec vérification de l'adresse mail, bilan nutritionnel, listes, repas, menus, garde-manger, pesées, scan des codes-barres avec la caméra du téléphone et saisie des aliments à la voix. Les abonnements, qui ouvrent le 1er janvier 2027, passent par Stripe. Les données des aliments viennent de la table Ciqual 2025 et le Nutri-Score est recalculé selon la méthode officielle. La cliente écrit elle-même une partie des pages et les dépose dans un dépôt Git : chaque dépôt est relu, intégré, testé en préproduction, puis mis en ligne après une sauvegarde de la base. Le nouveau site a remplacé l'ancien le 30 novembre 2026, avec une redirection de toutes les anciennes adresses.",
+      context:
+        "Prestation client en freelance : refonte d'une application existante, livrée par étapes validées une par une. Mission en cours.",
+      highlights: [
+        "Socle passé de Laravel 5.3 à Laravel 13 et PHP 8.4",
+        "Espace membre complet : bilan, listes, repas, menus, garde-manger, pesées",
+        "Scan des codes-barres au téléphone et saisie des aliments à la voix",
+        "Abonnements Stripe, résiliés automatiquement à la suppression du compte",
+        "Sécurité : adresse mail vérifiée, limites d'envoi sur les formulaires, code à 6 chiffres pour l'administration",
+        "Données Ciqual 2025 et Nutri-Score recalculé selon la méthode officielle",
+        "Préproduction, sauvegarde de la base avant chaque mise en ligne",
+      ],
+      results: [
+        "Nouveau site en ligne depuis le 30 novembre 2026, à la place de l'ancien",
+        "2 733 anciennes adresses redirigées vers leur nouvelle page",
+        "406 tests automatisés passés avant chaque mise en ligne",
+        "Avis Google 5 étoiles de la cliente",
+      ],
+      statusLabel: "En ligne",
+    },
+    en: {
+      title: "Caliaze: rebuilding a nutrition coaching app on Laravel 13",
+      tagline:
+        "A Laravel 5.3 nutrition site rebuilt from scratch: new foundation, security brought up to standard, full member area and Stripe subscriptions.",
+      description:
+        "Rebuild of jmmanger.fr, now Caliaze: move from Laravel 5.3 to Laravel 13, member area with assessment, menus and product scanning, Stripe subscriptions and old URLs preserved.",
+      longDescription:
+        "Caliaze is a nutrition coaching app for the general public: an assessment, personal targets, menus and food lists, built on a database of more than 3,500 foods. The site had existed for years as jmmanger.fr, on Laravel 5.3 with Bootstrap 3 and jQuery. Its creator wanted to bring it up to date without losing her content or her visitors. I rebuilt the foundation on Laravel 13 and PHP 8.4, with Livewire and Tailwind CSS, then delivered the member area: sign-up with email verification, nutrition assessment, lists, meals, menus, pantry, weigh-ins, barcode scanning with the phone camera and voice entry of foods. Subscriptions, which open on January 1, 2027, go through Stripe. Food data comes from the Ciqual 2025 table and the Nutri-Score is recalculated with the official method. The client writes part of the pages herself and pushes them to a Git repository: each push is reviewed, merged, tested on staging, then released after a database backup. The new site replaced the old one on November 30, 2026, with every old URL redirected.",
+      context:
+        "Freelance client work: rebuild of an existing application, delivered in steps validated one by one. Ongoing engagement.",
+      highlights: [
+        "Foundation moved from Laravel 5.3 to Laravel 13 and PHP 8.4",
+        "Full member area: assessment, lists, meals, menus, pantry, weigh-ins",
+        "Barcode scanning on the phone and voice entry of foods",
+        "Stripe subscriptions, cancelled automatically when the account is deleted",
+        "Security: verified email address, rate limits on forms, 6-digit code for the admin area",
+        "Ciqual 2025 data and Nutri-Score recalculated with the official method",
+        "Staging environment, database backup before every release",
+      ],
+      results: [
+        "New site live since November 30, 2026, in place of the old one",
+        "2,733 old URLs redirected to their new page",
+        "406 automated tests passed before every release",
+        "5-star Google review from the client",
       ],
       statusLabel: "Live",
     },

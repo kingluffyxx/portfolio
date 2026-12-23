@@ -92,6 +92,7 @@ export const googleReviews: GoogleReview[] = [
       fr: "Xavier Adda m'assiste dans la réactualisation de mon site. Il a refait le socle en Laravel 13, remis la sécurité à niveau et livré l'espace membre complet. Il travaille consciencieusement, documente ce qu'il livre, contrôle son travail et veille à la cohésion de nos actions. C'est précieux. Je le recommande sans réserve.",
       en: "Xavier Adda is assisting me with the update of my site. He rebuilt the foundation in Laravel 13, brought security back up to standard and delivered the complete member area. He works conscientiously, documents what he delivers, checks his work and makes sure our actions stay consistent. That is precious. I recommend him without reservation.",
     },
+    projectSlug: "caliaze",
   },
 ]
 
