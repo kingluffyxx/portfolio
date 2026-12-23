@@ -2348,6 +2348,210 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "application-laravel-ancienne-mise-a-jour-ou-refonte",
+    title: "Application Laravel ancienne : la mettre à jour ou la refaire ?",
+    excerpt:
+      "Votre application Laravel a plusieurs années et plus personne n'ose y toucher. Comment choisir entre une mise à jour et une reconstruction, avec deux cas réels.",
+    date: "2026-12-23",
+    category: "Maintenance",
+    tags: ["Laravel", "PHP", "maintenance", "refonte"],
+    readingTime: 7,
+    cover: "/blog/application-laravel-ancienne.jpg",
+    coverIsEmoji: false,
+    content: [
+      {
+        type: "lead",
+        text: "Votre application tourne sous Laravel depuis des années. Elle fonctionne, vos clients s'en servent, mais le développeur d'origine est parti et chaque modification fait peur. Deux chemins existent : la mettre à jour version après version, ou repartir d'un socle neuf en reprenant ce qui existe. Voici comment choisir, avec deux reprises que j'ai menées en 2026.",
+      },
+      {
+        type: "p",
+        text: "Laravel est l'outil avec lequel beaucoup d'applications web sur mesure sont construites en PHP : espaces membres, outils de gestion, plateformes avec paiement. Comme tout logiciel, il sort de nouvelles versions, une grande par an. Chaque version reçoit des correctifs de sécurité pendant deux ans, puis plus rien. Une application livrée en 2018 et jamais mise à jour tourne donc depuis des années sans aucun correctif.",
+      },
+      {
+        type: "p",
+        text: "Cet article s'adresse à vous si vous dirigez une entreprise ou un projet qui repose sur une application Laravel que vous n'avez pas écrite. Vous n'avez pas besoin de savoir coder pour le lire. À la fin, vous saurez où en est votre application, ce que vous risquez à attendre, et quelles questions poser avant de signer un devis.",
+      },
+      {
+        type: "h2",
+        text: "Où en est votre application ?",
+      },
+      {
+        type: "p",
+        text: "Première chose à connaître : le numéro de version. Demandez-le à la personne qui a accès au code. Il est écrit dans le fichier composer.json du projet, et cette commande l'affiche :",
+      },
+      {
+        type: "code",
+        lang: "bash",
+        code: "php artisan --version",
+      },
+      {
+        type: "p",
+        text: "Comparez ensuite avec le calendrier publié par l'équipe de Laravel dans sa [politique de support](https://laravel.com/docs/13.x/releases#support-policy) :",
+      },
+      {
+        type: "ul",
+        items: [
+          "Laravel 13, sorti le 17 mars 2026 : correctifs de sécurité jusqu'au 17 mars 2028.",
+          "Laravel 12 : correctifs de sécurité jusqu'au 24 février 2027.",
+          "Laravel 11 : plus de correctifs depuis le 12 mars 2026.",
+          "Laravel 10 : plus de correctifs depuis le 4 février 2025.",
+          "Laravel 9 et les versions d'avant : plus aucun correctif, parfois depuis très longtemps.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "La version de PHP compte aussi",
+        text: "Laravel 13 demande PHP 8.3 au minimum. Une application ancienne tourne souvent sous PHP 7, que les hébergeurs retirent peu à peu de leurs offres. Le jour où le vôtre le fait, l'application s'arrête.",
+        tone: "warning",
+      },
+      {
+        type: "h2",
+        text: "Ce que vous risquez à attendre",
+      },
+      {
+        type: "ul",
+        items: [
+          "La sécurité : une faille découverte dans une version qui n'est plus suivie ne sera jamais corrigée. En octobre 2026, deux failles dans PHP lui-même ont touché tous les sites restés sur d'anciennes versions, j'en parle dans [Faille PHP php2shell : votre site est-il concerné ?](/blog/faille-php-php2shell-que-faire).",
+          "L'hébergement : quand l'hébergeur retire une vieille version de PHP, la date est fixée par lui, pas par vous.",
+          "Les briques autour : les modules de paiement, d'envoi d'e-mails ou de PDF cessent de supporter les vieilles versions. Un changement chez Stripe ou chez votre banque peut casser le paiement du jour au lendemain.",
+          "Les personnes : peu de développeurs acceptent de reprendre un Laravel 5, et ceux qui acceptent passent d'abord du temps à réussir à l'installer.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Le piège est le même que pour un site vitrine : tant que l'application s'affiche, rien ne signale le problème. Je détaille ce mécanisme dans [Un site qu'on ne met jamais à jour : ce que vous risquez vraiment](/blog/site-non-maintenu-risques).",
+      },
+      {
+        type: "h2",
+        text: "Option 1 : mettre à jour version par version",
+      },
+      {
+        type: "p",
+        text: "C'est le chemin prévu par Laravel. Chaque grande version a son [guide de mise à jour](https://laravel.com/docs/13.x/upgrade), qui liste ce qui change. On passe de la 10 à la 11, on teste, puis de la 11 à la 12, et ainsi de suite. On ne saute pas d'étape.",
+      },
+      {
+        type: "p",
+        text: "Ce chemin est le bon quand l'écart est court (deux ou trois versions), quand l'application a des tests automatiques qui disent tout de suite si quelque chose casse, et quand ses modules sont encore suivis par leurs auteurs. Pour le vérifier, un développeur lance cette commande, qui liste les modules qui bloquent le passage à la version visée :",
+      },
+      {
+        type: "code",
+        lang: "bash",
+        code: "composer why-not laravel/framework 13.0",
+      },
+      {
+        type: "p",
+        text: "Avantage : le code reste le même, vos équipes ne voient aucune différence, et le risque est découpé en petites étapes.",
+      },
+      {
+        type: "h2",
+        text: "Option 2 : repartir d'un socle neuf",
+      },
+      {
+        type: "p",
+        text: "Quand l'application date de Laravel 5 ou 6, il y a sept ou huit grandes versions à franchir. À chaque marche, des modules n'existent plus et des pans de code sont à réécrire. S'il n'y a aucun test automatique, personne ne peut dire ce qui s'est cassé en route. Dans ce cas, on installe un Laravel récent dans un projet neuf et on y reprend les fonctions une par une.",
+      },
+      {
+        type: "p",
+        text: "Repartir d'un socle neuf ne veut pas dire tout jeter. On garde ce qui a de la valeur :",
+      },
+      {
+        type: "ul",
+        items: [
+          "La base de données, avec les comptes, les commandes et tout l'historique.",
+          "Les règles de calcul et de gestion, qui sont le vrai savoir-faire de l'application.",
+          "Les contenus et les textes.",
+          "Les adresses des pages, pour ne perdre ni les favoris de vos utilisateurs ni votre place dans Google.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Ce qu'on remplace, c'est l'outillage autour : l'habillage des pages, souvent en Bootstrap 3 et jQuery, et la chaîne de fabrication des fichiers, qui ne s'installe parfois même plus sur un ordinateur récent.",
+      },
+      {
+        type: "h2",
+        text: "Les questions qui tranchent",
+      },
+      {
+        type: "ol",
+        items: [
+          "Combien de grandes versions de retard ? Jusqu'à trois, la mise à jour pas à pas est raisonnable. Au-delà de cinq, comparez sérieusement avec un socle neuf.",
+          "Y a-t-il des tests automatiques ? Sans eux, chaque marche de la mise à jour se vérifie à la main, page par page.",
+          "Les modules utilisés existent-ils encore ? Un seul module abandonné, par exemple pour le paiement, peut imposer une réécriture.",
+          "L'interface doit-elle changer de toute façon ? Si le site n'est pas utilisable sur téléphone, mettre à jour le moteur sans toucher aux pages laisse le principal problème en place.",
+          "Votre activité a-t-elle changé ? Si la moitié des écrans ne sert plus, autant ne pas les migrer.",
+        ],
+      },
+      {
+        type: "callout",
+        title: "Méfiez-vous des deux réponses toutes faites",
+        text: "« Il faut tout refaire » sans avoir lu le code, et « une petite mise à jour suffira » sans avoir essayé de l'installer. Un diagnostic sérieux commence par faire tourner l'application sur une copie et par compter ce qui bloque.",
+        tone: "info",
+      },
+      {
+        type: "h2",
+        text: "Cas réel : de Laravel 5.3 à Laravel 13",
+      },
+      {
+        type: "p",
+        text: "[Caliaze](/projets/caliaze) est une application de coaching nutritionnel pour le grand public. Elle existait depuis des années sous un autre nom, en Laravel 5.3, une version sortie en 2016, avec Bootstrap 3 et jQuery. Huit grandes versions de retard et un habillage des pages à refaire entièrement : un socle neuf s'imposait.",
+      },
+      {
+        type: "p",
+        text: "J'ai reconstruit le socle en Laravel 13 et PHP 8.4, puis repris l'espace membre fonction par fonction : inscription, bilan nutritionnel, listes, menus, scan des codes-barres, abonnements avec Stripe. Chaque livraison passait d'abord sur une copie du site réservée aux essais, puis en ligne après une sauvegarde de la base. Le nouveau site a remplacé l'ancien le 30 novembre 2026. Les 2 733 anciennes adresses mènent à leur nouvelle page, et 406 tests automatiques tournent avant chaque mise en ligne.",
+      },
+      {
+        type: "quote",
+        text: "Il a refait le socle en Laravel 13, remis la sécurité à niveau et livré l'espace membre complet. Il travaille consciencieusement, documente ce qu'il livre, contrôle son travail et veille à la cohésion de nos actions.",
+      },
+      {
+        type: "p",
+        text: "C'est un extrait de l'avis Google laissé par la créatrice de Caliaze en décembre 2026.",
+      },
+      {
+        type: "h2",
+        text: "Cas réel : d'un PHP maison à Laravel",
+      },
+      {
+        type: "p",
+        text: "Le site d'[Artedas France](/projets/artedas) tournait depuis plus de dix ans sur un outil PHP écrit sur mesure à l'époque de PHP 4. Là, la question de la mise à jour ne se posait même pas : il n'y avait rien vers quoi mettre à jour. Toutes les fonctions ont été réécrites sur Laravel, dont l'espace client avec ses licences, ses téléchargements et ses tickets de support, et les pages ont été refaites à partir de la maquette du client.",
+      },
+      {
+        type: "h2",
+        text: "Ce qu'il ne faut pas perdre en route",
+      },
+      {
+        type: "ul",
+        items: [
+          "Les adresses : chaque ancienne page doit renvoyer vers la nouvelle par une redirection permanente, testée une par une avant la bascule.",
+          "Les données : une sauvegarde de la base avant chaque mise en ligne, et une restauration déjà essayée au moins une fois.",
+          "Les e-mails : inscription, mot de passe oublié, confirmation de paiement. Ils se vérifient avec de vraies boîtes mail, pas seulement à l'écran.",
+          "Le paiement : un essai complet en mode test, résiliation et remboursement compris, avant d'ouvrir aux clients.",
+          "Les habitudes : un essai sur un vrai téléphone par quelqu'un qui connaît l'application, avant la bascule.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Pour aller plus loin",
+      },
+      {
+        type: "ul",
+        items: [
+          "[La politique de support de Laravel](https://laravel.com/docs/13.x/releases#support-policy) : le tableau officiel des versions et de leurs dates de fin de correctifs, en anglais.",
+          "[Le guide de mise à jour vers Laravel 13](https://laravel.com/docs/13.x/upgrade) : la liste des changements d'une version à l'autre, en anglais.",
+          "[Laravel sur endoflife.date](https://endoflife.date/laravel) : les dates de fin de support des versions plus anciennes, à partir de la 5.5.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "En résumé",
+      },
+      {
+        type: "p",
+        text: "Regardez d'abord le numéro de version. Deux ou trois versions de retard avec des tests : mise à jour pas à pas. Laravel 5 ou 6, pas de tests, une interface datée : un socle neuf qui reprend les données, les règles et les adresses coûte souvent moins cher que huit mises à jour à l'aveugle. Si vous ne savez pas où en est la vôtre, [écrivez-moi](/#contact) avec ce que vous avez sous la main : je vous dis quelle option je retiendrais et pourquoi. Le détail de ma façon de travailler est sur la page [développement Laravel](/services/developpement-laravel).",
+      },
+    ],
+  },
 ]
 
 export const blogCategories = Array.from(
