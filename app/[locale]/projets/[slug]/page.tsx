@@ -118,37 +118,8 @@ export default async function ProjectPage({ params }: Params) {
   const homeUrl = `${siteUrl}${localePath}` || siteUrl
 
   const review = googleReviews.find((r) => r.projectSlug === project.slug)
-  const rating5 = { "@type": "Rating", ratingValue: "5", bestRating: "5", worstRating: "1" }
-  const ldReviews = [
-    ...(review
-      ? [
-          {
-            "@type": "Review",
-            reviewBody: review.text[review.lang],
-            inLanguage: review.lang,
-            datePublished: review.date,
-            reviewRating: rating5,
-            author: { "@type": review.company ? "Organization" : "Person", name: review.author },
-            publisher: { "@type": "Organization", name: "Google" },
-          },
-        ]
-      : []),
-    ...(pc.testimonial
-      ? [
-          {
-            "@type": "Review",
-            reviewBody: pc.testimonial.quote,
-            reviewRating: rating5,
-            author: {
-              "@type": "Person",
-              name: pc.testimonial.author ?? "Artedas France",
-              ...(pc.testimonial.authorUrl ? { sameAs: pc.testimonial.authorUrl } : {}),
-            },
-          },
-        ]
-      : []),
-  ]
-
+  // Pas de `review` dans les données structurées : Google n'accepte pas les extraits d'avis sur un
+  // CreativeWork (« Type d'objet non valide », Search Console du 23/12/2026). L'avis reste affiché dans la page.
   const baseLd = {
     name: pc.title,
     description: pc.tagline,
@@ -159,7 +130,6 @@ export default async function ProjectPage({ params }: Params) {
     creator: { "@id": `${siteUrl}/#person` },
     keywords: project.tags.join(", "),
     inLanguage: loc === "en" ? "en-US" : "fr-FR",
-    ...(ldReviews.length ? { review: ldReviews } : {}),
   }
 
   const projectLd =
