@@ -36,7 +36,8 @@ export function Hero() {
                 <div className="relative z-10 flex items-start md:items-center pt-6 pb-24 md:py-32 h-full min-h-[calc(100vh-4rem)] container">
                     <div className="flex md:flex-row flex-col-reverse md:justify-between items-center gap-6 md:gap-16 w-full">
                         {/* Contenu textuel */}
-                        <div className="flex flex-col md:flex-1 gap-4 md:text-left text-center animate-slide-in-left">
+                        {/* max-md:w-full : sans largeur fixe, la colonne suit son contenu et les boutons bougent quand le texte animé change */}
+                        <div className="flex flex-col max-md:w-full min-w-0 md:flex-1 gap-4 md:text-left text-center animate-slide-in-left">
                             {/* Badges trust */}
                             <div className="flex flex-wrap justify-center md:justify-start gap-2">
                                 <div className="inline-flex items-center gap-2 bg-green-500/10 backdrop-blur-md px-3 py-1.5 border border-green-500/20 rounded-full">
