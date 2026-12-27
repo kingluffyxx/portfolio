@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
   Globe,
+  Hammer,
   ShoppingCart,
   Code2,
   Search,
@@ -20,6 +21,7 @@ import { services, featuredServices, type ServiceSlug } from "@/lib/services-dat
 
 const iconMap: Record<ServiceSlug, typeof Globe> = {
   "site-vitrine": Globe,
+  "creation-site-internet-artisan": Hammer,
   "boutique-en-ligne": ShoppingCart,
   "application-sur-mesure": Code2,
   "implementation-ia": Bot,

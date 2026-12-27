@@ -1632,7 +1632,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Un site vitrine d'artisan, propre et bien référencé, se situe dans le bas de la fourchette du marché. Pour des repères précis par type de projet, j'ai détaillé les [vrais prix d'un site en 2026](/blog/combien-coute-site-internet-2026), et une méthode pour [budgéter votre projet](/blog/comment-budgeter-projet-site-web) avant même de demander un devis.",
+        text: "Un site vitrine d'artisan, propre et bien référencé, se situe dans le bas de la fourchette du marché : mon offre de [site internet pour artisan](/services/creation-site-internet-artisan) est à 800 € pour 2 à 3 pages avec un formulaire de demande de devis. Pour des repères précis par type de projet, j'ai détaillé les [vrais prix d'un site en 2026](/blog/combien-coute-site-internet-2026), et une méthode pour [budgéter votre projet](/blog/comment-budgeter-projet-site-web) avant même de demander un devis.",
       },
       {
         type: "h2",

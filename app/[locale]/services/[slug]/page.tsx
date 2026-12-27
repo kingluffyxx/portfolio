@@ -9,6 +9,7 @@ import {
   getLocalizedSlugs,
   services,
 } from "@/lib/services-data"
+import { projects } from "@/lib/projects-data"
 import { routing } from "@/i18n/routing"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://xavieradda.dev"
@@ -86,6 +87,8 @@ export default async function ServicePage({ params }: Params) {
     forWhom: isFr ? "Pour qui ?" : "Who is it for?",
     whatIDeliver: isFr ? "Ce que je livre" : "What I deliver",
     howItWorks: isFr ? "Comment ça se passe" : "How it works",
+    projectsTitle: isFr ? "Projets réalisés" : "Projects delivered",
+    seeCase: isFr ? "Voir l'étude de cas" : "See the case study",
     faqTitle: isFr ? "Questions fréquentes" : "Frequently asked questions",
     relatedTitle: isFr ? "Autres expertises" : "Other expertise",
     startProject: isFr ? "Démarrer un projet" : "Start a project",
@@ -196,6 +199,37 @@ export default async function ServicePage({ params }: Params) {
         </ul>
       </section>
 
+      {content.sections?.map((s) => (
+        <section key={s.title} className="mb-12">
+          <h2 className="text-3xl font-bold mb-6">{s.title}</h2>
+          <div className="space-y-4">
+            {s.paragraphs.map((p) => (
+              <p key={p} className="text-lg text-muted-foreground leading-relaxed">{p}</p>
+            ))}
+          </div>
+          {s.link && (
+            <Link href={s.link.href} className="inline-block mt-4 font-medium text-primary underline underline-offset-4">
+              {s.link.label}
+            </Link>
+          )}
+        </section>
+      ))}
+      {content.projects && (
+        <section className="mb-12">
+          <h2 className="text-3xl font-bold mb-6">{t.projectsTitle}</h2>
+          <ul className="grid gap-4">
+            {content.projects.map((p) => (
+              <li key={p.slug} className="rounded-xl border border-border p-6">
+                <h3 className="font-semibold text-lg mb-2">{projects[p.slug][locale].title}</h3>
+                <p className="text-muted-foreground mb-3">{p.note}</p>
+                <Link href={`${localePath}/projets/${p.slug}`} className="font-medium text-primary underline underline-offset-4">
+                  {t.seeCase}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="mb-12">
         <h2 className="text-3xl font-bold mb-6">{t.whatIDeliver}</h2>
         <ul className="space-y-3">

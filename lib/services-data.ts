@@ -1,5 +1,6 @@
 export type ServiceSlug =
   | "site-vitrine"
+  | "creation-site-internet-artisan"
   | "boutique-en-ligne"
   | "application-sur-mesure"
   | "implementation-ia"
@@ -12,6 +13,7 @@ export type ServiceSlug =
 
 export type ServiceSlugEn =
   | "website-design"
+  | "tradesperson-website"
   | "online-store"
   | "custom-web-application"
   | "ai-integration"
@@ -21,6 +23,8 @@ export type ServiceSlugEn =
   | "symfony-development"
   | "laravel-development"
   | "nextjs-development"
+
+import type { ProjectSlug } from "@/lib/projects-data"
 
 export interface ServiceContent {
   h1: string
@@ -34,6 +38,10 @@ export interface ServiceContent {
   deliverables: string[]
   process: { step: string; description: string }[]
   faqs: { q: string; a: string }[]
+  // Texte de fond, affiché après « Pour qui ? » (facultatif : les pages sans ces champs ne changent pas)
+  sections?: { title: string; paragraphs: string[]; link?: { href: string; label: string } }[]
+  // Projets réels liés à l'expertise, avec une phrase de contexte : lien vers l'étude de cas
+  projects?: { slug: ProjectSlug; note: string }[]
 }
 
 export interface ServiceData {
@@ -48,7 +56,7 @@ export const services: Record<ServiceSlug, ServiceData> = {
   "site-vitrine": {
     slug: "site-vitrine",
     slugEn: "website-design",
-    related: ["boutique-en-ligne", "audit-seo", "refonte-site"],
+    related: ["creation-site-internet-artisan", "boutique-en-ligne", "audit-seo", "refonte-site"],
     fr: {
       techName: "Site vitrine",
       h1: "Création de site vitrine professionnel ·Freelance",
@@ -147,6 +155,190 @@ export const services: Record<ServiceSlug, ServiceData> = {
         {
           q: "Is SEO really included?",
           a: "Yes: full technical SEO (speed, schema, sitemap, meta), optimized page structure and content guidance. For active SEO work (backlinks, monthly content), plan a separate engagement.",
+        },
+      ],
+    },
+  },
+
+  "creation-site-internet-artisan": {
+    slug: "creation-site-internet-artisan",
+    slugEn: "tradesperson-website",
+    related: ["site-vitrine", "refonte-site", "audit-seo"],
+    fr: {
+      techName: "Site internet pour artisan",
+      h1: "Création de site internet pour artisan",
+      metaTitle: "Création site internet artisan, dès 800 € | Xavier Adda",
+      metaDescription:
+        "Site internet pour artisan à 800 € : 2 à 3 pages, photos de vos chantiers, formulaire de devis, référencement local inclus. Première version en 2 à 3 jours.",
+      tagline:
+        "Vos chantiers en photos, votre secteur, et un formulaire de demande de devis. 800 €, première version en 2 à 3 jours.",
+      intro:
+        "Un site d'artisan n'a pas besoin de dix pages. Il doit dire ce que vous faites, montrer vos chantiers, préciser où vous vous déplacez et permettre de vous demander un devis en une minute. C'est ce que contient cette offre : 2 à 3 pages, un formulaire de demande de devis relié à votre boîte mail, et le référencement local de base.",
+      pricing: "800 €",
+      audience: [
+        "Plombiers, chauffagistes et électriciens",
+        "Maçons, couvreurs et entreprises de rénovation",
+        "Menuisiers, peintres, carreleurs et plaquistes",
+        "Paysagistes et artisans qui travaillent sur une zone locale",
+      ],
+      sections: [
+        {
+          title: "Ce que doit faire le site d'un artisan",
+          paragraphs: [
+            "La plupart de vos clients arrivent par recommandation. Avant d'appeler, ils tapent quand même votre nom dans Google pour vérifier que l'entreprise existe, voir à quoi ressemblent vos chantiers et lire deux ou trois avis. S'ils ne trouvent rien, ou un site abandonné depuis des années, une partie d'entre eux appelle quelqu'un d'autre.",
+            "Le site a donc trois rôles. Confirmer en quelques secondes que vous êtes un professionnel sérieux. Apparaître quand quelqu'un cherche votre métier dans votre commune. Vous amener des demandes de devis déjà triées, pour éviter les appels qui ne mènent à rien.",
+            "Tout le reste est du décor : pas besoin d'animation, de blog ni d'espace client pour décrocher un chantier.",
+          ],
+        },
+        {
+          title: "Les 2 ou 3 pages qui suffisent",
+          paragraphs: [
+            "La page d'accueil dit qui vous êtes, ce que vous faites et où, avec votre numéro de téléphone visible sans avoir à chercher. Sur un téléphone, ce numéro est un bouton : on appuie, ça appelle.",
+            "La page de réalisations montre de vrais chantiers, les vôtres. Des photos prises au téléphone, avant et après, avec une ligne d'explication : le type de travaux, la commune, la durée. Elles rassurent davantage que n'importe quel texte.",
+            "La page de devis regroupe le formulaire, vos coordonnées, vos horaires et les communes où vous intervenez. Selon votre activité, elle peut être fusionnée avec l'accueil : on reste alors sur deux pages.",
+          ],
+          link: { href: "/realisations/artisan-btp", label: "Voir la maquette d'un site d'artisan" },
+        },
+        {
+          title: "Un formulaire de devis qui trie les demandes",
+          paragraphs: [
+            "Un formulaire qui demande seulement un nom et un message vous oblige à rappeler tout le monde pour comprendre le besoin. Celui que j'installe pose les questions que vous poseriez au téléphone : le type de travaux, la commune, le délai souhaité, et un numéro pour rappeler.",
+            "Vous recevez la demande par mail, complète. Vous voyez tout de suite si le chantier est dans votre secteur et dans vos cordes, et vous ne rappelez que les demandes qui en valent la peine.",
+            "Les questions sont choisies avec vous. Un couvreur ne demande pas la même chose qu'un électricien.",
+          ],
+        },
+        {
+          title: "Être trouvé dans votre secteur",
+          paragraphs: [
+            "Un artisan ne cherche pas à être visible dans toute la France, seulement là où il se déplace. Le site indique donc clairement votre métier et les communes où vous intervenez, dans les titres comme dans le texte, parce que c'est ce que Google lit pour répondre à une recherche du type « plombier » suivie d'un nom de ville.",
+            "Le référencement de base est compris dans le prix : titres et descriptions de chaque page, données d'entreprise lisibles par Google (activité, adresse, zone, horaires), plan du site, déclaration dans la Search Console, pages rapides sur mobile.",
+            "Le site ne fait pas tout. Votre fiche Google, gratuite, et les avis que vos clients y laissent pèsent autant que lui dans les recherches locales. Les deux se complètent, et je ne promets pas une première place : personne ne peut la garantir.",
+          ],
+          link: { href: "/blog/site-internet-artisan", label: "Lire : un site internet est-il vraiment utile à un artisan ?" },
+        },
+        {
+          title: "Ce que la loi demande sur le site d'un artisan",
+          paragraphs: [
+            "Un site professionnel doit afficher des mentions légales : le nom de l'entreprise, son adresse, un téléphone ou un mail, le numéro SIREN, l'immatriculation au registre national des entreprises, le numéro de TVA si vous en avez un, et le nom de l'hébergeur du site.",
+            "Si vous travaillez pour des particuliers, les coordonnées de votre médiateur de la consommation doivent aussi y figurer. Et comme le formulaire recueille un nom et un téléphone, une courte page explique ce que vous faites de ces informations.",
+            "L'assurance décennale, elle, est obligatoire sur vos devis et vos factures, pas sur le site. L'afficher quand même, avec vos qualifications, rassure un client qui hésite. Ces pages sont rédigées et incluses dans l'offre, à partir des informations que vous me donnez.",
+          ],
+        },
+        {
+          title: "Combien coûte un site internet d'artisan",
+          paragraphs: [
+            "800 € pour le site décrit sur cette page : 2 à 3 pages, le formulaire de demande de devis, le référencement de base, les mentions légales et la mise en ligne. Le prix est fixe et annoncé avant de commencer.",
+            "S'y ajoutent le nom de domaine et l'hébergement, environ 100 à 150 € par an, que vous payez directement au prestataire. Ils sont à votre nom : le site vous appartient.",
+            "Ce prix tient parce que le périmètre est court. Si vous avez besoin d'une page par prestation, d'une page par commune ou d'un module de prise de rendez-vous, on passe sur un site vitrine complet, à partir de 2 500 €. Je vous le dis dès le premier échange, pas en cours de route.",
+          ],
+          link: { href: "/services/site-vitrine", label: "Voir l'offre site vitrine complète" },
+        },
+        {
+          title: "Ce que je peux vous montrer, et ce que je n'ai pas encore",
+          paragraphs: [
+            "Je n'ai pas encore de site d'artisan du bâtiment en ligne à vous montrer. Mes clients viennent d'autres métiers, et leurs avis sont publics sur ma fiche Google.",
+            "Ce que je peux vous montrer : une maquette complète de site d'artisan, consultable en ligne, avec les chantiers en avant et après, la zone d'intervention et la demande de devis. Elle sert de point de départ, puis elle est adaptée à votre métier, vos photos et vos couleurs.",
+          ],
+          link: { href: "/realisations/artisan-btp", label: "Ouvrir la maquette artisan" },
+        },
+      ],
+      deliverables: [
+        "2 à 3 pages : accueil, réalisations, demande de devis",
+        "Formulaire de demande de devis relié à votre boîte mail",
+        "Bouton d'appel direct sur téléphone",
+        "Galerie de vos chantiers, en avant et après",
+        "Zone d'intervention et communes desservies",
+        "Référencement local de base et déclaration dans Google Search Console",
+        "Mentions légales et page sur les données personnelles",
+        "Affichage adapté au téléphone, à la tablette et à l'ordinateur",
+      ],
+      process: [
+        { step: "Appel", description: "Vous me décrivez votre métier, votre secteur et les chantiers que vous voulez décrocher." },
+        { step: "Photos", description: "Vous m'envoyez vos photos de chantiers et la liste de vos prestations." },
+        { step: "Première version", description: "Vous recevez une première version du site 2 à 3 jours après l'envoi de vos photos." },
+        { step: "Validation", description: "Vous regardez le site sur votre téléphone et vous me dites ce qu'il faut corriger." },
+        { step: "Mise en ligne", description: "Le site est publié sur votre nom de domaine et déclaré à Google." },
+      ],
+      faqs: [
+        {
+          q: "Combien coûte un site internet pour un artisan ?",
+          a: "800 € pour un site de 2 à 3 pages avec un formulaire de demande de devis et le référencement de base. Le nom de domaine et l'hébergement s'ajoutent, environ 100 à 150 € par an.",
+        },
+        {
+          q: "En combien de temps le site est-il prêt ?",
+          a: "Vous recevez une première version 2 à 3 jours après m'avoir envoyé vos photos et la liste de vos prestations. La mise en ligne suit vos corrections : plus vous répondez vite, plus c'est rapide.",
+        },
+        {
+          q: "Que comprend l'offre à 800 € ?",
+          a: "L'accueil, la page de réalisations, la demande de devis, le bouton d'appel sur téléphone, les mentions légales, le référencement de base et la mise en ligne. Un site plus large, avec une page par prestation ou par commune, relève de l'offre site vitrine à partir de 2 500 €.",
+        },
+        {
+          q: "Faut-il afficher ses prix sur un site d'artisan ?",
+          a: "Ce n'est pas obligatoire. Un prix « à partir de » ou une fourchette pour vos prestations courantes suffit à écarter les demandes hors budget. Pour le reste, le formulaire de devis fait le travail.",
+        },
+        {
+          q: "Quelles photos mettre sur le site ?",
+          a: "Les vôtres, prises sur vos chantiers, même au téléphone. Un avant et un après valent mieux qu'une image achetée sur une banque de photos. Demandez l'accord du client quand le logement est reconnaissable.",
+        },
+        {
+          q: "Mon site sortira-t-il sur Google dans ma commune ?",
+          a: "Il est construit pour : métier et communes dans les titres, données d'entreprise lisibles par Google, pages rapides. Le résultat dépend aussi de votre fiche Google, de vos avis et de la concurrence locale, et il faut souvent plusieurs semaines. Personne ne peut garantir une position.",
+        },
+        {
+          q: "J'ai déjà un site, mais il est vieux. Que faire ?",
+          a: "S'il est introuvable sur Google, illisible sur téléphone ou impossible à mettre à jour, le refaire coûte souvent moins cher que le réparer. On garde le nom de domaine et ce qui fonctionne, on refait le reste.",
+        },
+        {
+          q: "Travaillez-vous avec des artisans hors Île-de-France ?",
+          a: "Oui. Tout se fait par téléphone, en visio et par mail, partout en France.",
+        },
+      ],
+    },
+    en: {
+      techName: "Tradesperson website",
+      h1: "Website design for tradespeople",
+      metaTitle: "Tradesperson Website Design, from €800 | Xavier Adda",
+      metaDescription:
+        "Website for tradespeople at €800: 2 to 3 pages, photos of your jobs, service area, quote request form and baseline local SEO included.",
+      tagline: "Your jobs in photos, your service area and a quote request form. €800, first version in 2 to 3 days.",
+      intro:
+        "A tradesperson's website does not need ten pages. It has to say what you do, show your jobs, state where you work and let people request a quote in a minute. That is what this offer covers: 2 to 3 pages, a quote request form connected to your inbox, and baseline local SEO.",
+      pricing: "€800",
+      audience: [
+        "Plumbers, heating engineers and electricians",
+        "Builders, roofers and renovation companies",
+        "Carpenters, painters and tilers",
+        "Landscapers and trades working in a local area",
+      ],
+      deliverables: [
+        "2 to 3 pages: home, completed jobs, quote request",
+        "Quote request form connected to your inbox",
+        "Tap-to-call button on mobile",
+        "Gallery of your jobs, before and after",
+        "Service area and towns covered",
+        "Baseline local SEO and Google Search Console submission",
+        "Legal notice and privacy page",
+        "Responsive on mobile, tablet and desktop",
+      ],
+      process: [
+        { step: "Call", description: "You describe your trade, your area and the jobs you want to win." },
+        { step: "Photos", description: "You send me photos of your jobs and the list of your services." },
+        { step: "First version", description: "You get a first version of the site 2 to 3 days after sending your photos." },
+        { step: "Review", description: "You check the site on your phone and tell me what to fix." },
+        { step: "Launch", description: "The site goes live on your domain and is submitted to Google." },
+      ],
+      faqs: [
+        {
+          q: "How much does a website for a tradesperson cost?",
+          a: "€800 for a 2 to 3 page site with a quote request form and baseline SEO. Domain and hosting are extra, around €100-150 per year.",
+        },
+        {
+          q: "What if I need more pages?",
+          a: "A larger site, with one page per service or per town, falls under the showcase website offer, from €2,500.",
+        },
+        {
+          q: "Will my site show up on Google in my town?",
+          a: "It is built for it: trade and towns in the titles, business data Google can read, fast pages. The result also depends on your Google Business Profile, your reviews and local competition. Nobody can guarantee a position.",
         },
       ],
     },
@@ -732,7 +924,7 @@ export const services: Record<ServiceSlug, ServiceData> = {
         "Développeur et expert Laravel freelance pour SaaS, MVP et APIs. 11+ ans d'expérience PHP. Île-de-France et remote. TJM 450€.",
       tagline: "MVP rapides, SaaS scalables et APIs Laravel.",
       intro:
-        "Expert Laravel avec 11+ ans de PHP : pour itérer vite sur un MVP ou consolider un SaaS en croissance — auth, abonnements Stripe, dashboards, jobs asynchrones, APIs.",
+        "Expert Laravel avec 11+ ans de PHP : pour itérer vite sur un MVP ou consolider un SaaS en croissance : auth, abonnements Stripe, dashboards, jobs asynchrones, APIs.",
       pricing: "TJM 450€",
       audience: [
         "Fondateurs voulant lancer un MVP en quelques semaines",
@@ -812,6 +1004,38 @@ export const services: Record<ServiceSlug, ServiceData> = {
         "Équipes WordPress migrant vers headless",
         "Ceux qui cherchent une agence Next.js mais préfèrent un contact direct, moins cher",
       ],
+      sections: [
+        {
+          title: "Agence Next.js ou développeur freelance : ce qui change pour vous",
+          paragraphs: [
+            "Si vous cherchez une agence Next.js, vous cherchez surtout quelqu'un qui sait livrer un site ou une application rapide, bien référencée et facile à faire évoluer. Une agence y répond avec une équipe : un commercial, un chef de projet, un ou plusieurs développeurs. J'y réponds seul, et c'est moi qui écris le code.",
+            "Vous parlez donc à la personne qui développe. Une question technique reçoit une réponse dans la journée, sans intermédiaire. Le devis ne contient ni marge de structure ni gestion de projet facturée à part.",
+            "Une agence reste le bon choix quand le projet demande plusieurs développeurs en parallèle ou une astreinte garantie par contrat. Pour un site marketing, un portail de contenu ou la première version d'une application, un développeur senior suffit le plus souvent.",
+          ],
+          link: { href: "/blog/freelance-ou-agence-nextjs", label: "Lire le comparatif complet : freelance ou agence Next.js" },
+        },
+        {
+          title: "Ce que je construis avec Next.js",
+          paragraphs: [
+            "Des sites de contenu avec un back-office. Next.js affiche les pages, Payload CMS permet à votre équipe de publier sans développeur. C'est la base du portail du CRSE Île-de-France et du site de Copresen.",
+            "Des applications avec comptes utilisateurs, tableaux de bord et API. FlowSolo, mon application de productivité, tourne sur Next.js 15, PostgreSQL et Prisma.",
+            "Des sites vitrines et des pages marketing qui doivent bien se placer sur Google : pages générées à l'avance, images optimisées, données structurées. Le site que vous lisez est lui-même en Next.js.",
+          ],
+        },
+        {
+          title: "Combien coûte un projet Next.js",
+          paragraphs: [
+            "Je travaille au forfait quand le projet est défini, ou à la journée (450 €) pour renforcer une équipe ou pour une mission longue.",
+            "Le prix dépend surtout de trois choses : le nombre de types de pages à concevoir, la présence d'un back-office ou d'un espace membre, et les services à brancher (paiement, e-mails, outils internes). Un site vitrine démarre à 2 500 €. Une application se chiffre après un premier échange.",
+            "Vous recevez un devis détaillé sous 48 h, avec ce qui est inclus et ce qui ne l'est pas.",
+          ],
+        },
+      ],
+      projects: [
+        { slug: "crse-idf", note: "Portail institutionnel en Next.js et Payload CMS, lancé par l'ARS Île-de-France en avril 2026 : 74 articles, espace membre et back-office." },
+        { slug: "copresen", note: "Site d'un collectif de soignants en Next.js et Payload CMS, avec ressources téléchargeables et back-office en français." },
+        { slug: "flowsolo", note: "Application de productivité en Next.js 15, PostgreSQL et Prisma, conçue et mise en production en solo." },
+      ],
       deliverables: [
         "Next.js 15+ en App Router et TypeScript strict",
         "Score Lighthouse 95+ sur mobile",
@@ -826,8 +1050,10 @@ export const services: Record<ServiceSlug, ServiceData> = {
         { step: "Optim", description: "Core Web Vitals, SEO et accessibilité." },
       ],
       faqs: [
-        { q: "Pourquoi Next.js ?", a: "SSR, SSG, routing, images, fonts, SEO et edge sans config." },
-        { q: "Migration WordPress ?", a: "Oui, en headless (WP CMS + Next.js front) ou réécriture complète." },
+        { q: "Pourquoi choisir Next.js pour un site ou une application ?", a: "Next.js prépare les pages côté serveur ou à l'avance : elles s'affichent vite et Google lit tout leur contenu sans exécuter de JavaScript. Le même projet sert le site public, l'espace connecté et les API, ce qui évite de maintenir deux bases de code." },
+        { q: "Peut-on migrer un site WordPress vers Next.js ?", a: "Oui, de deux façons. Soit WordPress reste votre outil de rédaction et Next.js affiche les pages (mode headless), soit le site est réécrit avec un autre back-office comme Payload CMS. Dans les deux cas, les anciennes adresses sont redirigées pour garder le référencement." },
+        { q: "Travaillez-vous à distance, partout en France ?", a: "Oui. Je suis en Île-de-France et je travaille à distance avec des clients partout en France. Les points se font en visio, et vous suivez l'avancement sur une version de test en ligne, mise à jour à chaque livraison." },
+        { q: "Qui maintient le site après la livraison ?", a: "Moi, si vous le souhaitez : mises à jour de Next.js et des dépendances, correctifs et évolutions. Le code vous appartient et il est documenté, un autre développeur peut donc le reprendre." },
         { q: "Freelance ou agence Next.js ?", a: "Une agence Next.js facture la structure (chef de projet, marge, intermédiaires). En freelance senior, vous avez le développeur en direct, un devis plus clair et souvent 30 à 50% moins cher. Pour un site ou une app Next.js, c'est le plus souvent suffisant." },
       ],
     },
