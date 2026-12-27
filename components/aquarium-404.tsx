@@ -188,7 +188,7 @@ const SHORTCUTS = [
 ]
 
 // as="div" quand la page est déjà dans un <main> (démo dans /ressources)
-export function Aquarium404({ as: Root = "main" }: { as?: "main" | "div" } = {}) {
+export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; note?: string } = {}) {
   const wrapRef = useRef<HTMLElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const termRef = useRef<HTMLSpanElement>(null)
@@ -1064,6 +1064,11 @@ export function Aquarium404({ as: Root = "main" }: { as?: "main" | "div" } = {})
 
       <div className="pointer-events-none relative z-10 flex flex-col items-center gap-5 px-6 pt-[max(4.5rem,11vh)] text-center">
         <h1 className="sr-only">404</h1>
+        {note && (
+          <p className="rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            {note}
+          </p>
+        )}
         <p className="text-balance font-medium text-foreground">
           <span className="block text-xl sm:text-2xl">{"Cette page n'existe pas."}</span>{" "}
           <span className="mt-1 block text-base text-muted-foreground sm:text-lg">{"This page doesn't exist."}</span>

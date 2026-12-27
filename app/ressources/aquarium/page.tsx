@@ -10,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function AquariumDemoPage() {
-  return <Aquarium404 as="div" />
+  return <Aquarium404 as="div" note="Exemple de page 404" />
 }
