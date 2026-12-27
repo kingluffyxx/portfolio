@@ -139,6 +139,8 @@ export class Shake {
   gy = 0
   // Inclinaison du téléphone : part lente du capteur (la gravité), de -1 à 1, positive quand le bord droit descend
   tilt = 0
+  // Pente de l'eau pour qu'elle reste à l'horizontale réelle : tangente de l'angle du téléphone, de -1 à 1 (45°)
+  slope = 0
   private px = Number.NaN
   private py = 0
   private vx = 0
@@ -175,6 +177,9 @@ export class Shake {
     this.bx += (rx - this.bx) * k
     this.by += (ry - this.by) * k
     this.tilt = clamp(-this.bx / 9.81, -1, 1)
+    // téléphone presque à plat : la gravité dans le plan de l'écran est faible et bruitée, on atténue
+    const inPlane = clamp(Math.hypot(this.bx, this.by) / 5, 0, 1)
+    this.slope = clamp(-this.bx / Math.max(Math.abs(this.by), 3), -1, 1) * inPlane
     this.push(-(rx - this.bx) * 140, (ry - this.by) * 140, 2200, dt)
   }
 
@@ -223,7 +228,9 @@ export class World {
 
   // tilt : gravité latérale tenue (téléphone penché), à part de la secousse pour ne pas affoler les poissons en continu
   private tiltG = 0
-  setGravity(gx: number, gy: number, tilt = 0) {
+  private slope = 0
+  setGravity(gx: number, gy: number, tilt = 0, slope = 0) {
+    this.slope = slope
     this.tiltG = tilt * BASE_G * 0.8
     this.gx = gx + this.tiltG
     this.gy = clamp(BASE_G + gy, 250, 3400)
@@ -231,7 +238,7 @@ export class World {
 
   step(dt: number) {
     const water = this.water
-    water.step(clamp(this.gx / BASE_G, -1, 1) * 0.26)
+    water.step(clamp((this.gx - this.tiltG) / BASE_G, -1, 1) * 0.26 + this.slope)
     if (Math.abs(this.gy - BASE_G) > 40) {
       const kick = (BASE_G - this.gy) * 0.00018
       for (let i = 0; i < water.n; i++) water.v[i] += kick

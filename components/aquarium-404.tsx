@@ -588,7 +588,6 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
 
     function drawFrame(t: number) {
       const c = ctx!
-      const level = world.water.level
       const surf = world.water.surf
       const n = world.water.n
       c.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -597,8 +596,16 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       c.fillStyle = glowGrad
       c.fillRect(0, 0, W, H)
 
+      // Fond de l'eau : il suit la surface, sinon une bande reste à l'ancien niveau quand le téléphone penche
+      const surfPath = new Path2D()
+      surfPath.moveTo(0, surf[0])
+      for (let i = 1; i < n; i++) surfPath.lineTo(i * SPACING, surf[i])
+      const body = new Path2D(surfPath)
+      body.lineTo((n - 1) * SPACING, H)
+      body.lineTo(0, H)
+      body.closePath()
       c.fillStyle = palette.floor[1]
-      c.fillRect(0, level, W, H - level)
+      c.fill(body)
 
       c.lineCap = "round"
       c.strokeStyle = palette.weed
@@ -632,13 +639,6 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       drawBodies(c)
 
       // Eau : le corps passe sous la teinte, la partie immergée est voilée
-      const surfPath = new Path2D()
-      surfPath.moveTo(0, surf[0])
-      for (let i = 1; i < n; i++) surfPath.lineTo(i * SPACING, surf[i])
-      const body = new Path2D(surfPath)
-      body.lineTo((n - 1) * SPACING, H)
-      body.lineTo(0, H)
-      body.closePath()
       c.fillStyle = waterGrad
       c.fill(body)
       c.globalAlpha = 0.3
@@ -654,7 +654,7 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
         c.globalAlpha = 0.55 + 0.45 * Math.sin(t * 0.5 + i * 2.1) ** 2
         c.beginPath()
         c.moveTo(x0, y0)
-        c.lineTo(x0 + tw, y0)
+        c.lineTo(x0 + tw, world.water.at(x0 + tw))
         c.lineTo(x0 + tw * 2.6 + slant, H)
         c.lineTo(x0 + slant - tw * 0.4, H)
         c.closePath()
@@ -743,11 +743,11 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       eg.addColorStop(0, `rgba(${palette.edge},0.12)`)
       eg.addColorStop(1, `rgba(${palette.edge},0)`)
       c.fillStyle = eg
-      c.fillRect(0, level - 4, 18, H)
+      c.fillRect(0, world.water.at(0) - 4, 18, H)
       c.save()
       c.translate(W, 0)
       c.scale(-1, 1)
-      c.fillRect(0, level - 4, 18, H)
+      c.fillRect(0, world.water.at(W) - 4, 18, H)
       c.restore()
     }
 
@@ -760,7 +760,7 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       if (dt <= 0.0005) return
       shake.fromWindow(window.screenX, window.screenY, dt)
       if (motionOn && now - lastMotion > 150) shake.relax(dt)
-      world.setGravity(shake.gx, shake.gy, shake.tilt)
+      world.setGravity(shake.gx, shake.gy, shake.tilt, shake.slope)
       acc += dt
       while (acc >= DT) {
         world.step(DT)
