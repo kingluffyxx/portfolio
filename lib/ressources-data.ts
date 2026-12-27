@@ -10,6 +10,8 @@ export type Resource = {
   // prompt, commandes, outils et guide : mode d'emploi ; pdf : sommaire
   points: string[]
   prompt?: string
+  // lien vers un exemple en ligne, affiché sous la description
+  example?: { href: string; label: string }
   file?: string
   pages?: number
   commands?: { name: string; what: string; by: string; repo: string; command: string }[]
@@ -316,6 +318,7 @@ export const resources: Resource[] = [
       "Une fois la page installée, refais le test : ta nouvelle page doit s'afficher, et httpstatus.io doit afficher 404 pour cette adresse, pas 200. Sinon, Google la prend pour une vraie page.",
     ],
     prompt: page404Prompt,
+    example: { href: "/ressources/aquarium", label: "Voir un exemple : la page 404 de ce site" },
   },
   {
     slug: "animations",

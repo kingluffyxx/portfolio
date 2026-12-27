@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/footer"
 import { ScrollToTop } from "@/components/scroll-to-top"
 
 // /fr/ apparaît pendant la génération statique (chemin interne de next-intl), pas dans le navigateur
-const MOCKUP_ROUTE = /^\/(?:(?:fr|en)\/)?realisations\/[^/]+$/
+const MOCKUP_ROUTE = /^\/(?:(?:(?:fr|en)\/)?realisations\/[^/]+|ressources\/aquarium)$/
 
 interface Props {
   children: React.ReactNode

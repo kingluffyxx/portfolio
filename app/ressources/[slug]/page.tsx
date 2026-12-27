@@ -59,6 +59,15 @@ export default async function RessourcePage({ params }: Params) {
         </p>
       </header>
 
+      {r.example && (
+        <Button asChild variant="outline" size="lg" className="mb-12">
+          <Link href={r.example.href}>
+            {r.example.label}
+            <ArrowRight className="ml-2 w-4 h-4" />
+          </Link>
+        </Button>
+      )}
+
       {r.file && (
         <Button asChild size="lg" className="mb-12">
           <a href={r.file} download>
