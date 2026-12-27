@@ -137,6 +137,8 @@ export function extent(b: Body) {
 export class Shake {
   gx = 0
   gy = 0
+  // Inclinaison du téléphone : part lente du capteur (la gravité), de -1 à 1, positive quand le bord droit descend
+  tilt = 0
   private px = Number.NaN
   private py = 0
   private vx = 0
@@ -172,6 +174,7 @@ export class Shake {
     const k = 1 - Math.exp(-dt / 0.45)
     this.bx += (rx - this.bx) * k
     this.by += (ry - this.by) * k
+    this.tilt = clamp(-this.bx / 9.81, -1, 1)
     this.push(-(rx - this.bx) * 140, (ry - this.by) * 140, 2200, dt)
   }
 
@@ -218,8 +221,11 @@ export class World {
     this.water.resize(width, height * (width < height ? 0.53 : 0.58))
   }
 
-  setGravity(gx: number, gy: number) {
-    this.gx = gx
+  // tilt : gravité latérale tenue (téléphone penché), à part de la secousse pour ne pas affoler les poissons en continu
+  private tiltG = 0
+  setGravity(gx: number, gy: number, tilt = 0) {
+    this.tiltG = tilt * BASE_G * 0.8
+    this.gx = gx + this.tiltG
     this.gy = clamp(BASE_G + gy, 250, 3400)
   }
 
@@ -259,7 +265,7 @@ export class World {
   private stepFish(dt: number) {
     const fish = this.fish
     const p = this.pointer
-    const shaken = Math.abs(this.gx) + Math.abs(this.gy - BASE_G)
+    const shaken = Math.abs(this.gx - this.tiltG) + Math.abs(this.gy - BASE_G)
     if (shaken > 600 && this.scatter <= 0) {
       this.scatter = 1.8
       for (const f of fish) {

@@ -260,7 +260,10 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       gc.fillStyle = g
       gc.fillRect(0, 0, 48, 48)
     }
-    const motionSign = typeof DeviceMotionEvent !== "undefined" && typeof (DeviceMotionEvent as DeviceMotionCtor).requestPermission === "function" ? -1 : 1
+    // Safari iOS donne le capteur dans le sens inverse d'Android. Ne pas détecter par requestPermission :
+    // Chrome Android l'expose aussi (vu sur un CPH2415, Chrome 159), le sens partait à l'envers.
+    const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    const motionSign = isIOS ? -1 : 1
 
 
     function buildSprites() {
@@ -757,7 +760,7 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       if (dt <= 0.0005) return
       shake.fromWindow(window.screenX, window.screenY, dt)
       if (motionOn && now - lastMotion > 150) shake.relax(dt)
-      world.setGravity(shake.gx, shake.gy)
+      world.setGravity(shake.gx, shake.gy, shake.tilt)
       acc += dt
       while (acc >= DT) {
         world.step(DT)
@@ -913,7 +916,11 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
       lastMotionTs = now
       lastMotion = now
       motionOn = true
-      shake.fromMotion(g.x * motionSign, g.y * motionSign, dt)
+      // Le capteur parle dans le repère de l'appareil : on le ramène à celui de l'écran s'il a tourné (paysage)
+      const a = screen.orientation?.angle ?? 0
+      const sx = a === 90 ? -g.y : a === 270 ? g.y : a === 180 ? -g.x : g.x
+      const sy = a === 90 ? g.x : a === 270 ? -g.x : a === 180 ? -g.y : g.y
+      shake.fromMotion(sx * motionSign, sy * motionSign, dt)
     }
     const Dm = typeof DeviceMotionEvent !== "undefined" ? (DeviceMotionEvent as DeviceMotionCtor) : null
     const needsPermission = !!Dm && typeof Dm.requestPermission === "function"
