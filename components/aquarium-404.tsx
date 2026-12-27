@@ -956,7 +956,9 @@ export function Aquarium404({ as: Root = "main", note }: { as?: "main" | "div"; 
     if (fam) family = `${fam}, system-ui, sans-serif`
     const monoVar = getComputedStyle(document.body).getPropertyValue("--font-geist-mono").trim()
     if (monoVar) mono = `${monoVar}, ui-monospace, monospace`
-    const fontLoad = Promise.all([
+    // allSettled : sur Android les polices « Fallback » de next/font (Arial local) échouent,
+    // avec Promise.all ce rejet empêchait l'aquarium de démarrer
+    const fontLoad = Promise.allSettled([
       document.fonts?.load(`700 64px ${family}`, "40"),
       document.fonts?.load(`600 20px ${mono}`, "</>"),
     ])
