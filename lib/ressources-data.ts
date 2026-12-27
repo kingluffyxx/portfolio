@@ -266,7 +266,57 @@ Règles :
 
 Ne modifie rien avant que je valide.`
 
+const page404Prompt = `Tu vas m'aider à créer la page 404 de mon site. C'est la page qui s'affiche quand quelqu'un se trompe d'adresse ou clique sur un vieux lien. Aujourd'hui, mon visiteur tombe sans doute sur une page blanche ou sur un message en anglais, sans menu pour revenir sur mon site. Je veux une page qui le remet sur le bon chemin.
+
+Avant de commencer, pose-moi ces questions, toutes en une seule fois. Si mes réponses sont déjà à la fin de ce message, ne me les pose pas et passe directement à la page.
+
+1. L'adresse de mon site, mon métier et ma ville.
+2. Avec quoi mon site est fait : WordPress, Wix, Shopify, Squarespace, un site fait à la main, ou je ne sais pas.
+3. Mes couleurs (les codes si je les ai, sinon une description) et ma police si je la connais.
+4. Les liens de mon menu, dans l'ordre, et ce qu'il y a à côté (logo, bouton, numéro).
+5. Mes 3 à 5 pages les plus utiles pour un visiteur perdu (par exemple les tarifs, la prise de rendez-vous, le contact).
+6. Mon numéro de téléphone, si je veux qu'il apparaisse.
+7. Si je tutoie ou si je vouvoie mes clients sur mon site.
+
+Ensuite, fais-moi la page. Elle doit :
+
+- dire clairement que la page demandée n'existe pas, en français, sans jargon technique ;
+- garder l'en-tête de mon site, avec mon logo (ou mon nom) et mon menu, pour que le visiteur puisse repartir ailleurs sur le site ;
+- avoir un bouton bien visible « Retour à l'accueil » ;
+- proposer une recherche sur mon site si c'est possible, sinon les liens vers mes pages les plus utiles ;
+- reprendre mes couleurs et ma police, pour qu'on sente qu'on est toujours chez moi ;
+- être facile à lire sur téléphone, avec des boutons assez grands pour le pouce ;
+- renvoyer un vrai code 404 au navigateur : une page normale avec « 404 » écrit dessus ne suffit pas, Google la prendrait pour une vraie page ;
+- ne pas être indexée par Google (balise meta robots en noindex) ;
+- ne jamais rediriger toute seule vers l'accueil : le visiteur doit comprendre ce qui s'est passé ;
+- rester légère : un seul fichier HTML avec le CSS dedans, sans bibliothèque JavaScript ni grosse image.
+
+Et pour qu'on se souvienne de moi, ajoute une petite touche originale liée à mon métier : une courte animation en CSS ou en SVG, et une phrase avec un peu d'humour. Par exemple, pour un plombier, une goutte qui tombe d'un tuyau qui fuit, ou pour une boulangerie, un croissant qui roule hors de l'écran. Cette touche ne doit pas cacher le message principal, et l'animation doit s'arrêter si le visiteur a demandé à son appareil de réduire les animations.
+
+N'invente aucune information sur mon entreprise. S'il te manque une info, mets un texte entre crochets que je remplacerai.
+
+Donne-moi :
+
+1. Le code complet de la page, dans un seul bloc.
+2. Les étapes pour l'installer sur mon site selon ce avec quoi il est fait, pour qu'elle s'affiche avec le vrai code 404.
+3. Comment vérifier que ça marche : taper une adresse qui n'existe pas sur mon site, puis contrôler le code renvoyé (par exemple sur httpstatus.io, il doit afficher 404).`
+
 export const resources: Resource[] = [
+  {
+    slug: "404",
+    title: "Le prompt pour une belle page 404",
+    description:
+      "Le prompt du reel à coller dans Claude ou ChatGPT : une page d'erreur claire et à tes couleurs, avec ton menu, un bouton vers l'accueil et une petite touche liée à ton métier pour qu'on se souvienne de toi.",
+    date: "2026-12-29",
+    kind: "prompt",
+    points: [
+      "Fais d'abord le test du reel : tape sur ton site une adresse qui n'existe pas, par exemple tonsite.fr/test. Si tu tombes sur une page blanche, sur un message en anglais ou sur une page sans menu, ce prompt est pour toi.",
+      "Copie le prompt ci-dessous et colle-le dans Claude ou ChatGPT. Il te pose d'abord 7 questions : ton métier, l'outil de ton site (WordPress, Wix, Shopify ou autre), tes couleurs, ton menu et tes pages les plus utiles.",
+      "Réponds à tout en une fois. Il te donne ensuite le code de la page, avec une petite animation liée à ton métier, et les étapes pour l'installer sur ton site.",
+      "Une fois la page installée, refais le test : ta nouvelle page doit s'afficher, et httpstatus.io doit afficher 404 pour cette adresse, pas 200. Sinon, Google la prend pour une vraie page.",
+    ],
+    prompt: page404Prompt,
+  },
   {
     slug: "animations",
     title: "10 animations à demander à Claude par leur nom",
