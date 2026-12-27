@@ -1780,7 +1780,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Un site de restaurant reste un [site vitrine](/services/site-vitrine) avec, en option, un module de réservation. On est dans une fourchette raisonnable, détaillée dans mon article sur les [prix d'un site en 2026](/blog/combien-coute-site-internet-2026). L'important n'est pas d'y mettre cher, mais d'y mettre juste : carte, réservation, Google Business.",
+        text: "Un site de restaurant reste un [site vitrine](/services/site-vitrine) avec, en option, un module de réservation. Mon offre de [site internet pour restaurant](/services/creation-site-internet-restaurant) démarre à 800 € pour 2 à 3 pages avec la carte et la réservation. On est dans une fourchette raisonnable, détaillée dans mon article sur les [prix d'un site en 2026](/blog/combien-coute-site-internet-2026). L'important n'est pas d'y mettre cher, mais d'y mettre juste : carte, réservation, Google Business.",
       },
       {
         type: "h2",

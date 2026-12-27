@@ -1,6 +1,7 @@
 export type ServiceSlug =
   | "site-vitrine"
   | "creation-site-internet-artisan"
+  | "creation-site-internet-restaurant"
   | "boutique-en-ligne"
   | "application-sur-mesure"
   | "implementation-ia"
@@ -14,6 +15,7 @@ export type ServiceSlug =
 export type ServiceSlugEn =
   | "website-design"
   | "tradesperson-website"
+  | "restaurant-website"
   | "online-store"
   | "custom-web-application"
   | "ai-integration"
@@ -56,7 +58,7 @@ export const services: Record<ServiceSlug, ServiceData> = {
   "site-vitrine": {
     slug: "site-vitrine",
     slugEn: "website-design",
-    related: ["creation-site-internet-artisan", "boutique-en-ligne", "audit-seo", "refonte-site"],
+    related: ["creation-site-internet-artisan", "creation-site-internet-restaurant", "boutique-en-ligne", "audit-seo", "refonte-site"],
     fr: {
       techName: "Site vitrine",
       h1: "Création de site vitrine professionnel ·Freelance",
@@ -163,7 +165,7 @@ export const services: Record<ServiceSlug, ServiceData> = {
   "creation-site-internet-artisan": {
     slug: "creation-site-internet-artisan",
     slugEn: "tradesperson-website",
-    related: ["site-vitrine", "refonte-site", "audit-seo"],
+    related: ["site-vitrine", "creation-site-internet-restaurant", "refonte-site"],
     fr: {
       techName: "Site internet pour artisan",
       h1: "Création de site internet pour artisan",
@@ -339,6 +341,194 @@ export const services: Record<ServiceSlug, ServiceData> = {
         {
           q: "Will my site show up on Google in my town?",
           a: "It is built for it: trade and towns in the titles, business data Google can read, fast pages. The result also depends on your Google Business Profile, your reviews and local competition. Nobody can guarantee a position.",
+        },
+      ],
+    },
+  },
+
+  "creation-site-internet-restaurant": {
+    slug: "creation-site-internet-restaurant",
+    slugEn: "restaurant-website",
+    related: ["site-vitrine", "creation-site-internet-artisan", "boutique-en-ligne"],
+    fr: {
+      techName: "Site internet pour restaurant",
+      h1: "Création de site internet pour restaurant",
+      metaTitle: "Création site internet restaurant, dès 800 € | Xavier Adda",
+      metaDescription:
+        "Site internet pour restaurant à partir de 800 € : horaires, carte lisible sur téléphone, réservation, référencement local. Première version en 2 à 3 jours.",
+      tagline:
+        "Vos horaires, votre carte lisible sur téléphone et la réservation. À partir de 800 €, première version en 2 à 3 jours.",
+      intro:
+        "Le client qui cherche où manger a son téléphone à la main et peu de patience. Il veut savoir si vous êtes ouvert, ce que vous servez, à quel prix, et comment réserver. Cette offre couvre exactement cela : 2 à 3 pages, la carte écrite en toutes lettres, un moyen de réserver et le référencement local de base.",
+      pricing: "À partir de 800 €",
+      audience: [
+        "Restaurants traditionnels, bistrots et brasseries",
+        "Pizzerias, crêperies et restauration rapide",
+        "Salons de thé, cafés et bars à vin",
+        "Traiteurs et tables d'hôtes",
+      ],
+      sections: [
+        {
+          title: "Ce que doit faire le site d'un restaurant",
+          paragraphs: [
+            "Avant de pousser votre porte, un client vérifie quatre choses : êtes-vous ouvert ce soir, que mange-t-on chez vous, combien ça coûte, et comment réserver. S'il ne trouve pas la réponse en quelques secondes, il regarde le restaurant suivant dans la liste.",
+            "Le site sert à donner ces quatre réponses sans détour, sur un écran de téléphone, et à apparaître quand quelqu'un cherche un restaurant dans votre quartier.",
+            "Il ne remplace ni votre fiche Google ni votre salle. Il les complète : c'est le seul endroit en ligne où vous décidez de ce qui est affiché, sans commission et sans les concurrents affichés juste à côté.",
+          ],
+        },
+        {
+          title: "Les 2 ou 3 pages qui suffisent",
+          paragraphs: [
+            "La page d'accueil affiche tout de suite les horaires, l'adresse, le téléphone et le bouton pour réserver, avec quelques photos de la salle et des assiettes. Sur un téléphone, le numéro est un bouton : on appuie, ça appelle.",
+            "La page de la carte présente vos plats et vos prix, écrits en texte. Selon la taille de votre carte, elle peut tenir sur la page d'accueil.",
+            "La page pratique regroupe l'accès, le plan, le stationnement, les moyens de paiement, les repas de groupe et la privatisation si vous en proposez.",
+          ],
+          link: { href: "/realisations/restaurant-bistrot", label: "Voir la maquette d'un site de restaurant" },
+        },
+        {
+          title: "Une carte écrite, pas un fichier à télécharger",
+          paragraphs: [
+            "La carte en PDF ou en photo est l'erreur la plus fréquente. Sur un téléphone, il faut la télécharger, zoomer et faire défiler dans tous les sens. Beaucoup de visiteurs abandonnent avant d'avoir lu une entrée.",
+            "Google lit mal ces fichiers. Une carte écrite en texte, elle, fait ressortir votre restaurant quand quelqu'un cherche un plat précis près de chez lui.",
+            "Elle se corrige aussi plus vite. Un plat qui change, un prix qui bouge : vous m'envoyez la modification et la carte est à jour, sans refaire un document.",
+          ],
+        },
+        {
+          title: "Réserver sans chercher",
+          paragraphs: [
+            "Trois façons de faire, de la plus simple à la plus complète. Le téléphone : un bouton d'appel visible sur chaque page. Le formulaire : le client indique la date, l'heure et le nombre de couverts, vous recevez la demande par mail et vous confirmez.",
+            "Troisième façon, si vous utilisez déjà un outil de réservation : le bouton du site y renvoie directement. Le client réserve comme d'habitude, vous ne changez rien à votre organisation.",
+            "Le bouton d'appel et le formulaire sont compris dans l'offre. Le bon choix dépend de votre salle : un restaurant de vingt couverts n'a pas les mêmes besoins qu'une brasserie qui tourne midi et soir.",
+          ],
+        },
+        {
+          title: "Être trouvé dans votre quartier",
+          paragraphs: [
+            "La plupart des recherches de restaurant se font sur place, au dernier moment. Le site indique donc clairement votre type de cuisine, votre ville et votre quartier, dans les titres comme dans le texte.",
+            "Le référencement de base est compris dans le prix : titres et descriptions de chaque page, données de restaurant lisibles par Google (cuisine, adresse, horaires, carte), plan du site, déclaration dans la Search Console, pages rapides sur mobile.",
+            "Votre fiche Google et vos avis comptent autant que le site. Les horaires doivent être les mêmes partout : un client qui trouve porte close alors que Google annonçait une ouverture ne revient pas. Et je ne promets pas une première place, personne ne peut la garantir.",
+          ],
+          link: { href: "/blog/site-internet-restaurant", label: "Lire : ce qui compte vraiment sur un site de restaurant" },
+        },
+        {
+          title: "Ce que la loi demande sur le site d'un restaurant",
+          paragraphs: [
+            "Comme tout site professionnel, celui d'un restaurant affiche des mentions légales : le nom de l'entreprise, son adresse, un téléphone ou un mail, le numéro SIREN et le nom de l'hébergeur.",
+            "Les prix que vous publiez sont ceux que le client paiera : toutes taxes et service compris, comme sur la carte en salle.",
+            "L'information sur les allergènes est obligatoire dans votre établissement. Dès que l'on peut commander en ligne, elle doit aussi être accessible avant la commande. Sur une simple carte en ligne, l'indiquer reste un service rendu au client. Ces points sont à valider avec votre comptable ou votre syndicat professionnel si votre cas sort de l'ordinaire.",
+          ],
+        },
+        {
+          title: "Combien coûte un site internet de restaurant",
+          paragraphs: [
+            "800 € pour le site décrit sur cette page : 2 à 3 pages, la carte en texte, le bouton d'appel et le formulaire de réservation, le référencement de base, les mentions légales et la mise en ligne. S'y ajoutent le nom de domaine et l'hébergement, environ 100 à 150 € par an, à votre nom.",
+            "Le prix varie si vous avez besoin de plus. Les deux demandes les plus courantes : un tableau de bord personnalisé, pour modifier vous-même la carte, les horaires ou le plat du jour, et l'intégration d'un outil de commande en ligne, pour la vente à emporter ou la livraison.",
+            "Dans ces cas, je vous donne un prix après avoir compris ce que vous utilisez déjà et ce que vous voulez gérer seul. Il est annoncé avant de commencer, jamais en cours de route.",
+          ],
+          link: { href: "/services/site-vitrine", label: "Voir l'offre site vitrine complète" },
+        },
+        {
+          title: "Ce que je peux vous montrer, et ce que je n'ai pas encore",
+          paragraphs: [
+            "Je n'ai pas encore de site de restaurant en ligne à vous montrer. Mes clients viennent d'autres métiers, et leurs avis sont publics sur ma fiche Google.",
+            "Ce que je peux vous montrer : une maquette complète de site de restaurant, consultable en ligne, avec la carte, les horaires et la réservation. Elle sert de point de départ, puis elle est adaptée à votre cuisine, vos photos et vos couleurs.",
+          ],
+          link: { href: "/realisations/restaurant-bistrot", label: "Ouvrir la maquette restaurant" },
+        },
+      ],
+      deliverables: [
+        "2 à 3 pages : accueil, carte, informations pratiques",
+        "Carte écrite en texte, lisible sur téléphone",
+        "Horaires, adresse et plan d'accès",
+        "Bouton d'appel direct et formulaire de réservation",
+        "Lien vers votre outil de réservation si vous en avez un",
+        "Référencement local de base et déclaration dans Google Search Console",
+        "Mentions légales et page sur les données personnelles",
+        "Affichage adapté au téléphone, à la tablette et à l'ordinateur",
+      ],
+      process: [
+        { step: "Appel", description: "Vous me parlez de votre restaurant, de votre clientèle et de la façon dont on réserve chez vous." },
+        { step: "Carte et photos", description: "Vous m'envoyez la carte, vos horaires et quelques photos de la salle et des plats." },
+        { step: "Première version", description: "Vous recevez une première version du site 2 à 3 jours après l'envoi de la carte et des photos." },
+        { step: "Validation", description: "Vous regardez le site sur votre téléphone et vous me dites ce qu'il faut corriger." },
+        { step: "Mise en ligne", description: "Le site est publié sur votre nom de domaine et déclaré à Google." },
+      ],
+      faqs: [
+        {
+          q: "Combien coûte la création d'un site internet pour un restaurant ?",
+          a: "À partir de 800 € pour un site de 2 à 3 pages avec la carte, les horaires et la réservation. Le nom de domaine et l'hébergement s'ajoutent, environ 100 à 150 € par an. Le prix varie si vous voulez un tableau de bord personnalisé ou l'intégration d'un outil de commande en ligne.",
+        },
+        {
+          q: "En combien de temps le site est-il prêt ?",
+          a: "Vous recevez une première version 2 à 3 jours après m'avoir envoyé la carte, les horaires et les photos. La mise en ligne suit vos corrections.",
+        },
+        {
+          q: "Puis-je changer la carte moi-même ?",
+          a: "Dans l'offre de base, vous m'envoyez les changements et je mets la carte à jour. Si vous voulez la modifier seul, depuis votre téléphone ou votre ordinateur, il faut un tableau de bord personnalisé : c'est possible, avec un prix à part.",
+        },
+        {
+          q: "Peut-on commander des plats à emporter sur le site ?",
+          a: "Oui, en intégrant un outil de commande en ligne. Ce n'est pas compris dans les 800 € : le prix dépend de l'outil choisi et de ce que vous voulez proposer, retrait sur place ou livraison.",
+        },
+        {
+          q: "Peut-on réserver une table en ligne ?",
+          a: "Oui. Le formulaire de réservation est compris : vous recevez la demande par mail et vous confirmez. Si vous utilisez déjà un outil de réservation, le bouton du site y renvoie.",
+        },
+        {
+          q: "Faut-il mettre les prix sur le site ?",
+          a: "Oui. Un client qui ne trouve pas les prix suppose que c'est cher, ou va voir ailleurs. Une carte avec ses prix, à jour, évite aussi les mauvaises surprises à table.",
+        },
+        {
+          q: "J'ai déjà une fiche Google, pourquoi un site en plus ?",
+          a: "La fiche Google vous fait apparaître sur la carte. Le site donne ce qu'elle ne montre pas bien : la carte complète, l'ambiance, la privatisation, la réservation directe. Les deux se renforcent.",
+        },
+      ],
+    },
+    en: {
+      techName: "Restaurant website",
+      h1: "Website design for restaurants",
+      metaTitle: "Restaurant Website Design, from €800 | Xavier Adda",
+      metaDescription:
+        "Restaurant website from €800: opening hours, a menu readable on mobile, booking and baseline local SEO. First version in 2 to 3 days.",
+      tagline: "Your opening hours, a menu readable on mobile and booking. From €800, first version in 2 to 3 days.",
+      intro:
+        "Someone looking for a place to eat has a phone in hand and little patience. They want to know if you are open, what you serve, at what price, and how to book. This offer covers exactly that: 2 to 3 pages, the menu written as text, a way to book and baseline local SEO.",
+      pricing: "From €800",
+      audience: [
+        "Traditional restaurants, bistros and brasseries",
+        "Pizzerias, crêperies and quick-service restaurants",
+        "Tea rooms, cafés and wine bars",
+        "Caterers and guest tables",
+      ],
+      deliverables: [
+        "2 to 3 pages: home, menu, practical information",
+        "Menu written as text, readable on mobile",
+        "Opening hours, address and map",
+        "Tap-to-call button and booking form",
+        "Link to your booking tool if you have one",
+        "Baseline local SEO and Google Search Console submission",
+        "Legal notice and privacy page",
+        "Responsive on mobile, tablet and desktop",
+      ],
+      process: [
+        { step: "Call", description: "You tell me about your restaurant, your customers and how people book." },
+        { step: "Menu and photos", description: "You send me the menu, your opening hours and a few photos." },
+        { step: "First version", description: "You get a first version of the site 2 to 3 days after sending the menu and photos." },
+        { step: "Review", description: "You check the site on your phone and tell me what to fix." },
+        { step: "Launch", description: "The site goes live on your domain and is submitted to Google." },
+      ],
+      faqs: [
+        {
+          q: "How much does a restaurant website cost?",
+          a: "From €800 for a 2 to 3 page site with the menu, opening hours and booking. Domain and hosting are extra, around €100-150 per year. The price varies if you want a custom dashboard or an online ordering tool integrated.",
+        },
+        {
+          q: "Can I update the menu myself?",
+          a: "In the base offer, you send me the changes and I update the menu. Editing it yourself requires a custom dashboard, priced separately.",
+        },
+        {
+          q: "Can customers order takeaway on the site?",
+          a: "Yes, by integrating an online ordering tool. It is not included in the €800: the price depends on the tool and on what you want to offer.",
         },
       ],
     },
