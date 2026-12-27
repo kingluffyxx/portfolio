@@ -58,6 +58,10 @@ export function Footer() {
                             <li><Link href="/#about" className="hover:text-primary transition-colors">{t('approach')}</Link></li>
                             <li><Link href="/parcours" className="hover:text-primary transition-colors">{t('career')}</Link></li>
                             <li><Link href="/#contact" className="hover:text-primary transition-colors">{t('contact')}</Link></li>
+                            {/* Vrai lien vers la version anglaise : le sélecteur du menu est un bouton, un robot ne le suit pas */}
+                            {lang === "fr" && (
+                                <li><Link href="/" locale="en" hrefLang="en" className="hover:text-primary transition-colors">English</Link></li>
+                            )}
                         </ul>
                     </div>
                 </div>
