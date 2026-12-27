@@ -3,7 +3,6 @@ import { templates } from "@/lib/templates-data"
 import { blogPosts } from "@/lib/blog-data"
 import { services } from "@/lib/services-data"
 import { projectSlugs } from "@/lib/projects-data"
-import { resources } from "@/lib/ressources-data"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://xavieradda.dev"
@@ -120,21 +119,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   }
 
-  // Ressources : FR-only (hors routing locale)
-  entries.push({
-    url: `${siteUrl}/ressources`,
-    lastModified: latest(resources.map((r) => r.date)),
-    changeFrequency: "weekly",
-    priority: 0.7,
-  })
-  for (const r of resources) {
-    entries.push({
-      url: `${siteUrl}/ressources/${r.slug}`,
-      lastModified: new Date(r.date),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    })
-  }
+  // Les ressources (liens envoyés en message privé Instagram) ne sont pas dans le sitemap : choix du 27/12/2026
 
   // Politique de confidentialité : FR-only (exigée par Meta pour l'app Instagram)
   entries.push({
