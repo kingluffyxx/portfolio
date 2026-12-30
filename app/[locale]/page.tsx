@@ -9,6 +9,8 @@ import { Skills } from "@/components/sections/skills";
 import { Projects } from "@/components/sections/projects";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Contact } from "@/components/sections/contact";
+import { PRICE_SLUG } from "@/lib/prequote";
+import { services } from "@/lib/services-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://xavieradda.dev";
 
@@ -55,7 +57,14 @@ export default async function Home({
       <Testimonials />
       <About />
       <Skills />
-      <Contact />
+      <Contact
+        prices={Object.fromEntries(
+          Object.entries(PRICE_SLUG).map(([project, slug]) => [
+            project,
+            services[slug][locale === "en" ? "en" : "fr"].pricing,
+          ]),
+        )}
+      />
     </>
   );
 }
